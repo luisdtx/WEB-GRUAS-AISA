@@ -1,0 +1,298 @@
+---
+import { getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Portada from '../components/Portada.astro';
+import Migas from '../components/Migas.astro';
+import Encabezado from '../components/Encabezado.astro';
+import Foto from '../components/Foto.astro';
+import Icono from '../components/Icono.astro';
+import LlamadaAccion from '../components/LlamadaAccion.astro';
+import ServiciosLista from '../components/delegacion/ServiciosLista.astro';
+import FichaVehiculo from '../components/delegacion/FichaVehiculo.astro';
+import GuiaCamiones from '../components/delegacion/GuiaCamiones.astro';
+import ZonaCobertura from '../components/delegacion/ZonaCobertura.astro';
+import DatosContacto from '../components/delegacion/DatosContacto.astro';
+import PreguntasFrecuentes from '../components/delegacion/PreguntasFrecuentes.astro';
+import empresa from '../data/empresa.json';
+import { buscarImagen } from '../lib/imagenes';
+import { negocioLocal } from '../lib/schema';
+import { whatsappHref } from '../lib/contacto';
+import { urlPresupuesto } from '../data/navegacion';
+
+const d = empresa.delegaciones.zaragoza;
+const flota = empresa.flota.filter((v) => v.delegacion === 'zaragoza');
+const camiones = flota.filter((v) => v.tipo === 'rigido').reduce((n, v) => n + v.unidades, 0);
+const trailers = flota.filter((v) => v.tipo === 'trailer').reduce((n, v) => n + v.unidades, 0);
+
+const fotoPrincipal = 'zaragoza/camion-portamaquinaria-hoces-rio-mesa-jaraba-horizontal';
+// Fotos provisionales mientras falte la foto propia de un vehículo
+const fotosAlternativas: Record<string, string> = {
+  'zgz-trailer': 'servicios/trailer-transporte-mercancias',
+};
+const imgSchema = await getImage({ src: buscarImagen(fotoPrincipal)!, width: 1200, format: 'jpg' });
+const schema = [negocioLocal('zaragoza', Astro.site!, new URL(imgSchema.src, Astro.site).href)];
+
+const mensajeWhatsapp = 'Hola, quiero pedir presupuesto para un transporte de maquinaria en Zaragoza.';
+
+const servicios = [
+  {
+    icono: 'Construction',
+    titulo: 'Maquinaria de construcción',
+    texto:
+      'Excavadoras y miniexcavadoras, manipuladores telescópicos, plataformas elevadoras, dúmperes, rodillos y carretillas. Para alquiladores, concesionarios y constructoras.',
+  },
+  {
+    icono: 'Tractor',
+    titulo: 'Maquinaria agrícola',
+    texto:
+      'Tractores, aperos, atomizadores y cosechadoras pequeñas, del concesionario a la finca. Llegamos a fincas y caminos rurales de Valdejalón, el Campo de Cariñena o Calatayud.',
+  },
+  {
+    icono: 'Building2',
+    titulo: 'Entregas en el centro',
+    texto:
+      'Nuestro camión de 2 ejes entra donde un camión grande no puede: calles estrechas, cascos históricos y obras sin sitio para maniobrar.',
+    enlace: { texto: 'Ver el camión urbano', href: '#camion-urbano' },
+  },
+  {
+    icono: 'Forklift',
+    titulo: 'Carga y descarga con pluma',
+    texto:
+      'Pluma de 3.000 kg para cargar y descargar sin muelle ni rampas: casetas, contenedores, material y equipos ligeros.',
+  },
+  {
+    icono: 'Package',
+    titulo: 'Transporte de mercancías',
+    texto:
+      'Tráiler de caja abierta con portabobinas para bobinas, perfiles, material de construcción y carga general.',
+  },
+  {
+    icono: 'Route',
+    titulo: 'Viajes a todo Aragón',
+    texto:
+      'Zaragoza, Huesca y Teruel, y rutas entre Aragón y la Comunidad Valenciana con nuestra delegación de Puerto de Sagunto.',
+    enlace: { texto: 'Grúas AISA Valencia', href: empresa.delegaciones.valencia.url },
+  },
+];
+
+const preguntas = [
+  {
+    p: '¿Cuánto peso podéis transportar?',
+    r: '<p>Hasta <strong>12 toneladas de carga útil</strong> en nuestros camiones de 3 ejes con plataforma deslizante de 8 × 2,5 m. El camión urbano de 2 ejes y el camión con pluma llevan hasta 9 toneladas. Si tu máquina pesa más o tienes dudas, llámanos y lo vemos.</p>',
+  },
+  {
+    p: '¿Podéis entregar en el centro de Zaragoza?',
+    r: '<p>Sí. Para eso tenemos un <strong>camión de 2 ejes</strong>, más corto y manejable, que entra en calles estrechas y zonas urbanas de acceso difícil. Cuéntanos la dirección exacta y acordamos contigo la hora y el punto de descarga.</p>',
+  },
+  {
+    p: '¿Necesito muelle o rampa para cargar la máquina?',
+    r: '<p>No. Nuestras plataformas deslizantes bajan hasta el suelo, así que la máquina sube con poca pendiente. Y para cargas que no pueden subir por sí solas, tenemos un camión con <strong>pluma de 3.000 kg</strong>.</p>',
+  },
+  {
+    p: '¿Transportáis tractores y maquinaria agrícola?',
+    r: '<p>Sí: tractores, aperos, atomizadores, remolques y cosechadoras pequeñas, entre concesionarios, naves y fincas de toda la provincia de Zaragoza y Aragón.</p>',
+  },
+  {
+    p: '¿Hacéis viajes fuera de la provincia de Zaragoza?',
+    r: `<p>Sí, hacemos viajes a todo Aragón (Huesca y Teruel incluidas) y a la Comunidad Valenciana, donde tenemos delegación en Puerto de Sagunto. Puedes ver más en <a href="${empresa.delegaciones.valencia.url}">Grúas AISA Valencia</a>. Para otros destinos, pregúntanos.</p>`,
+  },
+  {
+    p: '¿Cuál es vuestro horario?',
+    r: `<p>${empresa.horario.texto}. ${empresa.horario.cerrado}. Puedes escribirnos por WhatsApp a cualquier hora y te respondemos en cuanto abrimos.</p>`,
+  },
+  {
+    p: '¿Qué datos necesitáis para darme presupuesto?',
+    r: `<p>El tipo de máquina, su peso aproximado, el origen, el destino y la fecha que te interesa. Si tienes fotos o medidas, mejor. Puedes enviárnoslo por el <a href="${urlPresupuesto}">formulario de presupuesto</a>, por teléfono o por WhatsApp.</p>`,
+  },
+];
+---
+
+<Base
+  titulo="Transporte de maquinaria en Zaragoza y Aragón | Grúas AISA"
+  descripcion="Transporte de excavadoras, tractores y maquinaria en Zaragoza y todo Aragón. Camión de 2 ejes para el centro y pluma de 3.000 kg. Pide presupuesto."
+  imagen={fotoPrincipal}
+  imagenAlt="Camión portamaquinaria de Grúas AISA en las hoces del río Mesa, en Jaraba (Zaragoza)"
+  schema={schema}
+>
+  <Portada
+    antetitulo={`${d.nombre} · ${d.localidad}`}
+    titulo="Transporte de maquinaria en Zaragoza"
+    texto="Desde nuestra base en La Almunia de Doña Godina llevamos excavadoras, tractores, plataformas elevadoras y todo tipo de maquinaria a Zaragoza capital, a la provincia y a todo Aragón. Y entramos en el centro de la ciudad con nuestro camión de 2 ejes."
+    imagen={fotoPrincipal}
+    alt="Camión portamaquinaria de 3 ejes de Grúas AISA en las hoces del río Mesa, en Jaraba (Zaragoza)"
+    posicion="center 70%"
+    mensajeWhatsapp={mensajeWhatsapp}
+    datos={[
+      { icono: 'Truck', texto: `${camiones} camiones + ${trailers} tráiler` },
+      { icono: 'Weight', texto: 'Hasta 12 t de carga útil' },
+      { icono: 'Forklift', texto: 'Pluma de 3.000 kg' },
+      { icono: 'Building2', texto: 'Camión urbano de 2 ejes' },
+    ]}
+  >
+    <Migas slot="migas" items={[{ texto: d.nombre, href: d.url }]} claro />
+  </Portada>
+
+  <!-- Servicios -->
+  <section class="py-16 md:py-24" aria-labelledby="titulo-servicios-zgz">
+    <div class="contenedor">
+      <Encabezado antetitulo="Servicios en Zaragoza" titulo="Qué transportamos en Zaragoza y Aragón" id="titulo-servicios-zgz">
+        Transportamos todo tipo de maquinaria en Zaragoza capital, en la provincia y en todo Aragón. Si no sabes qué
+        camión necesitas, te lo decimos nosotros.
+      </Encabezado>
+      <div class="mt-10">
+        <ServiciosLista servicios={servicios} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Flota -->
+  <section class="bg-acero-50 py-16 md:py-24" aria-labelledby="titulo-flota-zgz" id="flota">
+    <div class="contenedor">
+      <Encabezado antetitulo="Flota de Zaragoza" titulo={`${camiones} camiones portamaquinaria y ${trailers} tráiler`} id="titulo-flota-zgz">
+        Todos con base en La Almunia de Doña Godina y revisados en nuestro propio taller. Elige el que mejor
+        encaja con tu máquina y con el sitio de entrega.
+      </Encabezado>
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {flota.map((v) => <FichaVehiculo v={v} fotoAlternativa={fotosAlternativas[v.id]} />)}
+      </div>
+      <div class="mt-10">
+        <GuiaCamiones
+          filas={[
+            { necesidad: 'Máquina de hasta 9 t y entrega en el centro o en una calle estrecha', camion: 'Camión urbano de 2 ejes' },
+            { necesidad: 'Máquina de hasta 12 t en obra, nave, finca o polígono', camion: 'Camión de 3 ejes con plataforma deslizante' },
+            { necesidad: 'Carga que no puede subir por sí sola o descarga sin muelle', camion: 'Camión con pluma de 3.000 kg' },
+            { necesidad: 'Bobinas, perfiles, material de construcción o carga general', camion: 'Tráiler de caja abierta con portabobinas' },
+          ]}
+          nota="¿Dudas? Mándanos una foto de la máquina por WhatsApp y te decimos qué camión hace falta."
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Camión urbano -->
+  <section class="py-16 md:py-24" aria-labelledby="titulo-urbano-zgz" id="camion-urbano">
+    <div class="contenedor grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+      <div class="order-last grid grid-cols-2 gap-4 lg:order-first">
+        <Foto
+          src="flota/camion-2-ejes-plataforma-deslizante-ciudad"
+          alt="Camión de 2 ejes de Grúas AISA con plataforma deslizante, preparado para entregar maquinaria en el centro de Zaragoza"
+          proporcion={3 / 4}
+          sizes="(min-width: 1024px) 280px, 50vw"
+          anchoMax={800}
+          class="aspect-[3/4] w-full rounded-lg object-cover shadow-lg"
+        />
+        <div class="grid gap-4">
+          <Foto
+            src="flota/camion-2-ejes-miniexcavadora-zaragoza"
+            alt="Miniexcavadora cargada en el camión de 2 ejes de Grúas AISA para una entrega urbana en Zaragoza"
+            proporcion={4 / 3}
+            sizes="(min-width: 1024px) 280px, 50vw"
+            anchoMax={800}
+            class="aspect-[4/3] w-full rounded-lg object-cover shadow-lg"
+          />
+          <Foto
+            src="zaragoza/centro-zaragoza-plaza-del-pilar"
+            alt="Plaza del Pilar, en el centro de Zaragoza, zona de entregas urbanas de maquinaria"
+            proporcion={4 / 3}
+            posicion="center"
+            sizes="(min-width: 1024px) 280px, 50vw"
+            anchoMax={800}
+            class="aspect-[4/3] w-full rounded-lg object-cover shadow-lg"
+          />
+        </div>
+      </div>
+      <div>
+        <Encabezado antetitulo="Entregas urbanas" titulo="El camión pensado para el centro de Zaragoza" id="titulo-urbano-zgz">
+          Calles estrechas, zonas peatonales y obras sin sitio para un camión grande. Nuestro camión de
+          <strong class="text-azul-900">2 ejes</strong> es más corto y manejable, y su plataforma deslizante carga y
+          descarga en muy poco espacio.
+        </Encabezado>
+        <ul class="mt-6 space-y-3">
+          {
+            [
+              'Pensado para barrios con calles estrechas, como el Casco Histórico, el Centro o Delicias',
+              'Hasta 9 t de carga útil: miniexcavadoras, dúmperes, rodillos, plataformas elevadoras y carretillas',
+              'Plataforma deslizante: la máquina baja casi a ras de suelo, sin rampas largas',
+              'Acordamos contigo la hora y el punto de descarga para molestar lo mínimo',
+            ].map((p) => (
+              <li class="flex gap-3 text-lg text-acero-700">
+                <Icono nombre="CircleCheck" class="mt-0.5 size-6 shrink-0 text-ambar-600" />
+                {p}
+              </li>
+            ))
+          }
+        </ul>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href={urlPresupuesto} class="boton boton-azul">Pedir presupuesto</a>
+          <a
+            href={whatsappHref('Hola, necesito llevar una máquina al centro de Zaragoza. ¿Me podéis dar presupuesto?')}
+            target="_blank"
+            rel="noopener"
+            class="boton boton-contorno"
+          >
+            <Icono nombre="whatsapp" class="size-5" />
+            Consultar por WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ZonaCobertura
+    base="zaragoza"
+    antetitulo="Zona de cobertura"
+    titulo="Viajes a todo Aragón"
+    grupos={[
+      {
+        titulo: 'Zaragoza y alrededores',
+        lugares: ['Zaragoza capital', 'Utebo', 'Cuarte de Huerva', 'Cadrete', 'La Muela', 'María de Huerva', 'Villanueva de Gállego', 'Zuera', 'Alagón', 'La Puebla de Alfindén'],
+      },
+      {
+        titulo: 'Provincia de Zaragoza',
+        lugares: ['La Almunia de Doña Godina', 'Valdejalón', 'Épila', 'Ricla', 'Calatayud', 'Cariñena', 'Daroca', 'Ejea de los Caballeros', 'Tarazona', 'Borja', 'Caspe'],
+      },
+      {
+        titulo: 'Resto de Aragón',
+        lugares: ['Huesca', 'Monzón', 'Barbastro', 'Fraga', 'Jaca', 'Teruel', 'Alcañiz', 'Calamocha'],
+      },
+      {
+        titulo: 'Fuera de Aragón',
+        lugares: ['Comunidad Valenciana', 'Ruta Zaragoza – Teruel – Sagunto (A-23)'],
+        nota: 'Con nuestra delegación de Puerto de Sagunto. Para otros destinos, consúltanos.',
+      },
+    ]}
+  >
+    Salimos desde La Almunia de Doña Godina, junto a la A-2, a unos 50 km de Zaragoza. Desde aquí llegamos a
+    Zaragoza capital, a toda la provincia y al resto de Aragón.
+  </ZonaCobertura>
+
+  <DatosContacto clave="zaragoza" mensajeWhatsapp={mensajeWhatsapp} />
+
+  <PreguntasFrecuentes titulo="Transporte de maquinaria en Zaragoza: dudas habituales" preguntas={preguntas} />
+
+  <!-- Enlace a la otra delegación -->
+  <section class="py-12">
+    <div class="contenedor">
+      <a
+        href={empresa.delegaciones.valencia.url}
+        class="group flex flex-col gap-4 rounded-lg bg-white p-6 ring-1 ring-acero-200 transition hover:ring-ambar-500 sm:flex-row sm:items-center sm:justify-between md:p-8"
+      >
+        <span>
+          <span class="antetitulo">Otra delegación</span>
+          <span class="mt-2 block font-titulos text-3xl font-bold uppercase text-azul-900">
+            ¿Tu obra está en la Comunidad Valenciana?
+          </span>
+          <span class="mt-1 block text-acero-600">
+            Grúas AISA Valencia, en {empresa.delegaciones.valencia.localidad}: mismo equipo y mismo teléfono.
+          </span>
+        </span>
+        <span class="inline-flex items-center gap-2 font-titulos text-xl font-bold uppercase text-azul-700 group-hover:text-azul-500">
+          Transporte de maquinaria en Valencia
+          <Icono nombre="ArrowRight" class="size-5 transition-transform group-hover:translate-x-1" />
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <LlamadaAccion titulo="¿Tienes una máquina que mover en Zaragoza?" mensajeWhatsapp={mensajeWhatsapp} />
+</Base>

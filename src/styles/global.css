@@ -197,6 +197,8 @@
     padding: 0 0.25em;
     border-radius: 2px;
     font-weight: 600;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
 
   /* Texto de artículos y páginas legales */

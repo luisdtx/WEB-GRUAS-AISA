@@ -46,15 +46,15 @@ Leyenda: ✅ foto real vuestra · 🔄 provisional de Pexels (licencia libre), h
 | Archivo | Estado | Qué foto hacer |
 |---|---|---|
 | `camion-portamaquinaria-hoces-rio-mesa-jaraba` (+ versión `-horizontal`) | ✅ | Ya vale, es una foto muy buena. |
-| `centro-zaragoza-plaza-del-pilar` | 🔄 | Un camión vuestro en Zaragoza capital, a ser posible con el Pilar o una calle reconocible detrás. |
+| `centro-zaragoza-plaza-del-pilar` | 🔄 | Un camión vuestro en Zaragoza capital, a ser posible con el Pilar o una calle reconocible detrás. Va en el apartado del camión urbano de la página de Zaragoza. |
 | `nave-la-almunia-exterior` | ⏳ | Fachada de la nave de La Almunia con el rótulo. Sirve también para Google Business. |
 
 ### Valencia (`valencia/`)
 | Archivo | Estado | Qué foto hacer |
 |---|---|---|
-| `comunidad-valenciana-costa` | 🔄 | El camión de Valencia en Puerto de Sagunto: en el puerto, el polígono o la carretera. |
-| `camion-3-ejes-plataforma-deslizante-valencia` | ⏳ | El camión de 12 t de Valencia, de lado y cargado. |
-| `trailer-portabobinas-valencia` | ⏳ | El tráiler de Valencia. |
+| `comunidad-valenciana-costa` | 🔄 | El camión de Valencia en Puerto de Sagunto: en el puerto, el polígono o la carretera. Va en el apartado "Una delegación nueva". |
+| `camion-3-ejes-plataforma-deslizante-valencia` | ⏳ | El camión de 12 t de Valencia, de lado y cargado. Es la foto que más falta: irá en la cabecera de la página de Valencia y en su ficha. Mientras tanto se ven la foto de la flota y la del DAF de Zaragoza. |
+| `trailer-portabobinas-valencia` | ⏳ | El tráiler de Valencia, de lado y a ser posible con bobinas. Mientras tanto se ve la foto provisional del tráiler. |
 | `delegacion-puerto-de-sagunto` | ⏳ | Exterior de la delegación. Sirve también para Google Business. |
 
 ### Historia: Talleres Aisa (`historia/`)

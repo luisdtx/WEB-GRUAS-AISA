@@ -1,0 +1,43 @@
+---
+// Migas de pan ("Inicio › Página") con sus datos estructurados para Google (BreadcrumbList).
+import Icono from './Icono.astro';
+
+interface Props {
+  items: { texto: string; href: string }[];
+  claro?: boolean;
+}
+const { items, claro = false } = Astro.props;
+const todos = [{ texto: 'Inicio', href: '/' }, ...items];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: todos.map((it, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: it.texto,
+    item: new URL(it.href, Astro.site).href,
+  })),
+};
+---
+
+<nav aria-label="Estás en" class="mb-5">
+  <ol class:list={['flex flex-wrap items-center gap-1.5 text-sm', claro ? 'text-azul-100' : 'text-acero-600']}>
+    {
+      todos.map((it, i) => (
+        <li class="flex items-center gap-1.5">
+          {i > 0 && <Icono nombre="ChevronRight" class="size-3.5 opacity-70" />}
+          {i < todos.length - 1 ? (
+            <a href={it.href} class:list={['underline-offset-2 hover:underline', claro ? 'hover:text-white' : 'hover:text-azul-700']}>
+              {it.texto}
+            </a>
+          ) : (
+            <span aria-current="page" class:list={['font-semibold', claro ? 'text-white' : 'text-azul-900']}>
+              {it.texto}
+            </span>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+<script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />

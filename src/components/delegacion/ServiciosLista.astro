@@ -1,0 +1,37 @@
+---
+// Lista de servicios con icono, título y texto. Opcionalmente cada uno enlaza a otra parte.
+import Icono from '../Icono.astro';
+
+interface Servicio {
+  icono: string;
+  titulo: string;
+  texto: string;
+  enlace?: { texto: string; href: string };
+}
+interface Props {
+  servicios: Servicio[];
+}
+const { servicios } = Astro.props;
+// Con 4 servicios, 4 columnas en pantallas grandes para que no quede uno suelto.
+const columnas = servicios.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3';
+---
+
+<ul class:list={['grid gap-5 sm:grid-cols-2', columnas]}>
+  {
+    servicios.map((s) => (
+      <li class="flex flex-col rounded-lg border-t-4 border-ambar-500 bg-white p-6 shadow-[0_1px_2px_rgb(0_0_0/0.05)] ring-1 ring-acero-200">
+        <span class="flex size-12 items-center justify-center rounded-md bg-azul-50 text-azul-700">
+          <Icono nombre={s.icono} class="size-7" trazo={1.75} />
+        </span>
+        <h3 class="mt-4 text-2xl uppercase text-azul-900">{s.titulo}</h3>
+        <p class="mt-2 flex-1 leading-relaxed text-acero-600">{s.texto}</p>
+        {s.enlace && (
+          <a href={s.enlace.href} class="mt-4 inline-flex items-center gap-2 font-titulos text-lg font-bold uppercase tracking-wide text-azul-700 hover:text-azul-500">
+            {s.enlace.texto}
+            <Icono nombre="ArrowRight" class="size-5" />
+          </a>
+        )}
+      </li>
+    ))
+  }
+</ul>

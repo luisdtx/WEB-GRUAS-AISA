@@ -38,6 +38,23 @@ npm run dev
 Abre el navegador en **http://localhost:4321**. Si cambias un texto o un dato y guardas el archivo,
 la página se actualiza sola. Para pararla, vuelve a la terminal y pulsa `Ctrl + C`.
 
+Páginas que ya puedes ver:
+
+| Página | Dirección en tu ordenador |
+|---|---|
+| Portada | http://localhost:4321 |
+| Grúas AISA Zaragoza | http://localhost:4321/transporte-maquinaria-zaragoza |
+| Grúas AISA Valencia | http://localhost:4321/transporte-maquinaria-valencia |
+
+## Dónde se cambia cada cosa
+
+| Quiero cambiar… | Archivo |
+|---|---|
+| Teléfono, email, direcciones, horario o la flota | `src/data/empresa.json` |
+| Textos de la página de Zaragoza (servicios, pueblos, preguntas frecuentes) | `src/pages/transporte-maquinaria-zaragoza.astro` |
+| Textos de la página de Valencia | `src/pages/transporte-maquinaria-valencia.astro` |
+| Una foto | `src/assets/images/` (mira `FOTOS.md`) |
+
 ## Otras órdenes útiles
 
 | Orden | Para qué sirve |

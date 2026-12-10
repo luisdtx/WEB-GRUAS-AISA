@@ -18,8 +18,14 @@ export function direccionCompleta(clave: ClaveDelegacion): string {
 
 export function enlaceMapa(clave: ClaveDelegacion): string {
   const d = empresa.delegaciones[clave];
-  const q = `${empresa.nombre}, ${d.localidad}, ${d.provincia}`;
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(consultaMapa(clave))}`;
+}
+
+/** Texto que se busca en Google Maps: nombre + calle (si ya está rellenada) + localidad. */
+export function consultaMapa(clave: ClaveDelegacion): string {
+  const d = empresa.delegaciones[clave];
+  const calle = esMarcador(d.direccion) ? '' : `${d.direccion}, `;
+  return `${empresa.nombre}, ${calle}${d.codigoPostal} ${d.localidad}, ${d.provincia}`;
 }
 
 /** Los datos pendientes se escriben entre corchetes, por ejemplo [EMAIL]. */

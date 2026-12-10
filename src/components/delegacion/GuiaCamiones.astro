@@ -1,0 +1,29 @@
+---
+// Guía rápida para que el cliente sepa qué camión necesita.
+import Icono from '../Icono.astro';
+
+interface Props {
+  filas: { necesidad: string; camion: string }[];
+  nota?: string;
+}
+const { filas, nota } = Astro.props;
+---
+
+<div class="rounded-lg bg-azul-950 p-6 text-white md:p-8">
+  <p class="flex items-center gap-2 font-titulos text-2xl font-bold uppercase">
+    <Icono nombre="CircleHelp" class="size-6 text-ambar-400" />
+    ¿Qué camión necesito?
+  </p>
+  <ul class="mt-5 divide-y divide-white/10">
+    {
+      filas.map((f) => (
+        <li class="grid gap-1 py-3 sm:grid-cols-[1fr_auto_1fr] sm:items-center sm:gap-4">
+          <span class="text-azul-100">{f.necesidad}</span>
+          <Icono nombre="ArrowRight" class="hidden size-5 text-ambar-400 sm:block" />
+          <span class="font-semibold text-white">{f.camion}</span>
+        </li>
+      ))
+    }
+  </ul>
+  {nota && <p class="mt-4 text-sm text-azul-200">{nota}</p>}
+</div>

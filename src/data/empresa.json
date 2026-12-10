@@ -28,6 +28,7 @@
   "email": "[EMAIL]",
   "horario": {
     "texto": "Lunes a viernes, de 7:00 a 18:00",
+    "cerrado": "Sábados y domingos cerrado",
     "dias": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
     "abre": "07:00",
     "cierra": "18:00"
@@ -103,7 +104,7 @@
       "nombre": "Camión portamaquinaria con pluma",
       "tipo": "rigido",
       "ejes": 3,
-      "cargaUtil": "9 t",
+      "cargaUtil": "9 t",
       "pluma": "Pluma de 3.000 kg",
       "plataforma": "[MEDIDAS PLATAFORMA CAMIÓN CON PLUMA]",
       "uso": "Carga y descarga sin rampas ni muelle: la pluma eleva la máquina o el material y lo deja donde lo necesitas.",
@@ -118,11 +119,11 @@
       "nombre": "Camión portamaquinaria con plataforma deslizante",
       "tipo": "rigido",
       "ejes": 3,
-      "cargaUtil": "12 t",
+      "cargaUtil": "12 t",
       "pluma": "",
       "plataforma": "8 m de largo × 2,5 m de ancho",
       "uso": "La plataforma se desliza hacia atrás y baja hasta el suelo, así la máquina sube con poca pendiente y sin rampas largas.",
-      "ideal": ["Miniexcavadoras y excavadoras de hasta 12 t", "Manipuladores telescópicos y plataformas elevadoras", "Tractores y maquinaria agrícola"],
+      "ideal": ["Miniexcavadoras y excavadoras de hasta 12 t", "Manipuladores telescópicos y plataformas elevadoras", "Tractores y maquinaria agrícola"],
       "imagen": "portada/camion-3-ejes-plataformas-elevadoras-aragon",
       "alt": "Camión portamaquinaria de 3 ejes con plataforma deslizante transportando plataformas elevadoras en Aragón"
     },
@@ -133,7 +134,7 @@
       "nombre": "Camión urbano de 2 ejes con plataforma deslizante",
       "tipo": "rigido",
       "ejes": 2,
-      "cargaUtil": "9 t",
+      "cargaUtil": "9 t",
       "pluma": "",
       "plataforma": "[MEDIDAS PLATAFORMA CAMIÓN 2 EJES]",
       "uso": "Más corto y manejable: entra en el centro de Zaragoza, en calles estrechas y en zonas donde un camión grande no puede maniobrar.",
@@ -154,7 +155,7 @@
       "plataforma": "Caja abierta con portabobinas",
       "uso": "Para transporte de mercancías: bobinas, perfiles, material de construcción y carga general en caja abierta.",
       "ideal": ["Bobinas de acero", "Material de construcción", "Carga general y paletizada"],
-      "imagen": "servicios/trailer-transporte-mercancias",
+      "imagen": "flota/trailer-portabobinas-zaragoza",
       "alt": "Tráiler de caja abierta para transporte de mercancías y bobinas"
     },
     {
@@ -164,11 +165,11 @@
       "nombre": "Camión portamaquinaria con plataforma deslizante",
       "tipo": "rigido",
       "ejes": 3,
-      "cargaUtil": "12 t",
+      "cargaUtil": "12 t",
       "pluma": "",
       "plataforma": "8 m de largo × 2,5 m de ancho",
       "uso": "La plataforma se desliza hacia atrás y baja hasta el suelo, así la máquina sube con poca pendiente y sin rampas largas.",
-      "ideal": ["Miniexcavadoras y excavadoras de hasta 12 t", "Plataformas elevadoras y manipuladores", "Maquinaria agrícola"],
+      "ideal": ["Miniexcavadoras y excavadoras de hasta 12 t", "Plataformas elevadoras y manipuladores", "Maquinaria agrícola"],
       "imagen": "valencia/camion-3-ejes-plataforma-deslizante-valencia",
       "alt": "Camión portamaquinaria de 3 ejes con plataforma deslizante de Grúas AISA en Valencia"
     },

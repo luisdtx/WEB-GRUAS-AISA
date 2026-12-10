@@ -1,0 +1,32 @@
+---
+// Preguntas frecuentes desplegables. Las respuestas admiten enlaces (HTML sencillo).
+import Encabezado from '../Encabezado.astro';
+import Icono from '../Icono.astro';
+
+interface Props {
+  titulo: string;
+  preguntas: { p: string; r: string }[];
+}
+const { titulo, preguntas } = Astro.props;
+---
+
+<section class="bg-acero-50 py-16 md:py-24" aria-labelledby="titulo-preguntas">
+  <div class="contenedor grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+    <Encabezado antetitulo="Preguntas frecuentes" titulo={titulo} id="titulo-preguntas">
+      ¿No encuentras tu respuesta? Llámanos o escríbenos por WhatsApp y te contestamos enseguida.
+    </Encabezado>
+    <div class="divide-y divide-acero-200 rounded-lg bg-white ring-1 ring-acero-200">
+      {
+        preguntas.map((q) => (
+          <details class="group px-6 py-1">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-titulos text-xl font-bold text-azul-900 [&::-webkit-details-marker]:hidden">
+              {q.p}
+              <Icono nombre="Plus" class="size-6 shrink-0 text-ambar-600 transition-transform group-open:rotate-45" />
+            </summary>
+            <div class="prosa pb-5 !text-base" set:html={q.r} />
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -9,7 +9,7 @@ Para ver en cualquier momento lo que queda por rellenar, ejecuta en la terminal:
 npm run pendientes
 ```
 
-Última revisión: fase 1 (estructura y portada).
+Última revisión: fase 2 (páginas de Zaragoza y Valencia).
 
 ## 1. Datos que faltan
 
@@ -32,11 +32,18 @@ npm run pendientes
 
 ## 2. Datos que he supuesto: confírmalos
 
-- **Horario:** he puesto "Lunes a viernes, de 7:00 a 18:00". ¿Abrís también los sábados? (`horario`)
 - **Códigos postales:** 50100 para La Almunia de Doña Godina y 46520 para Puerto de Sagunto.
-- **Teléfono de Valencia:** me dijiste que el teléfono de toda la empresa es el 609 905 047, y es el que he puesto en toda la web. Pero en los camiones aparece también **669 817 442 – Valencia**. ¿Quieres que la delegación de Valencia muestre ese número?
 - **Nombre en Google:** la web usa "Grúas AISA". Tiene que escribirse exactamente igual que en vuestra ficha de Google Business (con tilde o sin ella). Si allí pone "Gruas Aisa", lo cambio.
-- **Auxilio en carretera:** el camión amarillo lleva la placa de "Empresa de auxilio en vías públicas". ¿Hacéis también rescate o retirada de vehículos? Si es así, lo añado como servicio, porque mucha gente lo busca en Google.
 - **Clientes:** confirma cómo se escriben exactamente Kyorent, Alayan, Unamsa y Maxber. Para poner sus logotipos, consigue el logo de cada uno (mejor en PNG con fondo transparente o en SVG) y déjalo en `src/assets/images/clientes/` con el nombre indicado en `empresa.json` (por ejemplo `clientes/valquisa.png`). Aparecerá solo.
-- **Distancia:** he puesto que La Almunia está "a unos 50 km de Zaragoza por la A-2".
-- **Fotos de la flota:** he supuesto que el camión DAF blanco cargado con plataformas elevadoras es uno de los de 12 t de Zaragoza. Dime qué camión está en Valencia para ponerle su foto.
+- **Distancias:** La Almunia "a unos 50 km de Zaragoza por la A-2"; Puerto de Sagunto "a unos 30 km de Valencia y a unos 45 km de Castellón".
+- **Fotos de la flota:** he supuesto que el camión DAF blanco cargado con plataformas elevadoras es uno de los de 12 t de Zaragoza.
+- **Valencia con apoyo de Zaragoza (nuevo en la fase 2):** en la página de Valencia digo que, si un transporte necesita pluma o el camión urbano de 2 ejes, "lo organizamos con la flota de Zaragoza". ¿Es así, o prefieres que no lo diga?
+- **Zonas de cobertura (nuevo en la fase 2):** he puesto pueblos y comarcas de ejemplo en cada delegación (Utebo, Cuarte, Calatayud, Ejea, Huesca, Teruel…; Sagunto, Puçol, Paterna, Castellón, Vila-real…). Para Valencia incluyo también la provincia de Alicante. Dime si quitas o añades alguno. Se cambian en `src/pages/transporte-maquinaria-zaragoza.astro` y `src/pages/transporte-maquinaria-valencia.astro`, en el bloque `ZonaCobertura`.
+
+## 3. Ya resuelto
+
+- **Teléfono:** el 609 905 047 (también WhatsApp) en toda la web, para las dos delegaciones.
+- **Auxilio en carretera:** no se hace. No aparece en la web.
+- **Horario:** lunes a viernes, de 7:00 a 18:00. Sábados y domingos, cerrado.
+- **Foto del camión de Valencia:** pendiente de que me la mandes. Mientras, la página de Valencia usa una foto del camión DAF de 12 t, que es del mismo tipo. Cuando la tengas, guárdala como `src/assets/images/valencia/camion-3-ejes-plataforma-deslizante-valencia.jpg` y sustituirá a la provisional sin tocar nada más.
+- **Cuenta de GitHub:** ya la tienes. La usaremos en la fase 4 (panel del blog) y al publicar.

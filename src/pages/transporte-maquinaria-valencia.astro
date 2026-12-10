@@ -1,0 +1,267 @@
+---
+import { getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Portada from '../components/Portada.astro';
+import Migas from '../components/Migas.astro';
+import Encabezado from '../components/Encabezado.astro';
+import Foto from '../components/Foto.astro';
+import Icono from '../components/Icono.astro';
+import LlamadaAccion from '../components/LlamadaAccion.astro';
+import ServiciosLista from '../components/delegacion/ServiciosLista.astro';
+import FichaVehiculo from '../components/delegacion/FichaVehiculo.astro';
+import GuiaCamiones from '../components/delegacion/GuiaCamiones.astro';
+import ZonaCobertura from '../components/delegacion/ZonaCobertura.astro';
+import DatosContacto from '../components/delegacion/DatosContacto.astro';
+import PreguntasFrecuentes from '../components/delegacion/PreguntasFrecuentes.astro';
+import empresa from '../data/empresa.json';
+import { buscarImagen } from '../lib/imagenes';
+import { negocioLocal } from '../lib/schema';
+import { anosDeHistoria } from '../lib/contacto';
+import { urlPresupuesto } from '../data/navegacion';
+
+const d = empresa.delegaciones.valencia;
+const zgz = empresa.delegaciones.zaragoza;
+const flota = empresa.flota.filter((v) => v.delegacion === 'valencia');
+
+// Mientras no haya foto del camión de Valencia, se usa una foto real de la flota.
+const fotoPortada = ['valencia/camion-3-ejes-plataforma-deslizante-valencia', 'flota/flota-camiones-gruas-aisa'];
+const fotosAlternativas: Record<string, string> = {
+  'vlc-deslizante-12t': 'portada/camion-3-ejes-plataformas-elevadoras-aragon',
+  'vlc-trailer': 'servicios/trailer-transporte-mercancias',
+};
+
+const imgSchema = await getImage({ src: buscarImagen(fotoPortada)!, width: 1200, format: 'jpg' });
+const schema = [negocioLocal('valencia', Astro.site!, new URL(imgSchema.src, Astro.site).href)];
+
+const mensajeWhatsapp = 'Hola, quiero pedir presupuesto para un transporte de maquinaria en Valencia.';
+
+const servicios = [
+  {
+    icono: 'Construction',
+    titulo: 'Maquinaria de construcción',
+    texto:
+      'Excavadoras y miniexcavadoras, manipuladores telescópicos, plataformas elevadoras, dúmperes y rodillos de hasta 12 toneladas, para alquiladores, concesionarios y constructoras.',
+  },
+  {
+    icono: 'Tractor',
+    titulo: 'Maquinaria agrícola',
+    texto:
+      'Tractores, aperos, atomizadores y pequeña maquinaria para la huerta y los campos de cítricos, del concesionario a la finca.',
+  },
+  {
+    icono: 'Package',
+    titulo: 'Mercancías y bobinas',
+    texto:
+      'Tráiler de caja abierta con portabobinas para bobinas, perfiles, material de construcción y carga general, desde y hacia el polígono y el puerto de Sagunto.',
+  },
+  {
+    icono: 'Route',
+    titulo: 'Rutas entre Valencia y Aragón',
+    texto:
+      'Unimos la Comunidad Valenciana con Aragón por la A-23 con el apoyo de nuestra base de La Almunia de Doña Godina.',
+    enlace: { texto: 'Grúas AISA Zaragoza', href: zgz.url },
+  },
+];
+
+const preguntas = [
+  {
+    p: '¿Cuánto peso podéis transportar en Valencia?',
+    r: '<p>Nuestro camión de Valencia lleva hasta <strong>12 toneladas de carga útil</strong> en una plataforma deslizante de 8 × 2,5 m. Para bobinas y carga general tenemos el tráiler de caja abierta.</p>',
+  },
+  {
+    p: '¿Hasta dónde llegáis desde Puerto de Sagunto?',
+    r: '<p>A Valencia capital y su área metropolitana, al Camp de Morvedre, a Castellón y al resto de la Comunidad Valenciana. Y también hacemos rutas entre la Comunidad Valenciana y Aragón por la A-23.</p>',
+  },
+  {
+    p: '¿Necesito muelle o rampa para cargar la máquina?',
+    r: '<p>No. La plataforma deslizante baja hasta el suelo y la máquina sube con poca pendiente, sin rampas largas.</p>',
+  },
+  {
+    p: '¿Podéis entregar en el centro de Valencia o en una calle estrecha?',
+    r: `<p>Cuéntanos la dirección y lo estudiamos. Si el acceso es muy complicado, podemos organizar la entrega con el camión urbano de 2 ejes de nuestra flota de <a href="${zgz.url}#camion-urbano">Zaragoza</a>.</p>`,
+  },
+  {
+    p: '¿Es una empresa nueva?',
+    r: `<p>La delegación de Valencia es nueva (${d.desde}), pero la empresa no: venimos de Talleres Aisa, un taller familiar de La Almunia de Doña Godina con más de ${anosDeHistoria} años de historia. Mismo equipo, mismo teléfono y nuestro propio taller para cuidar la flota.</p>`,
+  },
+  {
+    p: '¿Cuál es vuestro horario?',
+    r: `<p>${empresa.horario.texto}. ${empresa.horario.cerrado}. Puedes escribirnos por WhatsApp a cualquier hora y te respondemos en cuanto abrimos.</p>`,
+  },
+  {
+    p: '¿Qué datos necesitáis para darme presupuesto?',
+    r: `<p>El tipo de máquina, su peso aproximado, el origen, el destino y la fecha que te interesa. Si tienes fotos o medidas, mejor. Puedes enviárnoslo por el <a href="${urlPresupuesto}">formulario de presupuesto</a>, por teléfono o por WhatsApp.</p>`,
+  },
+];
+---
+
+<Base
+  titulo="Transporte de maquinaria en Valencia | Grúas AISA"
+  descripcion="Transporte de maquinaria y mercancías en Valencia, Castellón y toda la Comunidad Valenciana desde Puerto de Sagunto. Hasta 12 t. Pide presupuesto."
+  imagen={fotoPortada}
+  imagenAlt="Camiones portamaquinaria de Grúas AISA, ahora también en Valencia"
+  schema={schema}
+>
+  <Portada
+    antetitulo={`${d.nombre} · ${d.localidad}`}
+    titulo="Transporte de maquinaria en Valencia"
+    texto="Desde Puerto de Sagunto llevamos excavadoras, plataformas elevadoras, tractores y mercancías a Valencia, Castellón y toda la Comunidad Valenciana. Una delegación nueva con la experiencia de una empresa familiar con más de 50 años."
+    imagen={fotoPortada}
+    alt="Camiones portamaquinaria de Grúas AISA, que ahora también trabajan en Valencia y la Comunidad Valenciana"
+    mensajeWhatsapp={mensajeWhatsapp}
+    datos={[
+      { icono: 'Sparkles', texto: `Nueva delegación ${d.desde}` },
+      { icono: 'Weight', texto: 'Hasta 12 t de carga útil' },
+      { icono: 'Ruler', texto: 'Plataforma de 8 × 2,5 m' },
+      { icono: 'Package', texto: 'Tráiler portabobinas' },
+    ]}
+  >
+    <Migas slot="migas" items={[{ texto: d.nombre, href: d.url }]} claro />
+  </Portada>
+
+  <!-- Nueva delegación -->
+  <section class="py-16 md:py-24" aria-labelledby="titulo-nueva-vlc">
+    <div class="contenedor grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <Encabezado antetitulo={`Abierta en ${d.desde}`} titulo="Una delegación nueva, con oficio de sobra" id="titulo-nueva-vlc">
+          Abrimos en Puerto de Sagunto para estar más cerca de nuestros clientes de la Comunidad Valenciana. Empezamos con
+          un camión portamaquinaria y un tráiler, y vamos a seguir creciendo.
+        </Encabezado>
+        <ul class="mt-6 space-y-3">
+          {
+            [
+              'Junto a la A-23 y la A-7: salida rápida hacia Valencia, Castellón y Aragón',
+              `Respaldo de nuestra base de ${zgz.localidad} y de toda la flota de Zaragoza`,
+              'Taller propio para revisar los camiones y reaccionar rápido ante una avería',
+              `Mismo equipo y mismo teléfono: ${empresa.telefono.mostrar}`,
+            ].map((p) => (
+              <li class="flex gap-3 text-lg text-acero-700">
+                <Icono nombre="CircleCheck" class="mt-0.5 size-6 shrink-0 text-ambar-600" />
+                {p}
+              </li>
+            ))
+          }
+        </ul>
+        <div class="mt-8">
+          <a href={urlPresupuesto} class="boton boton-azul">Pedir presupuesto en Valencia</a>
+        </div>
+      </div>
+      <Foto
+        src="valencia/comunidad-valenciana-costa"
+        alt="Costa de la Comunidad Valenciana, zona de trabajo de Grúas AISA Valencia"
+        proporcion={4 / 3}
+        sizes="(min-width: 1024px) 560px, 100vw"
+        anchoMax={1100}
+        class="aspect-[4/3] w-full rounded-lg object-cover shadow-lg"
+      />
+    </div>
+  </section>
+
+  <!-- Servicios -->
+  <section class="bg-acero-50 py-16 md:py-24" aria-labelledby="titulo-servicios-vlc">
+    <div class="contenedor">
+      <Encabezado antetitulo="Servicios en Valencia" titulo="Qué transportamos en la Comunidad Valenciana" id="titulo-servicios-vlc">
+        Maquinaria de construcción y agrícola, mercancías y rutas hacia Aragón. ¿Necesitas algo distinto?
+        Consúltanos.
+      </Encabezado>
+      <div class="mt-10">
+        <ServiciosLista servicios={servicios} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Flota -->
+  <section class="py-16 md:py-24" aria-labelledby="titulo-flota-vlc" id="flota">
+    <div class="contenedor">
+      <Encabezado antetitulo="Flota de Valencia" titulo="1 camión portamaquinaria y 1 tráiler" id="titulo-flota-vlc">
+        Con base en Puerto de Sagunto. Y si tu transporte necesita otro tipo de camión, tiramos de la flota de
+        Zaragoza.
+      </Encabezado>
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {flota.map((v) => <FichaVehiculo v={v} fotoAlternativa={fotosAlternativas[v.id]} />)}
+        <div class="flex flex-col justify-center rounded-lg border-2 border-dashed border-acero-300 bg-acero-50 p-6 sm:col-span-2 lg:col-span-1 md:p-8">
+          <span class="flex size-12 items-center justify-center rounded-md bg-ambar-100 text-ambar-600">
+            <Icono nombre="TrendingUp" class="size-7" trazo={1.75} />
+          </span>
+          <h3 class="mt-4 text-2xl uppercase leading-tight text-azul-900">La flota de Valencia está creciendo</h3>
+          <p class="mt-3 leading-relaxed text-acero-700">
+            Acabamos de empezar y vamos a sumar más camiones. Mientras tanto, si tu transporte necesita pluma o el
+            camión urbano de 2 ejes, lo organizamos con la flota de Zaragoza.
+          </p>
+          <a href={`${zgz.url}#flota`} class="mt-5 inline-flex items-center gap-2 font-titulos text-lg font-bold uppercase tracking-wide text-azul-700 hover:text-azul-500">
+            Ver la flota de Zaragoza
+            <Icono nombre="ArrowRight" class="size-5" />
+          </a>
+        </div>
+      </div>
+      <div class="mt-10">
+        <GuiaCamiones
+          filas={[
+            { necesidad: 'Máquina de hasta 12 t en obra, nave, finca o polígono', camion: 'Camión de 3 ejes con plataforma deslizante' },
+            { necesidad: 'Bobinas, perfiles, material de construcción o carga general', camion: 'Tráiler de caja abierta con portabobinas' },
+            { necesidad: 'Carga con pluma o entrega en una calle muy estrecha', camion: 'Consúltanos: lo organizamos con la flota de Zaragoza' },
+          ]}
+          nota="¿Dudas? Mándanos una foto de la máquina por WhatsApp y te decimos qué camión hace falta."
+        />
+      </div>
+    </div>
+  </section>
+
+  <ZonaCobertura
+    base="valencia"
+    antetitulo="Zona de cobertura"
+    titulo="Toda la Comunidad Valenciana"
+    grupos={[
+      {
+        titulo: 'Camp de Morvedre',
+        lugares: ['Puerto de Sagunto', 'Sagunto', 'Canet d’En Berenguer', 'Faura', 'Benifairó de les Valls', 'Quartell', 'Estivella'],
+      },
+      {
+        titulo: 'Valencia y área metropolitana',
+        lugares: ['Valencia capital', 'Puçol', 'El Puig', 'Paterna', 'Riba-roja de Túria', 'Manises', 'Quart de Poblet', 'Torrent', 'Silla'],
+      },
+      {
+        titulo: 'Castellón y la Plana',
+        lugares: ['Castellón de la Plana', 'Vila-real', 'Burriana', 'Nules', 'La Vall d’Uixó', 'Onda', 'Segorbe'],
+      },
+      {
+        titulo: 'Resto de la Comunidad y Aragón',
+        lugares: ['Provincia de Valencia', 'Provincia de Alicante', 'Teruel y Zaragoza por la A-23'],
+        nota: 'Para destinos más lejanos, consúltanos.',
+      },
+    ]}
+  >
+    Puerto de Sagunto está a unos 30 km de Valencia y a unos 45 km de Castellón, junto a la A-23 y la A-7. Desde aquí
+    salimos a toda la Comunidad Valenciana y hacia Aragón.
+  </ZonaCobertura>
+
+  <DatosContacto clave="valencia" mensajeWhatsapp={mensajeWhatsapp} />
+
+  <PreguntasFrecuentes titulo="Transporte de maquinaria en Valencia: dudas habituales" preguntas={preguntas} />
+
+  <!-- Enlace a la otra delegación -->
+  <section class="py-12">
+    <div class="contenedor">
+      <a
+        href={zgz.url}
+        class="group flex flex-col gap-4 rounded-lg bg-white p-6 ring-1 ring-acero-200 transition hover:ring-ambar-500 sm:flex-row sm:items-center sm:justify-between md:p-8"
+      >
+        <span>
+          <span class="antetitulo">Otra delegación</span>
+          <span class="mt-2 block font-titulos text-3xl font-bold uppercase text-azul-900">
+            ¿Tu obra está en Zaragoza o en Aragón?
+          </span>
+          <span class="mt-1 block text-acero-600">
+            Grúas AISA Zaragoza, en {zgz.localidad}: 4 camiones portamaquinaria, pluma de 3.000 kg y camión urbano.
+          </span>
+        </span>
+        <span class="inline-flex items-center gap-2 font-titulos text-xl font-bold uppercase text-azul-700 group-hover:text-azul-500">
+          Transporte de maquinaria en Zaragoza
+          <Icono nombre="ArrowRight" class="size-5 transition-transform group-hover:translate-x-1" />
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <LlamadaAccion titulo="¿Tienes una máquina que mover en Valencia?" mensajeWhatsapp={mensajeWhatsapp} />
+</Base>

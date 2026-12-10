@@ -1,0 +1,97 @@
+---
+// Ficha visual de un camión o tráiler de la flota (datos en src/data/empresa.json → flota).
+import Foto from '../Foto.astro';
+import Icono from '../Icono.astro';
+import DiagramaCamion from './DiagramaCamion.astro';
+import { resaltarMarcadores, esMarcador } from '../../lib/contacto';
+import empresa from '../../data/empresa.json';
+
+type Vehiculo = (typeof empresa.flota)[number] & { destacado?: boolean };
+interface Props {
+  v: Vehiculo;
+  /** Fotos alternativas si la principal todavía no existe */
+  fotoAlternativa?: string;
+}
+const { v, fotoAlternativa } = Astro.props;
+const esTrailer = v.tipo === 'trailer';
+const datos = [
+  { icono: 'Truck', etiqueta: 'Tipo', valor: esTrailer ? 'Tráiler (semirremolque)' : 'Camión rígido' },
+  { icono: 'CircleDot', etiqueta: 'Ejes', valor: v.ejes ? `${v.ejes} ejes` : '' },
+  { icono: 'Weight', etiqueta: 'Carga útil', valor: v.cargaUtil },
+  { icono: 'Ruler', etiqueta: esTrailer ? 'Caja' : 'Plataforma', valor: v.plataforma },
+  { icono: 'Forklift', etiqueta: 'Pluma', valor: v.pluma ? v.pluma.replace('Pluma de ', '') : '' },
+].filter((d) => d.valor);
+const fotos = fotoAlternativa ? [v.imagen, fotoAlternativa] : v.imagen;
+---
+
+<article
+  class:list={[
+    'flex flex-col overflow-hidden rounded-lg bg-white ring-1',
+    v.destacado ? 'ring-2 ring-ambar-500' : 'ring-acero-200',
+  ]}
+>
+  <div class="relative aspect-[16/10] overflow-hidden bg-acero-100">
+    <Foto
+      src={fotos}
+      alt={v.alt}
+      proporcion={16 / 10}
+      sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
+      anchoMax={900}
+      class="h-full w-full object-cover"
+    />
+    <div class="absolute left-3 top-3 flex flex-wrap gap-2">
+      {
+        v.unidades > 1 && (
+          <span class="rounded bg-azul-950/90 px-2.5 py-1 font-titulos text-sm font-bold uppercase tracking-wide text-white">
+            {v.unidades} unidades
+          </span>
+        )
+      }
+      {
+        v.destacado && (
+          <span class="rounded bg-ambar-500 px-2.5 py-1 font-titulos text-sm font-bold uppercase tracking-wide text-azul-950">
+            Entra en el centro
+          </span>
+        )
+      }
+    </div>
+  </div>
+
+  <div class="flex flex-1 flex-col p-6">
+    <h3 class="text-2xl uppercase leading-tight text-azul-900">{v.nombre}</h3>
+    <DiagramaCamion tipo={v.tipo} ejes={v.ejes} pluma={Boolean(v.pluma)} class="mt-4 h-auto w-full max-w-[16rem]" />
+
+    <dl class="mt-4 divide-y divide-acero-200 rounded-md bg-acero-50 px-4 ring-1 ring-acero-200">
+      {
+        datos.map((d) => (
+          <div class="flex items-baseline justify-between gap-3 py-2.5">
+            <dt class="flex shrink-0 items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-acero-600">
+              <Icono nombre={d.icono} class="size-3.5 self-center" />
+              {d.etiqueta}
+            </dt>
+            <dd
+              class:list={[
+                'min-w-0 text-right leading-snug text-azul-900',
+                esMarcador(d.valor) ? 'text-sm' : 'font-titulos text-lg font-bold',
+              ]}
+              set:html={resaltarMarcadores(d.valor)}
+            />
+          </div>
+        ))
+      }
+    </dl>
+
+    <p class="mt-4 leading-relaxed text-acero-700">{v.uso}</p>
+    <p class="mt-4 text-sm font-bold uppercase tracking-wide text-azul-700">Ideal para</p>
+    <ul class="mt-2 space-y-1.5">
+      {
+        v.ideal.map((i) => (
+          <li class="flex gap-2 text-acero-700">
+            <Icono nombre="Check" class="mt-1 size-4 shrink-0 text-ambar-600" trazo={3} />
+            {i}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</article>
