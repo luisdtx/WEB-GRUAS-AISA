@@ -1,0 +1,97 @@
+---
+import Foto from '../Foto.astro';
+import Icono from '../Icono.astro';
+import Encabezado from '../Encabezado.astro';
+import empresa from '../../data/empresa.json';
+import { totalCamiones, totalTrailers, totalVehiculos } from '../../lib/contacto';
+
+const cifras = [
+  { valor: String(totalVehiculos), unidad: 'vehículos', texto: `${totalCamiones} camiones portamaquinaria y ${totalTrailers} tráileres` },
+  { valor: '12', unidad: 't', texto: 'de carga útil en nuestros camiones de 3 ejes' },
+  { valor: '8', unidad: 'm', texto: 'de plataforma deslizante (2,5 m de ancho)' },
+  { valor: '3.000', unidad: 'kg', texto: 'de capacidad de pluma para cargar sin muelle' },
+];
+
+const grupos = (['zaragoza', 'valencia'] as const).map((id) => ({
+  d: empresa.delegaciones[id],
+  vehiculos: empresa.flota.filter((f) => f.delegacion === id),
+}));
+---
+
+<section class="relative overflow-hidden bg-azul-950 py-16 text-white md:py-24" aria-labelledby="titulo-flota">
+  <div
+    class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgb(42_60_163/0.45),transparent_60%)]"
+    aria-hidden="true"
+  >
+  </div>
+  <div class="contenedor relative">
+    <Encabezado antetitulo="Nuestra flota" titulo="Un camión para cada máquina" id="titulo-flota" claro>
+      Camiones rígidos portamaquinaria con plataforma deslizante o pluma, y tráileres para mercancías. Todos
+      revisados en nuestro propio taller.
+    </Encabezado>
+
+    <dl class="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-lg bg-white/10 lg:grid-cols-4">
+      {
+        cifras.map((c) => (
+          <div class="bg-azul-950/90 p-5 md:p-7">
+            <dt class="sr-only">{c.texto}</dt>
+            <dd>
+              <span class="font-titulos text-5xl font-extrabold text-ambar-400 md:text-6xl">{c.valor}</span>
+              <span class="ml-1 font-titulos text-2xl font-bold uppercase text-ambar-400">{c.unidad}</span>
+              <p class="mt-2 text-sm leading-snug text-azul-100 md:text-base">{c.texto}</p>
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <div class="mt-12 grid items-start gap-10 lg:grid-cols-[1.15fr_1fr]">
+      <figure class="overflow-hidden rounded-lg ring-1 ring-white/15">
+        <Foto
+          src="flota/flota-camiones-gruas-aisa"
+          alt="Cabinas de tres camiones de la flota de Grúas AISA rotulados con el logotipo y los teléfonos de Zaragoza y Valencia"
+          sizes="(min-width: 1024px) 620px, 100vw"
+          class="h-auto w-full"
+        />
+        <figcaption class="bg-white/5 px-4 py-3 text-sm text-azul-200">
+          Parte de nuestra flota, rotulada con los colores de Grúas AISA.
+        </figcaption>
+      </figure>
+
+      <div class="grid gap-6">
+        {
+          grupos.map(({ d, vehiculos }) => (
+            <div class="rounded-lg bg-white/5 p-6 ring-1 ring-white/10">
+              <h3 class="flex items-center gap-2 text-2xl uppercase text-white">
+                <Icono nombre="MapPin" class="size-5 text-ambar-400" />
+                {d.nombreCorto}
+                <span class="font-texto text-base font-normal normal-case text-azul-200">· {d.localidad}</span>
+              </h3>
+              <ul class="mt-4 space-y-3">
+                {vehiculos.map((v) => (
+                  <li class="flex gap-3">
+                    <span class="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded bg-ambar-500 font-titulos text-base font-extrabold text-azul-950">
+                      {v.unidades}
+                    </span>
+                    <span>
+                      <span class="font-semibold text-white">{v.nombre}</span>
+                      <span class="block text-sm text-azul-200">
+                        {[v.ejes ? `${v.ejes} ejes` : null, v.cargaUtil.startsWith('[') ? null : `${v.cargaUtil} de carga útil`, v.pluma || null, v.tipo === 'trailer' ? 'Mercancías' : null]
+                          .filter(Boolean)
+                          .join(' · ')}
+                      </span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <a href={d.url} class="mt-5 inline-flex items-center gap-2 font-titulos text-lg font-bold uppercase tracking-wide text-ambar-400 hover:text-ambar-300">
+                Ver flota de {d.nombreCorto}
+                <Icono nombre="ArrowRight" class="size-5" />
+              </a>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

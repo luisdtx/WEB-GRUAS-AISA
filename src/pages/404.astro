@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+import { menu } from '../data/navegacion';
+---
+
+<Base titulo="Página no encontrada | Grúas AISA" descripcion="La página que buscas no existe o ha cambiado de dirección." noIndex>
+  <section class="py-20 md:py-28">
+    <div class="contenedor max-w-3xl text-center">
+      <p class="antetitulo justify-center">Error 404</p>
+      <h1 class="mt-4 text-5xl uppercase text-azul-900 md:text-6xl">Esta página se ha salido de la carretera</h1>
+      <p class="mt-5 text-lg text-acero-600">
+        La página que buscas no existe o ha cambiado de dirección. Prueba con alguna de estas:
+      </p>
+      <ul class="mt-8 flex flex-wrap justify-center gap-3">
+        {
+          menu.map((m) => (
+            <li>
+              <a href={m.href} class="boton boton-contorno !min-h-11 !text-base">
+                {m.texto}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a href="/" class="mt-10 inline-flex items-center gap-2 font-semibold text-azul-700 hover:underline">
+        <Icono nombre="ArrowRight" class="size-5 rotate-180" />
+        Volver al inicio
+      </a>
+    </div>
+  </section>
+</Base>

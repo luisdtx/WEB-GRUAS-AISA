@@ -1,0 +1,84 @@
+---
+import Foto from '../Foto.astro';
+import Icono from '../Icono.astro';
+import Encabezado from '../Encabezado.astro';
+import empresa from '../../data/empresa.json';
+
+const resumenFlota = (id: string) => {
+  const v = empresa.flota.filter((f) => f.delegacion === id);
+  const camiones = v.filter((f) => f.tipo === 'rigido').reduce((n, f) => n + f.unidades, 0);
+  const trailers = v.filter((f) => f.tipo === 'trailer').reduce((n, f) => n + f.unidades, 0);
+  const c = `${camiones} ${camiones === 1 ? 'camión portamaquinaria' : 'camiones portamaquinaria'}`;
+  return trailers ? `${c} + ${trailers} ${trailers === 1 ? 'tráiler' : 'tráileres'}` : c;
+};
+
+const tarjetas = [
+  {
+    d: empresa.delegaciones.zaragoza,
+    imagen: 'zaragoza/camion-portamaquinaria-hoces-rio-mesa-jaraba-horizontal',
+    alt: 'Camión portamaquinaria de Grúas AISA en las hoces del río Mesa, en Jaraba (Zaragoza)',
+    posicion: 'center',
+    enlace: 'Transporte de maquinaria en Zaragoza',
+    etiqueta: `Desde ${empresa.delegaciones.zaragoza.desde}`,
+  },
+  {
+    d: empresa.delegaciones.valencia,
+    imagen: 'valencia/comunidad-valenciana-costa',
+    alt: 'Vista de la costa de la Comunidad Valenciana, zona de servicio de Grúas AISA Valencia',
+    posicion: 'center',
+    enlace: 'Transporte de maquinaria en Valencia',
+    etiqueta: `Nueva delegación · ${empresa.delegaciones.valencia.desde}`,
+  },
+];
+---
+
+<section class="bg-acero-50 py-16 md:py-24" aria-labelledby="titulo-delegaciones">
+  <div class="contenedor">
+    <Encabezado antetitulo="Dos delegaciones" titulo="Elige tu zona" id="titulo-delegaciones">
+      Un mismo equipo y un mismo teléfono para Aragón y la Comunidad Valenciana. Elige la delegación más cercana
+      a tu obra y te contamos qué camiones tenemos allí.
+    </Encabezado>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-2">
+      {
+        tarjetas.map(({ d, imagen, alt, posicion, enlace, etiqueta }) => (
+          <a
+            href={d.url}
+            class="group flex flex-col overflow-hidden rounded-lg bg-white shadow-[0_1px_2px_rgb(0_0_0/0.06),0_12px_32px_-16px_rgb(15_27_80/0.35)] ring-1 ring-acero-200 transition hover:-translate-y-1 hover:ring-ambar-500"
+          >
+            <div class="relative aspect-[16/10] overflow-hidden">
+              <Foto
+                src={imagen}
+                alt={alt}
+                proporcion={16 / 10}
+                posicion={posicion}
+                sizes="(min-width: 1216px) 584px, (min-width: 768px) 50vw, 100vw"
+                anchoMax={1200}
+                class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+              />
+              <span class="absolute left-4 top-4 rounded bg-ambar-500 px-2.5 py-1 font-titulos text-sm font-bold uppercase tracking-wide text-azul-950">
+                {etiqueta}
+              </span>
+            </div>
+            <div class="flex flex-1 flex-col p-6 md:p-8">
+              <h3 class="text-3xl uppercase text-azul-900 md:text-4xl">{d.nombre}</h3>
+              <p class="mt-1 flex items-center gap-2 font-semibold text-acero-600">
+                <Icono nombre="MapPin" class="size-4 text-ambar-600" />
+                {d.localidad} ({d.provincia})
+              </p>
+              <p class="mt-4 leading-relaxed text-acero-700">{d.descripcionCorta}</p>
+              <p class="mt-4 flex items-center gap-2 text-sm font-semibold text-azul-700">
+                <Icono nombre="Truck" class="size-5" />
+                {resumenFlota(d.id)}
+              </p>
+              <span class="mt-6 inline-flex items-center gap-2 font-titulos text-lg font-bold uppercase tracking-wide text-azul-700 group-hover:text-azul-500">
+                {enlace}
+                <Icono nombre="ArrowRight" class="size-5 transition-transform group-hover:translate-x-1" />
+              </span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>

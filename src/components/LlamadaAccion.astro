@@ -1,0 +1,46 @@
+---
+// Franja final para pedir presupuesto. Se repite al final de las páginas principales.
+import Icono from './Icono.astro';
+import empresa from '../data/empresa.json';
+import { telefonoHref, whatsappHref } from '../lib/contacto';
+import { urlPresupuesto } from '../data/navegacion';
+
+interface Props {
+  titulo?: string;
+  texto?: string;
+  mensajeWhatsapp?: string;
+}
+const {
+  titulo = '¿Tienes una máquina que mover?',
+  texto = `Cuéntanos qué es, cuánto pesa y adónde va. Te damos presupuesto sin compromiso. ${empresa.horario.texto}.`,
+  mensajeWhatsapp,
+} = Astro.props;
+---
+
+<section class="relative overflow-hidden bg-ambar-500">
+  <div
+    class="pointer-events-none absolute -right-24 top-0 hidden h-full w-[28rem] skew-x-[-18deg] bg-[repeating-linear-gradient(90deg,rgb(10_18_56/0.08)_0_26px,transparent_26px_52px)] md:block"
+    aria-hidden="true"
+  >
+  </div>
+  <div class="contenedor relative flex flex-col gap-8 py-14 md:flex-row md:items-center md:justify-between md:py-16">
+    <div class="max-w-2xl">
+      <h2 class="text-4xl uppercase text-azul-950 sm:text-5xl">{titulo}</h2>
+      <p class="mt-3 text-lg text-azul-950/85">{texto}</p>
+    </div>
+    <div class="flex shrink-0 flex-col gap-3 sm:flex-row md:flex-col lg:flex-row">
+      <a href={urlPresupuesto} class="boton boton-azul">
+        <Icono nombre="ClipboardList" class="size-5" />
+        Pedir presupuesto
+      </a>
+      <a href={telefonoHref} class="boton border-2 border-azul-950 text-azul-950 hover:bg-azul-950 hover:text-white">
+        <Icono nombre="Phone" class="size-5" />
+        {empresa.telefono.mostrar}
+      </a>
+      <a href={whatsappHref(mensajeWhatsapp)} target="_blank" rel="noopener" class="boton boton-whatsapp">
+        <Icono nombre="whatsapp" class="size-5" />
+        WhatsApp
+      </a>
+    </div>
+  </div>
+</section>

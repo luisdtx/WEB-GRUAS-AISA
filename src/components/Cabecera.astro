@@ -1,0 +1,138 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/images/marca/logo-gruas-aisa.png';
+import Icono from './Icono.astro';
+import empresa from '../data/empresa.json';
+import { menu, urlPresupuesto } from '../data/navegacion';
+import { telefonoHref } from '../lib/contacto';
+
+const ruta = Astro.url.pathname.replace(/\/$/, '') || '/';
+const activo = (href: string) => (href === '/' ? ruta === '/' : ruta.startsWith(href));
+const zgz = empresa.delegaciones.zaragoza;
+const vlc = empresa.delegaciones.valencia;
+---
+
+<header class="sticky top-0 z-40 bg-white shadow-[0_1px_0_rgb(0_0_0/0.06),0_6px_20px_-12px_rgb(15_27_80/0.35)]">
+  <!-- Barra superior (solo escritorio) -->
+  <div class="hidden bg-azul-950 text-sm text-azul-100 md:block">
+    <div class="contenedor flex h-9 items-center justify-between gap-6">
+      <p class="flex items-center gap-2">
+        <Icono nombre="MapPin" class="size-4 text-ambar-400" />
+        {zgz.localidad} ({zgz.provincia}) · {vlc.localidad} ({vlc.provincia})
+      </p>
+      <div class="flex items-center gap-6">
+        <p class="flex items-center gap-2">
+          <Icono nombre="Clock" class="size-4 text-ambar-400" />
+          {empresa.horario.texto}
+        </p>
+        <a href={telefonoHref} class="flex items-center gap-2 font-semibold text-white hover:text-ambar-400">
+          <Icono nombre="Phone" class="size-4 text-ambar-400" />
+          {empresa.telefono.mostrar}
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="contenedor flex h-16 items-center justify-between gap-4 md:h-20">
+    <a href="/" class="shrink-0" aria-label={`${empresa.nombre}, ir a la página de inicio`}>
+      <Image
+        src={logo}
+        alt={`Logotipo de ${empresa.nombre}, transporte de maquinaria`}
+        width={170}
+        densities={[1, 2]}
+        loading="eager"
+        class="h-auto w-[132px] md:w-[170px]"
+      />
+    </a>
+
+    <nav aria-label="Menú principal" class="hidden lg:block">
+      <ul class="flex items-center gap-1">
+        {
+          menu.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                title={item.titulo}
+                aria-current={activo(item.href) ? 'page' : undefined}
+                class:list={[
+                  'relative px-3 py-2 font-titulos text-[1.15rem] font-semibold uppercase tracking-wide text-azul-900 transition-colors hover:text-azul-600',
+                  'after:absolute after:inset-x-3 after:-bottom-0.5 after:h-[3px] after:origin-left after:scale-x-0 after:bg-ambar-500 after:transition-transform hover:after:scale-x-100',
+                  activo(item.href) && 'after:scale-x-100',
+                ]}
+              >
+                {item.texto}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a href={urlPresupuesto} class="boton boton-primario hidden !min-h-11 !px-4 !text-base sm:inline-flex">
+        Pedir presupuesto
+      </a>
+      <a
+        href={telefonoHref}
+        class="flex size-11 items-center justify-center rounded-md bg-azul-700 text-white md:hidden"
+        aria-label={`Llamar al ${empresa.telefono.mostrar}`}
+      >
+        <Icono nombre="Phone" class="size-5" />
+      </a>
+      <button
+        type="button"
+        id="boton-menu"
+        class="flex size-11 items-center justify-center rounded-md border-2 border-azul-900 text-azul-900 lg:hidden"
+        aria-expanded="false"
+        aria-controls="menu-movil"
+        aria-label="Abrir menú"
+      >
+        <span class="icono-abrir"><Icono nombre="Menu" class="size-6" /></span>
+        <span class="icono-cerrar hidden"><Icono nombre="X" class="size-6" /></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Menú desplegable del móvil -->
+  <nav id="menu-movil" aria-label="Menú móvil" class="hidden border-t border-acero-200 bg-white lg:hidden">
+    <ul class="contenedor py-2">
+      {
+        menu.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              aria-current={activo(item.href) ? 'page' : undefined}
+              class:list={[
+                'flex items-center justify-between border-b border-acero-100 py-3.5 font-titulos text-xl font-bold uppercase tracking-wide text-azul-900',
+                activo(item.href) && 'text-azul-600',
+              ]}
+            >
+              {item.texto}
+              <Icono nombre="ChevronRight" class="size-5 text-ambar-600" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="contenedor grid gap-2 pb-5 pt-2">
+      <a href={urlPresupuesto} class="boton boton-primario w-full">Pedir presupuesto</a>
+      <p class="flex items-center justify-center gap-2 pt-1 text-sm text-acero-600">
+        <Icono nombre="Clock" class="size-4 text-ambar-600" />
+        {empresa.horario.texto}
+      </p>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const boton = document.getElementById('boton-menu');
+  const panel = document.getElementById('menu-movil');
+  boton?.addEventListener('click', () => {
+    const abierto = boton.getAttribute('aria-expanded') === 'true';
+    boton.setAttribute('aria-expanded', String(!abierto));
+    boton.setAttribute('aria-label', abierto ? 'Abrir menú' : 'Cerrar menú');
+    panel?.classList.toggle('hidden', abierto);
+    boton.querySelector('.icono-abrir')?.classList.toggle('hidden', !abierto);
+    boton.querySelector('.icono-cerrar')?.classList.toggle('hidden', abierto);
+  });
+</script>

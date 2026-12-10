@@ -1,0 +1,60 @@
+---
+import Foto from '../Foto.astro';
+import Icono from '../Icono.astro';
+import Encabezado from '../Encabezado.astro';
+import { whatsappHref } from '../../lib/contacto';
+import { urlPresupuesto } from '../../data/navegacion';
+
+const puntos = [
+  'Calles estrechas, cascos históricos y obras sin sitio para maniobrar',
+  'Plataforma deslizante: carga y descarga en muy poco espacio',
+  'Miniexcavadoras, dúmperes, rodillos y plataformas elevadoras de hasta 9\u00a0t',
+  'Acordamos contigo el acceso y la hora de entrega',
+];
+---
+
+<section class="py-16 md:py-24" aria-labelledby="titulo-urbano">
+  <div class="contenedor grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+    <div class="relative">
+      <div class="absolute -left-3 -top-3 h-full w-full rounded-lg bg-[repeating-linear-gradient(-45deg,var(--color-ambar-500)_0_14px,var(--color-azul-950)_14px_28px)]" aria-hidden="true"></div>
+      <Foto
+        src="flota/camion-2-ejes-plataforma-deslizante-ciudad"
+        alt="Camión de 2 ejes de Grúas AISA con plataforma deslizante, preparado para entregas de maquinaria en el centro de Zaragoza"
+        proporcion={4 / 5}
+        posicion="center"
+        sizes="(min-width: 1024px) 480px, 100vw"
+        anchoMax={1000}
+        class="relative aspect-[4/5] w-full rounded-lg object-cover shadow-xl"
+      />
+    </div>
+    <div>
+      <Encabezado antetitulo="Entregas en ciudad" titulo="El camión que entra donde otros no llegan" id="titulo-urbano">
+        Muchas obras del centro de Zaragoza no tienen sitio para un camión grande. Para eso tenemos un camión de
+        <strong class="text-azul-900">2 ejes</strong>, más corto y manejable, con plataforma deslizante y
+        <strong class="text-azul-900">9 toneladas de carga útil</strong>.
+      </Encabezado>
+      <ul class="mt-6 space-y-3">
+        {
+          puntos.map((p) => (
+            <li class="flex gap-3 text-lg text-acero-700">
+              <Icono nombre="CircleCheck" class="mt-0.5 size-6 shrink-0 text-ambar-600" />
+              {p}
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a href={urlPresupuesto} class="boton boton-azul">Pedir presupuesto</a>
+        <a
+          href={whatsappHref('Hola, necesito llevar una máquina al centro de Zaragoza. ¿Me podéis dar presupuesto?')}
+          target="_blank"
+          rel="noopener"
+          class="boton boton-contorno"
+        >
+          <Icono nombre="whatsapp" class="size-5" />
+          Consultar por WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

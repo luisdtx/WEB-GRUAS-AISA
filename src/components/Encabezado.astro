@@ -1,0 +1,31 @@
+---
+// Título de sección: antetítulo con la raya del logo + título grande + texto opcional.
+interface Props {
+  antetitulo?: string;
+  titulo: string;
+  nivel?: 'h1' | 'h2' | 'h3';
+  claro?: boolean;
+  centrado?: boolean;
+  id?: string;
+  class?: string;
+}
+const { antetitulo, titulo, nivel = 'h2', claro = false, centrado = false, id, class: clase } = Astro.props;
+const Etiqueta = nivel;
+---
+
+<div class:list={['max-w-3xl', centrado && 'mx-auto text-center', clase]}>
+  {antetitulo && <p class:list={['antetitulo', claro && 'antetitulo-claro', centrado && 'justify-center']}>{antetitulo}</p>}
+  <Etiqueta
+    id={id}
+    class:list={['mt-3 text-[2.35rem] uppercase sm:text-5xl', claro ? 'text-white' : 'text-azul-900']}
+  >
+    {titulo}
+  </Etiqueta>
+  {
+    Astro.slots.has('default') && (
+      <div class:list={['mt-4 text-lg leading-relaxed', claro ? 'text-azul-100' : 'text-acero-600']}>
+        <slot />
+      </div>
+    )
+  }
+</div>

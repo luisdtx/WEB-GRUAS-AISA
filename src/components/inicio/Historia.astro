@@ -1,0 +1,39 @@
+---
+import Foto from '../Foto.astro';
+import Icono from '../Icono.astro';
+import Encabezado from '../Encabezado.astro';
+import empresa from '../../data/empresa.json';
+---
+
+<section class="py-16 md:py-24" aria-labelledby="titulo-historia">
+  <div class="contenedor grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+    <div class="order-2 lg:order-1">
+      <Encabezado
+        antetitulo={`${empresa.historia.nombreOriginal} · ${empresa.historia.anoFundacion}`}
+        titulo="Del taller de chapa y pintura al transporte de maquinaria"
+        id="titulo-historia"
+      >
+        En {empresa.historia.anoFundacion} abrimos {empresa.historia.nombreOriginal} en La Almunia de Doña Godina:
+        chapa, pintura y venta de coches. Con los años pasamos a transportar maquinaria, y el taller sigue con
+        nosotros, dedicado a mantener nuestra flota a punto.
+      </Encabezado>
+      <a
+        href="/talleres-aisa-historia"
+        class="mt-7 inline-flex items-center gap-2 font-titulos text-xl font-bold uppercase tracking-wide text-azul-700 hover:text-azul-500"
+      >
+        Conoce nuestra historia
+        <Icono nombre="ArrowRight" class="size-5" />
+      </a>
+    </div>
+    <div class="order-1 lg:order-2">
+      <Foto
+        src="historia/rotulando-camion-gruas-aisa"
+        alt="Rotulando con el logotipo de Grúas AISA uno de los camiones de la flota en La Almunia de Doña Godina"
+        proporcion={4 / 3}
+        sizes="(min-width: 1024px) 560px, 100vw"
+        anchoMax={1200}
+        class="aspect-[4/3] w-full rounded-lg object-cover shadow-xl"
+      />
+    </div>
+  </div>
+</section>

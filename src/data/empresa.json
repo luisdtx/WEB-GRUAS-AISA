@@ -1,0 +1,208 @@
+{
+  "nombre": "Grúas AISA",
+  "nombreComercialLogo": "GRUAS AISA",
+  "eslogan": "Transporte de maquinaria",
+  "razonSocial": "[RAZÓN SOCIAL]",
+  "cif": "[CIF]",
+  "domicilioSocial": "[DOMICILIO SOCIAL]",
+  "registroMercantil": "[DATOS REGISTRO MERCANTIL]",
+  "historia": {
+    "anoFundacion": 1970,
+    "nombreOriginal": "Talleres Aisa",
+    "fundador": "[FUNDADOR DEL TALLER]",
+    "anoPasoATransporte": "[AÑO PASO A TRANSPORTE]",
+    "especialidadOriginal": "chapa y pintura, y venta de vehículos"
+  },
+  "web": {
+    "url": "https://www.dominio-pendiente.es",
+    "dominio": "[DOMINIO]"
+  },
+  "telefono": {
+    "mostrar": "609 905 047",
+    "enlace": "+34609905047"
+  },
+  "whatsapp": {
+    "numero": "34609905047",
+    "mensaje": "Hola, quiero pedir presupuesto para transportar una máquina."
+  },
+  "email": "[EMAIL]",
+  "horario": {
+    "texto": "Lunes a viernes, de 7:00 a 18:00",
+    "dias": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    "abre": "07:00",
+    "cierra": "18:00"
+  },
+  "redes": {
+    "facebook": "",
+    "instagram": "",
+    "linkedin": "",
+    "youtube": "",
+    "tiktok": ""
+  },
+  "delegaciones": {
+    "zaragoza": {
+      "id": "zaragoza",
+      "nombre": "Grúas AISA Zaragoza",
+      "nombreCorto": "Zaragoza",
+      "url": "/transporte-maquinaria-zaragoza",
+      "direccion": "[CALLE Y NÚMERO LA ALMUNIA]",
+      "codigoPostal": "50100",
+      "localidad": "La Almunia de Doña Godina",
+      "provincia": "Zaragoza",
+      "comunidad": "Aragón",
+      "telefono": "609 905 047",
+      "telefonoEnlace": "+34609905047",
+      "email": "[EMAIL]",
+      "desde": 1970,
+      "descripcionCorta": "Nuestra base de siempre, en La Almunia de Doña Godina, a unos 50 km de Zaragoza por la A-2. Desde aquí cubrimos Zaragoza capital, la provincia y todo Aragón.",
+      "zonas": [
+        "Zaragoza capital",
+        "La Almunia y Valdejalón",
+        "Calatayud",
+        "Cariñena",
+        "Ejea de los Caballeros",
+        "Tarazona",
+        "Caspe",
+        "Huesca",
+        "Teruel",
+        "Todo Aragón"
+      ],
+      "areaServicioSchema": ["Zaragoza", "Provincia de Zaragoza", "Aragón"]
+    },
+    "valencia": {
+      "id": "valencia",
+      "nombre": "Grúas AISA Valencia",
+      "nombreCorto": "Valencia",
+      "url": "/transporte-maquinaria-valencia",
+      "direccion": "[CALLE Y NÚMERO PUERTO DE SAGUNTO]",
+      "codigoPostal": "46520",
+      "localidad": "Puerto de Sagunto",
+      "provincia": "Valencia",
+      "comunidad": "Comunidad Valenciana",
+      "telefono": "609 905 047",
+      "telefonoEnlace": "+34609905047",
+      "email": "[EMAIL]",
+      "desde": 2026,
+      "descripcionCorta": "Delegación abierta en 2026 en Puerto de Sagunto, donde arranca la A-23 que une Valencia con Aragón. Cubrimos Valencia, Castellón y toda la Comunidad Valenciana.",
+      "zonas": [
+        "Puerto de Sagunto y Sagunto",
+        "Camp de Morvedre",
+        "Valencia capital y área metropolitana",
+        "Castellón",
+        "Toda la Comunidad Valenciana",
+        "Rutas Valencia – Aragón por la A-23"
+      ],
+      "areaServicioSchema": ["Valencia", "Provincia de Valencia", "Castellón", "Comunidad Valenciana"]
+    }
+  },
+  "flota": [
+    {
+      "id": "zgz-pluma",
+      "delegacion": "zaragoza",
+      "unidades": 1,
+      "nombre": "Camión portamaquinaria con pluma",
+      "tipo": "rigido",
+      "ejes": 3,
+      "cargaUtil": "9 t",
+      "pluma": "Pluma de 3.000 kg",
+      "plataforma": "[MEDIDAS PLATAFORMA CAMIÓN CON PLUMA]",
+      "uso": "Carga y descarga sin rampas ni muelle: la pluma eleva la máquina o el material y lo deja donde lo necesitas.",
+      "ideal": ["Obras sin espacio para rampas", "Casetas, contenedores y material paletizado", "Maquinaria y equipos ligeros"],
+      "imagen": "flota/camion-3-ejes-pluma-3000-kg-zaragoza",
+      "alt": "Camión portamaquinaria de 3 ejes de Grúas AISA con pluma de 3.000 kg para carga y descarga en Zaragoza"
+    },
+    {
+      "id": "zgz-deslizante-12t",
+      "delegacion": "zaragoza",
+      "unidades": 2,
+      "nombre": "Camión portamaquinaria con plataforma deslizante",
+      "tipo": "rigido",
+      "ejes": 3,
+      "cargaUtil": "12 t",
+      "pluma": "",
+      "plataforma": "8 m de largo × 2,5 m de ancho",
+      "uso": "La plataforma se desliza hacia atrás y baja hasta el suelo, así la máquina sube con poca pendiente y sin rampas largas.",
+      "ideal": ["Miniexcavadoras y excavadoras de hasta 12 t", "Manipuladores telescópicos y plataformas elevadoras", "Tractores y maquinaria agrícola"],
+      "imagen": "portada/camion-3-ejes-plataformas-elevadoras-aragon",
+      "alt": "Camión portamaquinaria de 3 ejes con plataforma deslizante transportando plataformas elevadoras en Aragón"
+    },
+    {
+      "id": "zgz-ciudad-2-ejes",
+      "delegacion": "zaragoza",
+      "unidades": 1,
+      "nombre": "Camión urbano de 2 ejes con plataforma deslizante",
+      "tipo": "rigido",
+      "ejes": 2,
+      "cargaUtil": "9 t",
+      "pluma": "",
+      "plataforma": "[MEDIDAS PLATAFORMA CAMIÓN 2 EJES]",
+      "uso": "Más corto y manejable: entra en el centro de Zaragoza, en calles estrechas y en zonas donde un camión grande no puede maniobrar.",
+      "ideal": ["Entregas en el centro de la ciudad", "Obras en calles estrechas y cascos históricos", "Miniexcavadoras, dúmperes y rodillos"],
+      "imagen": "flota/camion-2-ejes-miniexcavadora-zaragoza",
+      "alt": "Camión de 2 ejes de Grúas AISA con plataforma deslizante transportando una miniexcavadora, ideal para el centro de Zaragoza",
+      "destacado": true
+    },
+    {
+      "id": "zgz-trailer",
+      "delegacion": "zaragoza",
+      "unidades": 1,
+      "nombre": "Tráiler de caja abierta con portabobinas",
+      "tipo": "trailer",
+      "ejes": null,
+      "cargaUtil": "[CARGA ÚTIL TRÁILER]",
+      "pluma": "",
+      "plataforma": "Caja abierta con portabobinas",
+      "uso": "Para transporte de mercancías: bobinas, perfiles, material de construcción y carga general en caja abierta.",
+      "ideal": ["Bobinas de acero", "Material de construcción", "Carga general y paletizada"],
+      "imagen": "servicios/trailer-transporte-mercancias",
+      "alt": "Tráiler de caja abierta para transporte de mercancías y bobinas"
+    },
+    {
+      "id": "vlc-deslizante-12t",
+      "delegacion": "valencia",
+      "unidades": 1,
+      "nombre": "Camión portamaquinaria con plataforma deslizante",
+      "tipo": "rigido",
+      "ejes": 3,
+      "cargaUtil": "12 t",
+      "pluma": "",
+      "plataforma": "8 m de largo × 2,5 m de ancho",
+      "uso": "La plataforma se desliza hacia atrás y baja hasta el suelo, así la máquina sube con poca pendiente y sin rampas largas.",
+      "ideal": ["Miniexcavadoras y excavadoras de hasta 12 t", "Plataformas elevadoras y manipuladores", "Maquinaria agrícola"],
+      "imagen": "valencia/camion-3-ejes-plataforma-deslizante-valencia",
+      "alt": "Camión portamaquinaria de 3 ejes con plataforma deslizante de Grúas AISA en Valencia"
+    },
+    {
+      "id": "vlc-trailer",
+      "delegacion": "valencia",
+      "unidades": 1,
+      "nombre": "Tráiler de caja abierta con portabobinas",
+      "tipo": "trailer",
+      "ejes": null,
+      "cargaUtil": "[CARGA ÚTIL TRÁILER]",
+      "pluma": "",
+      "plataforma": "Caja abierta con portabobinas",
+      "uso": "Para transporte de mercancías: bobinas, perfiles, material de construcción y carga general en caja abierta.",
+      "ideal": ["Bobinas de acero", "Material de construcción", "Carga general y paletizada"],
+      "imagen": "valencia/trailer-portabobinas-valencia",
+      "alt": "Tráiler de caja abierta con portabobinas de Grúas AISA en Valencia"
+    }
+  ],
+  "clientes": [
+    { "nombre": "Italpannelli", "logo": "clientes/italpannelli" },
+    { "nombre": "Valquisa", "logo": "clientes/valquisa" },
+    { "nombre": "Kyorent", "logo": "clientes/kyorent" },
+    { "nombre": "Alayan", "logo": "clientes/alayan" },
+    { "nombre": "Axor Rentals", "logo": "clientes/axor-rentals" },
+    { "nombre": "Unamsa", "logo": "clientes/unamsa" },
+    { "nombre": "Maxber", "logo": "clientes/maxber" }
+  ],
+  "tiposCliente": [
+    "Empresas de alquiler de maquinaria",
+    "Concesionarios y distribuidores",
+    "Constructoras",
+    "Ayuntamientos",
+    "Agricultores",
+    "Particulares"
+  ]
+}

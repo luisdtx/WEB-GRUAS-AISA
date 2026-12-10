@@ -1,0 +1,100 @@
+---
+/**
+ * Muestra una foto de src/assets/images optimizada (WebP, varios tamaños, carga diferida).
+ * Si la foto todavía no existe, enseña un recuadro "Foto pendiente" con el nombre que debe tener.
+ *
+ * Uso: <Foto src="flota/camion-2-ejes-miniexcavadora-zaragoza" alt="..." sizes="(min-width: 768px) 50vw, 100vw" />
+ */
+import { Image } from 'astro:assets';
+import { buscarImagen } from '../lib/imagenes';
+import Icono from './Icono.astro';
+
+interface Props {
+  /** Ruta dentro de src/assets/images, sin extensión */
+  src: string;
+  /** Descripción de la foto (importante para Google y accesibilidad) */
+  alt: string;
+  /** Ancho que ocupa la foto en pantalla, para elegir el tamaño adecuado */
+  sizes?: string;
+  class?: string;
+  /** true solo para la foto principal de arriba de la página */
+  prioridad?: boolean;
+  /** Ancho máximo que se genera */
+  anchoMax?: number;
+  /** Recorte ancho/alto, por ejemplo 4/3. Sin valor se mantiene la foto entera. */
+  proporcion?: number;
+  /** Qué parte de la foto se conserva al recortar (como object-position) */
+  posicion?: string;
+  style?: string;
+}
+
+const {
+  src,
+  alt,
+  sizes = '100vw',
+  class: clase = '',
+  prioridad = false,
+  anchoMax = 1600,
+  proporcion,
+  posicion = 'center',
+  style,
+} = Astro.props;
+
+const img = buscarImagen(src);
+
+// El recorte en el servidor solo admite posiciones con palabras (center, top, bottom, left, right…).
+// Si la posición lleva porcentajes ("center 62%"), la foto se genera entera y el navegador la encuadra.
+const PALABRAS =
+  /^(center|centre|top|bottom|left|right|right top|right bottom|left top|left bottom|entropy|attention)$/;
+const recortarEnServidor = Boolean(proporcion) && PALABRAS.test(posicion);
+const estilo = [style, proporcion && !recortarEnServidor ? `object-position:${posicion}` : null]
+  .filter(Boolean)
+  .join(';') || undefined;
+
+let ancho = 0;
+let alto = 0;
+let anchos: number[] = [];
+if (img) {
+  ancho = Math.min(img.width, anchoMax);
+  alto = recortarEnServidor && proporcion ? Math.round(ancho / proporcion) : Math.round((ancho * img.height) / img.width);
+  if (recortarEnServidor && proporcion && alto > img.height) {
+    alto = img.height;
+    ancho = Math.round(alto * proporcion);
+  }
+  anchos = [360, 480, 640, 800, 1024, 1280, 1600, 1920].filter((w) => w < ancho * 0.92);
+  anchos.push(ancho);
+}
+---
+
+{
+  img ? (
+    <Image
+      src={img}
+      alt={alt}
+      width={ancho}
+      height={alto}
+      widths={anchos}
+      sizes={sizes}
+      fit={recortarEnServidor ? 'cover' : undefined}
+      position={recortarEnServidor ? posicion : undefined}
+      format="webp"
+      quality={68}
+      priority={prioridad}
+      class={clase}
+      style={estilo}
+    />
+  ) : (
+    <div
+      class:list={[
+        'foto-pendiente flex flex-col items-center justify-center gap-2 border-2 border-dashed border-ambar-600 bg-[repeating-linear-gradient(-45deg,#f5f6f8_0_14px,#eceef2_14px_28px)] p-4 text-center text-acero-600',
+        clase,
+      ]}
+      role="img"
+      aria-label={alt}
+    >
+      <Icono nombre="Camera" class="size-8 text-ambar-600" />
+      <span class="font-titulos text-lg font-bold uppercase tracking-wide text-acero-700">Foto pendiente</span>
+      <code class="max-w-full break-all text-xs">{src}.jpg</code>
+    </div>
+  )
+}

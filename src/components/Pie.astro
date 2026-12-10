@@ -1,0 +1,129 @@
+---
+import { Image } from 'astro:assets';
+import logoBlanco from '../assets/images/marca/logo-gruas-aisa-blanco.png';
+import Icono from './Icono.astro';
+import empresa from '../data/empresa.json';
+import { menu, enlacesLegales, urlPresupuesto } from '../data/navegacion';
+import { telefonoHref, whatsappHref, resaltarMarcadores, listaDelegaciones } from '../lib/contacto';
+
+const ano = new Date().getFullYear();
+const redes = Object.entries(empresa.redes).filter(([, url]) => url);
+---
+
+<footer class="bg-azul-950 text-azul-100">
+  <div class="franja-obra" aria-hidden="true"></div>
+  <div class="contenedor grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_0.8fr]">
+    <div>
+      <Image
+        src={logoBlanco}
+        alt={`Logotipo de ${empresa.nombre}`}
+        width={180}
+        densities={[1, 2]}
+        class="h-auto w-[170px]"
+      />
+      <p class="mt-5 max-w-xs leading-relaxed">
+        Transporte de maquinaria y mercancías en Zaragoza, Aragón y la Comunidad Valenciana. Empresa familiar desde {
+          empresa.historia.anoFundacion
+        }.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-2">
+        <a href={telefonoHref} class="boton boton-primario !min-h-11 !text-base">
+          <Icono nombre="Phone" class="size-5" />
+          {empresa.telefono.mostrar}
+        </a>
+        <a href={whatsappHref()} class="boton boton-whatsapp !min-h-11 !text-base" target="_blank" rel="noopener">
+          <Icono nombre="whatsapp" class="size-5" />
+          WhatsApp
+        </a>
+      </div>
+    </div>
+
+    {
+      listaDelegaciones.map((d) => (
+        <div>
+          <h2 class="font-titulos text-2xl font-bold uppercase text-white">
+            <a href={d.url} class="hover:text-ambar-400">
+              {d.nombre}
+            </a>
+          </h2>
+          <ul class="mt-4 space-y-3 text-[0.95rem]">
+            <li class="flex gap-3">
+              <Icono nombre="MapPin" class="mt-0.5 size-5 shrink-0 text-ambar-400" />
+              <span>
+                <span set:html={resaltarMarcadores(d.direccion)} />
+                <br />
+                {d.codigoPostal} {d.localidad} ({d.provincia})
+              </span>
+            </li>
+            <li class="flex gap-3">
+              <Icono nombre="Phone" class="mt-0.5 size-5 shrink-0 text-ambar-400" />
+              <a href={`tel:${d.telefonoEnlace}`} class="hover:text-white">
+                {d.telefono}
+              </a>
+            </li>
+            <li class="flex gap-3">
+              <Icono nombre="Mail" class="mt-0.5 size-5 shrink-0 text-ambar-400" />
+              <span set:html={resaltarMarcadores(d.email)} />
+            </li>
+            <li class="flex gap-3">
+              <Icono nombre="Clock" class="mt-0.5 size-5 shrink-0 text-ambar-400" />
+              <span>{empresa.horario.texto}</span>
+            </li>
+          </ul>
+        </div>
+      ))
+    }
+
+    <nav aria-label="Enlaces del pie">
+      <h2 class="font-titulos text-2xl font-bold uppercase text-white">La web</h2>
+      <ul class="mt-4 space-y-2">
+        {
+          menu.map((item) => (
+            <li>
+              <a href={item.href} class="hover:text-white hover:underline">
+                {item.texto}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a href={urlPresupuesto} class="font-semibold text-ambar-400 hover:underline">
+            Pedir presupuesto
+          </a>
+        </li>
+      </ul>
+      {
+        redes.length > 0 && (
+          <ul class="mt-6 flex flex-wrap gap-3">
+            {redes.map(([red, url]) => (
+              <li>
+                <a href={url} class="capitalize hover:text-white" target="_blank" rel="noopener">
+                  {red}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </nav>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div class="contenedor flex flex-col gap-3 py-6 text-sm text-azul-200 md:flex-row md:items-center md:justify-between">
+      <p>
+        © {ano} {empresa.nombre} · <span set:html={resaltarMarcadores(empresa.razonSocial)} />
+      </p>
+      <ul class="flex flex-wrap gap-x-5 gap-y-2">
+        {
+          enlacesLegales.map((l) => (
+            <li>
+              <a href={l.href} class="hover:text-white hover:underline">
+                {l.texto}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</footer>

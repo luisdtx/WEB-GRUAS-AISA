@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import Encabezado from '../Encabezado.astro';
+import empresa from '../../data/empresa.json';
+import { buscarImagen } from '../../lib/imagenes';
+
+// Si añades el logotipo de un cliente en src/assets/images/clientes/ con el nombre indicado
+// en empresa.json, aparecerá solo. Mientras tanto se muestra el nombre.
+const clientes = empresa.clientes.map((c) => ({ ...c, img: buscarImagen(c.logo) }));
+---
+
+<section class="py-16 md:py-20" aria-labelledby="titulo-clientes">
+  <div class="contenedor">
+    <Encabezado antetitulo="Clientes" titulo="Empresas que confían en nosotros" id="titulo-clientes" centrado>
+      Alquiladores de maquinaria, fabricantes y constructoras de Aragón y la Comunidad Valenciana.
+    </Encabezado>
+    <ul class="mx-auto mt-10 grid max-w-5xl grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+      {
+        clientes.map((c) => (
+          <li class="flex h-24 items-center justify-center rounded-lg bg-white px-4 ring-1 ring-acero-200">
+            {c.img ? (
+              <Image
+                src={c.img}
+                alt={`Logotipo de ${c.nombre}, cliente de Grúas AISA`}
+                height={56}
+                densities={[1, 2]}
+                class="max-h-14 w-auto object-contain opacity-80 grayscale transition hover:opacity-100 hover:grayscale-0"
+              />
+            ) : (
+              <span class="text-center font-titulos text-2xl font-bold uppercase tracking-wide text-acero-500">{c.nombre}</span>
+            )}
+          </li>
+        ))
+      }
+      <li class="flex h-24 items-center justify-center rounded-lg border-2 border-dashed border-acero-200 px-4 text-center text-sm font-semibold text-acero-500">
+        y muchos más clientes y particulares
+      </li>
+    </ul>
+    <ul class="mx-auto mt-8 flex max-w-4xl flex-wrap justify-center gap-2">
+      {
+        empresa.tiposCliente.map((t) => (
+          <li class="rounded-full bg-azul-50 px-4 py-1.5 text-sm font-semibold text-azul-800">{t}</li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

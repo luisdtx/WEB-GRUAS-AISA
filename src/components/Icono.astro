@@ -1,0 +1,44 @@
+---
+/**
+ * Iconos de Lucide (líneas) y el logotipo de WhatsApp (Simple Icons).
+ * Uso: <Icono nombre="Phone" class="size-5" />
+ */
+import * as lucide from 'lucide-static';
+import { siWhatsapp } from 'simple-icons';
+
+interface Props {
+  nombre: string;
+  class?: string;
+  titulo?: string;
+  trazo?: number;
+}
+
+const { nombre, class: clase = 'size-5', titulo, trazo = 2 } = Astro.props;
+
+let interior: string;
+let esMarca = false;
+if (nombre === 'whatsapp') {
+  interior = `<path d="${siWhatsapp.path}"/>`;
+  esMarca = true;
+} else {
+  const svg = (lucide as unknown as Record<string, string>)[nombre];
+  if (!svg) throw new Error(`Icono no encontrado: ${nombre}`);
+  interior = svg.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+}
+const contenido = (titulo ? `<title>${titulo}</title>` : '') + interior;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  class={clase}
+  aria-hidden={titulo ? undefined : 'true'}
+  role={titulo ? 'img' : undefined}
+  fill={esMarca ? 'currentColor' : 'none'}
+  stroke={esMarca ? 'none' : 'currentColor'}
+  stroke-width={esMarca ? undefined : trazo}
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  focusable="false"
+  set:html={contenido}
+/>

@@ -1,0 +1,91 @@
+---
+import Foto from '../Foto.astro';
+import Icono from '../Icono.astro';
+import Encabezado from '../Encabezado.astro';
+
+const servicios = [
+  {
+    titulo: 'Maquinaria de construcción',
+    icono: 'Construction',
+    texto:
+      'Excavadoras y miniexcavadoras, manipuladores telescópicos, plataformas elevadoras, dúmperes, rodillos y carretillas. Para alquiladores, concesionarios y constructoras.',
+    imagen: 'flota/camion-2-ejes-miniexcavadora-zaragoza',
+    alt: 'Transporte de una miniexcavadora en camión portamaquinaria de Grúas AISA en Zaragoza',
+    grande: true,
+  },
+  {
+    titulo: 'Maquinaria agrícola',
+    icono: 'Tractor',
+    texto:
+      'Tractores, aperos, atomizadores y cosechadoras pequeñas. Del concesionario a la finca, o de una finca a otra.',
+    imagen: 'servicios/transporte-tractor-maquinaria-agricola',
+    alt: 'Tractor trabajando en un viñedo: transporte de tractores y maquinaria agrícola en Aragón',
+  },
+  {
+    titulo: 'Entregas en el centro urbano',
+    icono: 'Building2',
+    texto:
+      'Con nuestro camión de 2 ejes entramos en el centro de Zaragoza, en calles estrechas y zonas de acceso difícil.',
+    imagen: 'servicios/miniexcavadora-obra-centro-ciudad',
+    alt: 'Miniexcavadora en una obra urbana: entrega de maquinaria en el centro de la ciudad',
+  },
+  {
+    titulo: 'Carga y descarga con pluma',
+    icono: 'Forklift',
+    texto:
+      'Camión con pluma de 3.000 kg para cargar y descargar sin rampas ni muelle: casetas, contenedores, material y equipos ligeros.',
+    imagen: 'flota/pluma-3000-kg-detalle',
+    alt: 'Pluma de 3.000 kg montada tras la cabina de un camión de Grúas AISA, junto a una excavadora',
+    posicion: 'top',
+  },
+  {
+    titulo: 'Transporte de mercancías',
+    icono: 'Package',
+    texto:
+      'Tráileres de caja abierta con portabobinas para bobinas, perfiles, material de construcción y carga general.',
+    imagen: 'servicios/trailer-transporte-mercancias',
+    alt: 'Tráiler de caja abierta para transporte de mercancías y bobinas',
+  },
+];
+---
+
+<section class="py-16 md:py-24" aria-labelledby="titulo-servicios">
+  <div class="contenedor">
+    <Encabezado antetitulo="Qué transportamos" titulo="Todo tipo de maquinaria" id="titulo-servicios">
+      Si cabe en nuestros camiones, la movemos. Dinos qué máquina es, cuánto pesa y adónde va, y te decimos qué
+      camión necesitas.
+    </Encabezado>
+
+    <ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        servicios.map((s) => (
+          <li
+            class:list={[
+              'group flex flex-col overflow-hidden rounded-lg bg-white ring-1 ring-acero-200',
+              s.grande && 'sm:col-span-2',
+            ]}
+          >
+            <div class:list={['relative overflow-hidden', s.grande ? 'aspect-[16/9] sm:aspect-[21/9]' : 'aspect-[16/10]']}>
+              <Foto
+                src={s.imagen}
+                alt={s.alt}
+                proporcion={s.grande ? 21 / 9 : 16 / 10}
+                posicion={s.posicion ?? 'center'}
+                sizes={s.grande ? '(min-width: 1024px) 780px, 100vw' : '(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw'}
+                anchoMax={s.grande ? 1400 : 900}
+                class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+              />
+            </div>
+            <div class="flex flex-1 flex-col border-t-4 border-ambar-500 p-6">
+              <h3 class="flex items-center gap-3 text-2xl uppercase text-azul-900">
+                <Icono nombre={s.icono} class="size-7 shrink-0 text-azul-600" trazo={1.75} />
+                {s.titulo}
+              </h3>
+              <p class="mt-3 leading-relaxed text-acero-600">{s.texto}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

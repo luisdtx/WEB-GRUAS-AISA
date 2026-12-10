@@ -1,0 +1,49 @@
+# Web de Grúas AISA
+
+Web de Grúas AISA: transporte de maquinaria en Zaragoza, Aragón y Valencia.
+Está hecha con **Astro** (genera páginas rápidas y sencillas de alojar) y **Tailwind CSS** (el diseño).
+
+## Dónde está cada cosa
+
+| Quiero cambiar… | Archivo o carpeta |
+|---|---|
+| Teléfono, email, direcciones, horario, flota, clientes, redes | `src/data/empresa.json` |
+| Fotos | `src/assets/images/<sección>/` (lee `FOTOS.md`) |
+| Menú de la web | `src/data/navegacion.ts` |
+| Textos de la portada | `src/pages/index.astro` y `src/components/inicio/` |
+| Colores y tipografías | `src/styles/global.css` |
+| Datos que faltan por rellenar | `PENDIENTES.md` (o ejecuta `npm run pendientes`) |
+
+## Cómo ver la web en tu ordenador
+
+Solo hace falta prepararlo la primera vez:
+
+1. Instala **Node.js** (versión LTS) desde https://nodejs.org. Sigue el instalador con las opciones por defecto.
+2. Descomprime la carpeta de la web donde quieras, por ejemplo en el Escritorio.
+3. Abre una terminal dentro de esa carpeta:
+   - **Windows:** abre la carpeta, haz clic en la barra de direcciones de arriba, escribe `cmd` y pulsa Intro.
+   - **Mac:** clic derecho sobre la carpeta → "Nuevo terminal en la carpeta".
+4. Escribe esto y pulsa Intro (descarga lo necesario; tarda un par de minutos y solo se hace una vez):
+
+   ```bash
+   npm install
+   ```
+
+Cada vez que quieras ver la web:
+
+```bash
+npm run dev
+```
+
+Abre el navegador en **http://localhost:4321**. Si cambias un texto o un dato y guardas el archivo,
+la página se actualiza sola. Para pararla, vuelve a la terminal y pulsa `Ctrl + C`.
+
+## Otras órdenes útiles
+
+| Orden | Para qué sirve |
+|---|---|
+| `npm run build` | Construye la web final en la carpeta `dist/` (lo que se publica) |
+| `npm run preview` | Muestra la web final ya construida, para revisarla antes de publicar |
+| `npm run pendientes` | Lista los datos que faltan por rellenar |
+
+La publicación en internet, el panel del blog y el formulario se explican en las siguientes fases.

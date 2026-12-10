@@ -1,0 +1,48 @@
+---
+import Encabezado from '../Encabezado.astro';
+import Icono from '../Icono.astro';
+
+const pasos = [
+  {
+    titulo: 'Cuéntanos qué hay que mover',
+    texto: 'Tipo de máquina, peso aproximado, origen, destino y fecha. Por el formulario, por teléfono o por WhatsApp.',
+    icono: 'MessageCircle',
+  },
+  {
+    titulo: 'Te damos presupuesto',
+    texto: 'Te decimos qué camión es el adecuado y cuánto cuesta. Sin compromiso.',
+    icono: 'ClipboardList',
+  },
+  {
+    titulo: 'Recogemos y entregamos',
+    texto: 'Cargamos, sujetamos bien la máquina y la dejamos donde la necesitas, en la fecha acordada.',
+    icono: 'Truck',
+  },
+];
+---
+
+<section class="bg-acero-50 py-16 md:py-20" aria-labelledby="titulo-pasos">
+  <div class="contenedor">
+    <Encabezado antetitulo="Cómo trabajamos" titulo="Pedir presupuesto es fácil" id="titulo-pasos" />
+    <ol class="mt-10 grid gap-6 md:grid-cols-3">
+      {
+        pasos.map((p, i) => (
+          <li class="relative overflow-hidden rounded-lg bg-white p-7 ring-1 ring-acero-200">
+            <span
+              class="pointer-events-none absolute right-5 top-3 font-titulos text-8xl font-extrabold leading-none text-azul-50"
+              aria-hidden="true"
+            >
+              {i + 1}
+            </span>
+            <Icono nombre={p.icono} class="relative size-9 text-ambar-600" trazo={1.75} />
+            <h3 class="relative mt-4 text-2xl uppercase text-azul-900">
+              <span class="sr-only">Paso {i + 1}: </span>
+              {p.titulo}
+            </h3>
+            <p class="relative mt-2 leading-relaxed text-acero-600">{p.texto}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
