@@ -27,3 +27,18 @@ export function buscarImagen(ruta: string | string[]): ImageMetadata | undefined
   }
   return undefined;
 }
+
+/**
+ * Todas las fotos de una carpeta (sin subcarpetas), ordenadas por nombre.
+ * Se usa en el álbum de fotos antiguas: basta con dejar las fotos en la carpeta.
+ */
+export function imagenesDeCarpeta(carpeta: string): { ruta: string; nombre: string; imagen: ImageMetadata }[] {
+  const prefijo = `/src/assets/images/${carpeta}/`;
+  return Object.entries(archivos)
+    .filter(([ruta]) => ruta.startsWith(prefijo) && !ruta.slice(prefijo.length).includes('/'))
+    .sort(([a], [b]) => a.localeCompare(b, 'es', { numeric: true }))
+    .map(([ruta, m]) => {
+      const nombre = ruta.slice(prefijo.length).replace(/\.[^.]+$/, '');
+      return { ruta: `${carpeta}/${nombre}`, nombre, imagen: m.default };
+    });
+}

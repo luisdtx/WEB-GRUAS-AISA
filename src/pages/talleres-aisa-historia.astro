@@ -1,0 +1,292 @@
+---
+import { getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Portada from '../components/Portada.astro';
+import Migas from '../components/Migas.astro';
+import Encabezado from '../components/Encabezado.astro';
+import Foto from '../components/Foto.astro';
+import Icono from '../components/Icono.astro';
+import LlamadaAccion from '../components/LlamadaAccion.astro';
+import Delegaciones from '../components/inicio/Delegaciones.astro';
+import LineaTiempo, { type Hito } from '../components/historia/LineaTiempo.astro';
+import AlbumFotos from '../components/historia/AlbumFotos.astro';
+import PreguntasFrecuentes from '../components/delegacion/PreguntasFrecuentes.astro';
+import empresa from '../data/empresa.json';
+import { buscarImagen } from '../lib/imagenes';
+import { organizacion, idOrganizacion } from '../lib/schema';
+import {
+  anosDeHistoria,
+  totalCamiones,
+  totalTrailers,
+  direccionCompleta,
+  resaltarMarcadores,
+} from '../lib/contacto';
+
+const h = empresa.historia;
+const zgz = empresa.delegaciones.zaragoza;
+const vlc = empresa.delegaciones.valencia;
+const titulo = 'Talleres Aisa: nuestra historia desde 1970 | Grúas AISA';
+const url = new URL('/talleres-aisa-historia', Astro.site).href;
+
+const logo = await getImage({ src: buscarImagen('marca/logo-gruas-aisa')!, width: 600, format: 'png' });
+const schema = [
+  organizacion(Astro.site!, new URL(logo.src, Astro.site).href),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    '@id': `${url}#pagina`,
+    url,
+    name: titulo,
+    inLanguage: 'es-ES',
+    about: { '@id': idOrganizacion(Astro.site!) },
+  },
+];
+
+const hitos: Hito[] = [
+  {
+    ano: String(h.anoFundacion),
+    icono: 'Paintbrush',
+    titulo: `Abre ${h.nombreOriginal}`,
+    texto: `${h.fundador} abre en ${zgz.localidad} un taller de chapa y pintura. Golpes, arañazos y coches que salían como nuevos, para los vecinos de La Almunia y de toda la comarca de Valdejalón.`,
+    foto: {
+      src: 'historia/talleres-aisa-1970',
+      alt: `${h.nombreOriginal} en sus primeros años, en ${zgz.localidad} (Zaragoza)`,
+      obligatoria: true,
+    },
+  },
+  {
+    ano: 'Con los años',
+    icono: 'Car',
+    titulo: 'Chapa, pintura y venta de coches',
+    texto: `El taller crece. Además de reparar y pintar, ${h.nombreOriginal} empieza a vender coches.`,
+    foto: {
+      src: 'historia/venta-coches-talleres-aisa',
+      alt: `Coches a la venta en ${h.nombreOriginal}, en ${zgz.localidad}`,
+    },
+  },
+  {
+    ano: h.anoPasoATransporte,
+    icono: 'Truck',
+    titulo: `Nace ${empresa.nombre}`,
+    texto:
+      'Damos el salto al transporte de maquinaria con nuestros propios camiones portamaquinaria. El taller cambia de papel: deja de trabajar para fuera y se dedica a cuidar de nuestra flota.',
+    foto: {
+      src: 'historia/primer-camion-gruas-aisa',
+      alt: `Primer camión portamaquinaria de ${empresa.nombre}`,
+    },
+  },
+  {
+    ano: String(vlc.desde),
+    icono: 'MapPin',
+    titulo: `Abrimos ${vlc.nombre}`,
+    texto: `Abrimos delegación en ${vlc.localidad}, junto a la A-23 que une Valencia con Aragón, con un camión portamaquinaria y un tráiler.`,
+    enlace: { texto: 'Transporte de maquinaria en Valencia', href: vlc.url },
+    foto: {
+      src: ['valencia/delegacion-puerto-de-sagunto', 'valencia/camion-3-ejes-plataforma-deslizante-valencia'],
+      alt: `Delegación de ${vlc.nombre} en ${vlc.localidad}`,
+    },
+  },
+  {
+    ano: 'Hoy',
+    icono: 'Flag',
+    titulo: `Más de ${Math.floor(anosDeHistoria / 10) * 10} años después`,
+    texto: `${totalCamiones} camiones portamaquinaria y ${totalTrailers} tráileres entre ${zgz.localidad} y ${vlc.localidad}, con plataformas deslizantes, pluma de 3.000 kg y un camión de 2 ejes para el centro de Zaragoza. Y el taller sigue con nosotros, cuidando de todos ellos.`,
+    enlace: { texto: 'Ver la flota de Zaragoza', href: `${zgz.url}#flota` },
+    foto: {
+      src: 'flota/flota-camiones-gruas-aisa',
+      alt: `Camiones portamaquinaria de ${empresa.nombre} en ${zgz.localidad}`,
+    },
+  },
+];
+
+const valores = [
+  {
+    icono: 'Users',
+    titulo: 'Empresa familiar',
+    texto: `Desde ${h.anoFundacion} en ${zgz.localidad}. Cuando llamas, hablas directamente con nosotros.`,
+  },
+  {
+    icono: 'Handshake',
+    titulo: 'Palabra cumplida',
+    texto: 'Si acordamos un día y una hora, ahí estamos. Y si surge algo, te avisamos antes.',
+  },
+  {
+    icono: 'ShieldCheck',
+    titulo: 'Tu máquina, como si fuera nuestra',
+    texto: 'La cargamos, la sujetamos y la descargamos con el cuidado de quien sabe lo que cuesta.',
+  },
+  {
+    icono: 'Wrench',
+    titulo: 'Oficio de taller',
+    texto: 'Venimos de la chapa, la pintura y la mecánica. Conocemos los vehículos por dentro, y se nota en cómo los tratamos.',
+  },
+];
+
+const ventajasTaller = [
+  {
+    icono: 'Wrench',
+    titulo: 'Mantenimiento en casa',
+    texto: 'Revisamos nosotros mismos los camiones, las plataformas y la pluma, sin esperar turno en un taller de fuera.',
+  },
+  {
+    icono: 'CalendarCheck',
+    titulo: 'Más puntualidad',
+    texto: 'Un camión bien cuidado falla menos. Por eso podemos comprometernos con una fecha y cumplirla.',
+  },
+  {
+    icono: 'Timer',
+    titulo: 'Reacción rápida',
+    texto: 'Si surge una avería, la reparamos en nuestro propio taller y el camión vuelve antes a la carretera.',
+  },
+];
+
+const preguntas = [
+  {
+    p: `¿${h.nombreOriginal} sigue abierto al público?`,
+    r: `<p>No. ${h.nombreOriginal} está <strong>cerrado al público</strong>: no reparamos ni pintamos vehículos de particulares ni de otras empresas. Hoy el taller trabaja solo para el mantenimiento de la flota de ${empresa.nombre}.</p>`,
+  },
+  {
+    p: `¿${h.nombreOriginal} y ${empresa.nombre} son la misma empresa?`,
+    r: `<p>Sí. Es la misma familia y el mismo sitio: ${h.nombreOriginal} abrió en ${h.anoFundacion} y con los años se convirtió en ${empresa.nombre}, dedicada al transporte de maquinaria.</p>`,
+  },
+  {
+    p: `¿Dónde está ${h.nombreOriginal}?`,
+    r: `<p>En ${resaltarMarcadores(direccionCompleta('zaragoza'))}. Hoy es la base de <a href="${zgz.url}">${zgz.nombre}</a>, nuestra nave y oficina.</p>`,
+  },
+  {
+    p: '¿A qué os dedicáis ahora?',
+    r: `<p>Al transporte de maquinaria de construcción y agrícola, a las entregas en el centro de las ciudades y al transporte de mercancías con tráiler, en <a href="${zgz.url}">Zaragoza y Aragón</a> y en la <a href="${vlc.url}">Comunidad Valenciana</a>.</p>`,
+  },
+];
+---
+
+<Base
+  titulo={titulo}
+  descripcion={`De taller de chapa y pintura en La Almunia de Doña Godina (${h.anoFundacion}) a transporte de maquinaria en Zaragoza y Valencia. Empresa familiar con taller propio.`}
+  imagen="historia/rotulando-camion-gruas-aisa"
+  imagenAlt={`Rotulando un camión de ${empresa.nombre} en La Almunia de Doña Godina`}
+  schema={schema}
+>
+  <Portada
+    antetitulo={`Nuestra historia · desde ${h.anoFundacion}`}
+    titulo={`${h.nombreOriginal}: más de 50 años en La Almunia`}
+    texto={`Empezamos en ${h.anoFundacion} como taller de chapa y pintura en La Almunia de Doña Godina. Hoy transportamos maquinaria en Zaragoza, Aragón y la Comunidad Valenciana, y el taller sigue con nosotros, cuidando de nuestros camiones.`}
+    imagen={['historia/cabecera-historia', 'historia/rotulando-camion-gruas-aisa']}
+    alt={`Rotulando con el logotipo de ${empresa.nombre} uno de los camiones de la flota en La Almunia de Doña Godina`}
+    posicion="center 45%"
+    datos={[
+      { icono: 'History', texto: `Desde ${h.anoFundacion}` },
+      { icono: 'Users', texto: 'Empresa familiar' },
+      { icono: 'Wrench', texto: 'Taller propio' },
+      { icono: 'MapPin', texto: 'Zaragoza y Valencia' },
+    ]}
+  >
+    <Migas slot="migas" items={[{ texto: 'Talleres Aisa', href: '/talleres-aisa-historia' }]} claro />
+  </Portada>
+
+  <!-- Línea del tiempo -->
+  <section class="py-16 md:py-24" aria-labelledby="titulo-linea-tiempo">
+    <div class="contenedor">
+      <Encabezado
+        antetitulo="Línea del tiempo"
+        titulo={`De ${h.nombreOriginal} a ${empresa.nombre}`}
+        id="titulo-linea-tiempo"
+      >
+        Más de medio siglo de oficio en la misma familia: primero arreglando coches, después llevando
+        maquinaria.
+      </Encabezado>
+      <LineaTiempo hitos={hitos} />
+    </div>
+  </section>
+
+  <AlbumFotos />
+
+  <!-- El taller hoy -->
+  <section class="bg-azul-950 py-16 text-white md:py-24" aria-labelledby="titulo-taller-hoy" id="taller">
+    <div class="contenedor grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <Encabezado
+          antetitulo="El taller, hoy"
+          titulo="Ya no atiende al público: cuida de nuestra flota"
+          id="titulo-taller-hoy"
+          claro
+        >
+          Durante años, {h.nombreOriginal} reparó y pintó los coches de la comarca. Hoy trabaja solo para nosotros:
+          aquí revisamos y reparamos nuestros camiones, las plataformas deslizantes y la pluma.
+        </Encabezado>
+        <div class="mt-8 flex gap-4 rounded-lg border-l-4 border-ambar-500 bg-white/10 p-5">
+          <Icono nombre="Info" class="mt-0.5 size-6 shrink-0 text-ambar-500" />
+          <p class="leading-relaxed text-white">
+            <strong>{h.nombreOriginal} está cerrado al público.</strong> No reparamos vehículos de particulares ni de
+            otras empresas. Si lo que necesitas es mover una máquina, estás en el sitio correcto.
+          </p>
+        </div>
+        <ul class="mt-8 space-y-5">
+          {
+            ventajasTaller.map((v) => (
+              <li class="flex gap-4">
+                <span class="flex size-11 shrink-0 items-center justify-center rounded-md bg-ambar-500 text-azul-950">
+                  <Icono nombre={v.icono} class="size-6" trazo={1.75} />
+                </span>
+                <div>
+                  <h3 class="text-2xl uppercase text-white">{v.titulo}</h3>
+                  <p class="mt-1 leading-relaxed text-azul-100">{v.texto}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="grid gap-4">
+        <Foto
+          src="taller/taller-mecanico-mantenimiento-flota"
+          alt={`Mantenimiento de un camión en el taller propio de ${empresa.nombre} en La Almunia de Doña Godina`}
+          proporcion={3 / 2}
+          sizes="(min-width: 1024px) 560px, 100vw"
+          anchoMax={1200}
+          class="aspect-[3/2] w-full rounded-lg object-cover shadow-xl"
+        />
+        {
+          buscarImagen('taller/herramientas-taller-la-almunia') && (
+            <Foto
+              src="taller/herramientas-taller-la-almunia"
+              alt={`Herramientas del taller de ${empresa.nombre} en La Almunia de Doña Godina`}
+              proporcion={3 / 1}
+              sizes="(min-width: 1024px) 560px, 100vw"
+              anchoMax={1200}
+              class="aspect-[3/1] w-full rounded-lg object-cover shadow-xl"
+            />
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Valores -->
+  <section class="py-16 md:py-24" aria-labelledby="titulo-valores">
+    <div class="contenedor">
+      <Encabezado antetitulo="Cómo trabajamos" titulo="Los valores de una empresa familiar" id="titulo-valores">
+        Hemos cambiado de oficio, pero no de forma de trabajar.
+      </Encabezado>
+      <ul class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          valores.map((v) => (
+            <li class="rounded-lg border-t-4 border-azul-700 bg-white p-6 ring-1 ring-acero-200">
+              <span class="flex size-12 items-center justify-center rounded-md bg-ambar-100 text-azul-900">
+                <Icono nombre={v.icono} class="size-7" trazo={1.75} />
+              </span>
+              <h3 class="mt-4 text-2xl uppercase leading-tight text-azul-900">{v.titulo}</h3>
+              <p class="mt-2 leading-relaxed text-acero-600">{v.texto}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <Delegaciones />
+
+  <PreguntasFrecuentes titulo={`${h.nombreOriginal} y ${empresa.nombre}: dudas habituales`} preguntas={preguntas} />
+
+  <LlamadaAccion titulo="Más de 50 años después, seguimos cogiendo el teléfono" />
+</Base>

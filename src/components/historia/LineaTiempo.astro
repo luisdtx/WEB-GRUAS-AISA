@@ -1,0 +1,73 @@
+---
+// Línea del tiempo de la empresa. Cada hito puede llevar una foto:
+// - si la foto es "obligatoria" y aún no existe, se ve el recuadro "Foto pendiente";
+// - si es opcional y no existe, el hito se muestra sin foto.
+import Foto from '../Foto.astro';
+import Icono from '../Icono.astro';
+import { buscarImagen } from '../../lib/imagenes';
+import { resaltarMarcadores } from '../../lib/contacto';
+
+export interface Hito {
+  ano: string;
+  icono: string;
+  titulo: string;
+  /** Texto sencillo; los datos pendientes [ASÍ] se resaltan solos */
+  texto: string;
+  enlace?: { texto: string; href: string };
+  foto?: { src: string | string[]; alt: string; obligatoria?: boolean };
+}
+interface Props {
+  hitos: Hito[];
+}
+const { hitos } = Astro.props;
+---
+
+<ol class="relative mt-12 space-y-12 md:space-y-16">
+  <span aria-hidden="true" class="absolute bottom-3 left-[1.375rem] top-3 w-1 rounded bg-acero-200 md:left-[1.875rem]"></span>
+  {
+    hitos.map((h, i) => {
+      const hayFoto = h.foto && (h.foto.obligatoria || buscarImagen(h.foto.src));
+      const ultimo = i === hitos.length - 1;
+      return (
+        <li class="relative grid gap-6 pl-16 md:grid-cols-[minmax(0,1fr)_20rem] md:gap-10 md:pl-24">
+          <span
+            aria-hidden="true"
+            class:list={[
+              'absolute left-0 top-0 flex size-12 items-center justify-center rounded-full ring-8 ring-white md:size-16',
+              ultimo ? 'bg-ambar-500 text-azul-950' : 'bg-azul-900 text-ambar-500',
+            ]}
+          >
+            <Icono nombre={h.icono} class="size-6 md:size-7" trazo={1.75} />
+          </span>
+          <div class:list={[!hayFoto && 'md:col-span-2 md:max-w-3xl']}>
+            <p
+              class="inline-block rounded bg-azul-900 px-3 py-1 font-titulos text-2xl font-bold uppercase tracking-wide text-ambar-500 md:text-3xl"
+              set:html={resaltarMarcadores(h.ano)}
+            />
+            <h3 class="mt-3 text-3xl uppercase text-azul-900 md:text-4xl">{h.titulo}</h3>
+            <p class="mt-3 text-lg leading-relaxed text-acero-700" set:html={resaltarMarcadores(h.texto)} />
+            {h.enlace && (
+              <a
+                href={h.enlace.href}
+                class="mt-4 inline-flex items-center gap-2 font-titulos text-lg font-bold uppercase tracking-wide text-azul-700 hover:text-azul-500"
+              >
+                {h.enlace.texto}
+                <Icono nombre="ArrowRight" class="size-5" />
+              </a>
+            )}
+          </div>
+          {hayFoto && h.foto && (
+            <Foto
+              src={h.foto.src}
+              alt={h.foto.alt}
+              proporcion={4 / 3}
+              sizes="(min-width: 768px) 320px, calc(100vw - 6rem)"
+              anchoMax={800}
+              class="aspect-[4/3] w-full rounded-lg object-cover shadow-lg"
+            />
+          )}
+        </li>
+      );
+    })
+  }
+</ol>

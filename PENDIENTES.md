@@ -9,7 +9,7 @@ Para ver en cualquier momento lo que queda por rellenar, ejecuta en la terminal:
 npm run pendientes
 ```
 
-Última revisión: fase 2 (páginas de Zaragoza y Valencia).
+Última revisión: fase 3 (página Talleres Aisa).
 
 ## 1. Datos que faltan
 
@@ -22,8 +22,8 @@ npm run pendientes
 | `[CIF]` | CIF o NIF | `cif` |
 | `[DOMICILIO SOCIAL]` | Domicilio fiscal que figura en el registro | `domicilioSocial` |
 | `[DATOS REGISTRO MERCANTIL]` | Tomo, folio, hoja e inscripción (si es sociedad) | `registroMercantil` |
-| `[FUNDADOR DEL TALLER]` | Nombre de quien abrió Talleres Aisa en 1970 | `historia.fundador` |
-| `[AÑO PASO A TRANSPORTE]` | Año en que empezasteis a transportar maquinaria | `historia.anoPasoATransporte` |
+| `[FUNDADOR DEL TALLER]` | Nombre de quien abrió Talleres Aisa en 1970. Sale en la línea del tiempo y se envía a Google como fundador | `historia.fundador` |
+| `[AÑO PASO A TRANSPORTE]` | Año en que empezasteis a transportar maquinaria. Sale en la línea del tiempo | `historia.anoPasoATransporte` |
 | `[DOMINIO]` | Dominio de la web cuando lo compres (por ejemplo gruasaisa.es) | `web.dominio` y `web.url` (ahora pone `https://www.dominio-pendiente.es`) |
 | `[MEDIDAS PLATAFORMA CAMIÓN CON PLUMA]` | Largo × ancho de la caja del camión con pluma | `flota` → `zgz-pluma` → `plataforma` |
 | `[MEDIDAS PLATAFORMA CAMIÓN 2 EJES]` | Largo × ancho de la plataforma del camión urbano | `flota` → `zgz-ciudad-2-ejes` → `plataforma` |
@@ -39,6 +39,9 @@ npm run pendientes
 - **Fotos de la flota:** he supuesto que el camión DAF blanco cargado con plataformas elevadoras es uno de los de 12 t de Zaragoza.
 - **Valencia con apoyo de Zaragoza (nuevo en la fase 2):** en la página de Valencia digo que, si un transporte necesita pluma o el camión urbano de 2 ejes, "lo organizamos con la flota de Zaragoza". ¿Es así, o prefieres que no lo diga?
 - **Zonas de cobertura (nuevo en la fase 2):** he puesto pueblos y comarcas de ejemplo en cada delegación (Utebo, Cuarte, Calatayud, Ejea, Huesca, Teruel…; Sagunto, Puçol, Paterna, Castellón, Vila-real…). Para Valencia incluyo también la provincia de Alicante. Dime si quitas o añades alguno. Se cambian en `src/pages/transporte-maquinaria-zaragoza.astro` y `src/pages/transporte-maquinaria-valencia.astro`, en el bloque `ZonaCobertura`.
+
+- **Historia (nuevo en la fase 3):** en la línea del tiempo he puesto que el taller "empezó a vender coches con los años", que el salto al transporte fue "con nuestros propios camiones portamaquinaria" y que es "la misma familia y el mismo sitio". Si algo no es exacto (por ejemplo, si el taller cambió de local), dímelo. Si sabes en qué año empezasteis a vender coches, lo pongo en lugar de "Con los años".
+- **Taller cerrado al público (nuevo en la fase 3):** la página dice claramente que no reparáis vehículos de particulares ni de otras empresas. Confírmame que es así.
 
 ## 3. Ya resuelto
 

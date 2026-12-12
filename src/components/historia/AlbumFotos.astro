@@ -1,0 +1,53 @@
+---
+// Álbum de fotos antiguas. Se rellena solo con las fotos de src/assets/images/historia/album/.
+// Si el nombre del archivo empieza por un año (por ejemplo "1978-taller-chapa-y-pintura.jpg"),
+// el año sale como pie de foto. Si la carpeta está vacía, la sección no se muestra.
+import Foto from '../Foto.astro';
+import Encabezado from '../Encabezado.astro';
+import { imagenesDeCarpeta } from '../../lib/imagenes';
+import empresa from '../../data/empresa.json';
+
+const fotos = imagenesDeCarpeta('historia/album').map(({ ruta, nombre }) => {
+  const m = nombre.match(/^(\d{4})[-_ ]*(.*)$/);
+  const ano = m ? m[1] : undefined;
+  const resto = (m ? m[2] : nombre).replace(/[-_]+/g, ' ').trim();
+  const pie = resto ? resto.charAt(0).toUpperCase() + resto.slice(1) : '';
+  const alt = `Foto antigua de ${empresa.historia.nombreOriginal}${ano ? ` (${ano})` : ''}${pie ? `: ${pie.toLowerCase()}` : ''}`;
+  return { ruta, ano, pie, alt };
+});
+---
+
+{
+  fotos.length > 0 && (
+    <section class="bg-acero-50 py-16 md:py-24" aria-labelledby="titulo-album">
+      <div class="contenedor">
+        <Encabezado antetitulo="Álbum" titulo={`Fotos de ${empresa.historia.nombreOriginal}`} id="titulo-album">
+          Algunas imágenes de nuestra historia, desde los primeros años del taller en La Almunia de Doña Godina.
+        </Encabezado>
+        <ul class="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+          {fotos.map((f) => (
+            <li>
+              <figure>
+                <Foto
+                  src={f.ruta}
+                  alt={f.alt}
+                  proporcion={1}
+                  sizes="(min-width: 1024px) 290px, (min-width: 768px) 33vw, 50vw"
+                  anchoMax={700}
+                  class="aspect-square w-full rounded-md object-cover shadow-md"
+                />
+                {(f.ano || f.pie) && (
+                  <figcaption class="mt-2 text-sm text-acero-700">
+                    {f.ano && <strong class="font-titulos text-base text-azul-900">{f.ano}</strong>}
+                    {f.ano && f.pie && ' · '}
+                    {f.pie}
+                  </figcaption>
+                )}
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}

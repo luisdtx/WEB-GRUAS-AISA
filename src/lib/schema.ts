@@ -44,3 +44,31 @@ export function negocioLocal(clave: ClaveDelegacion, site: URL, imagen?: string)
     sameAs: redes.length ? redes : undefined,
   };
 }
+
+/** Datos estructurados de la empresa (Organization): nombre, logotipo, fundación y delegaciones. */
+export function organizacion(site: URL, logo?: string) {
+  const redes = Object.values(empresa.redes).filter(Boolean);
+  const fundador = real(empresa.historia.fundador);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': idOrganizacion(site),
+    name: empresa.nombre,
+    alternateName: empresa.historia.nombreOriginal,
+    legalName: real(empresa.razonSocial),
+    url: new URL('/', site).href,
+    logo,
+    telephone: empresa.telefono.enlace,
+    email: real(empresa.email),
+    foundingDate: String(empresa.historia.anoFundacion),
+    founder: fundador ? { '@type': 'Person', name: fundador } : undefined,
+    foundingLocation: {
+      '@type': 'Place',
+      name: `${empresa.delegaciones.zaragoza.localidad} (${empresa.delegaciones.zaragoza.provincia})`,
+    },
+    subOrganization: Object.values(empresa.delegaciones).map((d) => ({
+      '@id': `${new URL(d.url, site).href}#negocio`,
+    })),
+    sameAs: redes.length ? redes : undefined,
+  };
+}

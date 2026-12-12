@@ -45,6 +45,7 @@ Páginas que ya puedes ver:
 | Portada | http://localhost:4321 |
 | Grúas AISA Zaragoza | http://localhost:4321/transporte-maquinaria-zaragoza |
 | Grúas AISA Valencia | http://localhost:4321/transporte-maquinaria-valencia |
+| Talleres Aisa (historia) | http://localhost:4321/talleres-aisa-historia |
 
 ## Dónde se cambia cada cosa
 
@@ -53,6 +54,8 @@ Páginas que ya puedes ver:
 | Teléfono, email, direcciones, horario o la flota | `src/data/empresa.json` |
 | Textos de la página de Zaragoza (servicios, pueblos, preguntas frecuentes) | `src/pages/transporte-maquinaria-zaragoza.astro` |
 | Textos de la página de Valencia | `src/pages/transporte-maquinaria-valencia.astro` |
+| Textos de la historia (línea del tiempo, valores, taller) | `src/pages/talleres-aisa-historia.astro` |
+| Fotos antiguas del álbum | Déjalas en `src/assets/images/historia/album/` |
 | Una foto | `src/assets/images/` (mira `FOTOS.md`) |
 
 ## Otras órdenes útiles

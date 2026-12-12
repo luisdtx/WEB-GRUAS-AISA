@@ -55,23 +55,30 @@ Leyenda: ✅ foto real vuestra · 🔄 provisional de Pexels (licencia libre), h
 | `comunidad-valenciana-costa` | 🔄 | El camión de Valencia en Puerto de Sagunto: en el puerto, el polígono o la carretera. Va en el apartado "Una delegación nueva". |
 | `camion-3-ejes-plataforma-deslizante-valencia` | ⏳ | El camión de 12 t de Valencia, de lado y cargado. Es la foto que más falta: irá en la cabecera de la página de Valencia y en su ficha. Mientras tanto se ven la foto de la flota y la del DAF de Zaragoza. |
 | `trailer-portabobinas-valencia` | ⏳ | El tráiler de Valencia, de lado y a ser posible con bobinas. Mientras tanto se ve la foto provisional del tráiler. |
-| `delegacion-puerto-de-sagunto` | ⏳ | Exterior de la delegación. Sirve también para Google Business. |
+| `delegacion-puerto-de-sagunto` | ⏳ | Exterior de la delegación. Sirve también para Google Business. También sale en la línea del tiempo (2026) de la página Talleres Aisa. |
 
 ### Historia: Talleres Aisa (`historia/`)
-| Archivo | Estado | Qué foto hacer |
-|---|---|---|
-| `rotulando-camion-gruas-aisa` | ✅ | Ya vale. |
-| `talleres-aisa-1970` | ⏳ | **Foto antigua** del taller. Escanéala a 600 ppp o hazle una foto de frente, con buena luz y sin reflejos. |
-| `fundador-talleres-aisa` | ⏳ | Foto del fundador (con permiso de la familia). |
-| `venta-coches-talleres-aisa` | ⏳ | Cualquier foto antigua de la época de chapa, pintura y venta de coches. |
-| `primer-camion-gruas-aisa` | ⏳ | El primer camión portamaquinaria que tuvisteis. |
-| `equipo-gruas-aisa` | ⏳ | Foto del equipo actual delante de los camiones. |
+Estas fotos van en la página **Talleres Aisa** (`/talleres-aisa-historia`).
+
+| Archivo | Estado | Qué foto hacer | Dónde sale |
+|---|---|---|---|
+| `rotulando-camion-gruas-aisa` | ✅ | Ya vale. | Cabecera de la página (y en la portada) |
+| `cabecera-historia` | opcional | Si prefieres otra foto para la cabecera (por ejemplo una antigua del taller), guárdala con este nombre y sustituirá a la de rotulando. | Cabecera de la página |
+| `talleres-aisa-1970` | ⏳ | **Foto antigua** del taller. Escanéala a 600 ppp o hazle una foto de frente, con buena luz y sin reflejos. | Línea del tiempo: 1970. Hasta que la tengas se ve el recuadro "Foto pendiente". |
+| `venta-coches-talleres-aisa` | opcional | Cualquier foto antigua de la época de chapa, pintura y venta de coches. | Línea del tiempo: "Con los años". Si no está, ese punto sale sin foto. |
+| `primer-camion-gruas-aisa` | opcional | El primer camión portamaquinaria que tuvisteis. | Línea del tiempo: "Nace Grúas AISA". Si no está, sale sin foto. |
+| `equipo-gruas-aisa` | ⏳ | Foto del equipo actual delante de los camiones. | Se usará más adelante (contacto o portada). |
+
+**Álbum de fotos antiguas (`historia/album/`).** Deja en esa carpeta todas las fotos antiguas que quieras
+(del taller, del fundador, de los primeros camiones…) y aparecerán solas en la página, en una galería.
+Si el nombre empieza por el año, sale como pie de foto: `1978-taller-chapa-y-pintura.jpg` → "1978 · Taller chapa y pintura".
+Mientras la carpeta esté vacía, la galería no se muestra. Dentro tienes un `LEEME.txt` con las instrucciones.
 
 ### Taller (`taller/`)
 | Archivo | Estado | Qué foto hacer |
 |---|---|---|
-| `taller-mecanico-mantenimiento-flota` | 🔄 | Uno de vuestros camiones **dentro del taller** en mantenimiento. |
-| `herramientas-taller-la-almunia` | ⏳ | Detalle del taller: banco de trabajo, herramientas, foso. |
+| `taller-mecanico-mantenimiento-flota` | 🔄 | Uno de vuestros camiones **dentro del taller** en mantenimiento. Sale en el apartado "El taller, hoy" de la página Talleres Aisa. |
+| `herramientas-taller-la-almunia` | opcional | Detalle del taller: banco de trabajo, herramientas, foso. Sale debajo de la foto del taller, en la página Talleres Aisa. |
 
 ### Blog (`blog/`)
 | Archivo | Estado | Qué foto hacer |

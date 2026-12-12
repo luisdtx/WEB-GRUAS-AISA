@@ -1,0 +1,12 @@
+ÁLBUM DE FOTOS ANTIGUAS DE TALLERES AISA
+
+Deja en esta carpeta las fotos antiguas (o escaneadas) que quieras enseñar en la página
+"Talleres Aisa" (/talleres-aisa-historia). Aparecen solas, ordenadas por nombre.
+
+Consejos para el nombre del archivo:
+- Empieza por el año si lo sabes: 1975-taller-chapa-y-pintura.jpg
+  El año y el resto del nombre salen como pie de foto: "1975 · Taller chapa y pintura".
+- Usa guiones en lugar de espacios y nada de tildes raras ni símbolos.
+- Vale .jpg, .jpeg, .png o .webp. No hace falta reducirlas: la web lo hace sola.
+
+Si la carpeta no tiene fotos, la sección del álbum no se muestra.
