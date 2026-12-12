@@ -1,0 +1,83 @@
+---
+// Listado del blog: el último artículo en grande y el resto en tarjetas.
+import Base from '../../layouts/Base.astro';
+import Migas from '../../components/Migas.astro';
+import Icono from '../../components/Icono.astro';
+import LlamadaAccion from '../../components/LlamadaAccion.astro';
+import TarjetaArticulo from '../../components/blog/TarjetaArticulo.astro';
+import { articulosPublicados, urlArticulo } from '../../lib/blog';
+import { blog } from '../../lib/schema';
+
+const articulos = await articulosPublicados();
+const [ultimo, ...resto] = articulos;
+
+const schema = [
+  blog(
+    articulos.map((a) => ({
+      url: new URL(urlArticulo(a), Astro.site).href,
+      titulo: a.data.titulo,
+      publicado: a.data.fecha,
+    })),
+    Astro.site!,
+  ),
+];
+---
+
+<Base
+  titulo="Blog de transporte de maquinaria | Grúas AISA"
+  descripcion="Consejos para transportar excavadoras, tractores y maquinaria, trabajos realizados y noticias de Grúas AISA en Zaragoza, Aragón y Valencia."
+  imagen="flota/camion-2-ejes-miniexcavadora-zaragoza"
+  imagenAlt="Camión portamaquinaria de Grúas AISA con una miniexcavadora cargada"
+  schema={schema}
+>
+  <section class="relative overflow-hidden bg-azul-950 text-white">
+    <div
+      class="pointer-events-none absolute -right-20 top-0 hidden h-full w-[26rem] skew-x-[-18deg] bg-[repeating-linear-gradient(90deg,rgb(255_255_255/0.05)_0_26px,transparent_26px_52px)] md:block"
+      aria-hidden="true"
+    >
+    </div>
+    <div class="contenedor relative py-10 md:py-16">
+      <Migas items={[{ texto: 'Blog', href: '/blog' }]} claro />
+      <p class="antetitulo antetitulo-claro">Blog de Grúas AISA</p>
+      <h1 class="mt-3 max-w-4xl text-[2.4rem] uppercase leading-[0.98] sm:text-6xl">
+        Transporte de maquinaria: consejos, trabajos y noticias
+      </h1>
+      <p class="mt-5 max-w-2xl text-lg leading-relaxed text-azul-100 md:text-xl">
+        Lo que hemos aprendido moviendo excavadoras, tractores y plataformas por Zaragoza, Aragón y Valencia, y los
+        trabajos que vamos haciendo.
+      </p>
+    </div>
+    <div class="franja-obra"></div>
+  </section>
+
+  <section class="bg-acero-50 py-12 md:py-16">
+    <div class="contenedor">
+      {
+        ultimo ? (
+          <>
+            <TarjetaArticulo articulo={ultimo} destacado nivel="h2" />
+            {resto.length > 0 && (
+              <div
+                class:list={[
+                  'mt-8 grid gap-8 sm:grid-cols-2',
+                  resto.length <= 2 || resto.length === 4 ? 'lg:grid-cols-2' : 'lg:grid-cols-3',
+                ]}
+              >
+                {resto.map((a) => (
+                  <TarjetaArticulo articulo={a} nivel="h2" />
+                ))}
+              </div>
+            )}
+          </>
+        ) : (
+          <div class="flex items-center gap-4 rounded-lg bg-white p-8 ring-1 ring-acero-200">
+            <Icono nombre="Newspaper" class="size-8 shrink-0 text-ambar-600" />
+            <p class="text-lg text-acero-600">Muy pronto publicaremos los primeros artículos.</p>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <LlamadaAccion />
+</Base>

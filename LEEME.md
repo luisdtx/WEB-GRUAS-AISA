@@ -46,6 +46,9 @@ Páginas que ya puedes ver:
 | Grúas AISA Zaragoza | http://localhost:4321/transporte-maquinaria-zaragoza |
 | Grúas AISA Valencia | http://localhost:4321/transporte-maquinaria-valencia |
 | Talleres Aisa (historia) | http://localhost:4321/talleres-aisa-historia |
+| Blog | http://localhost:4321/blog |
+| Panel del blog (mira `GUIA.md`) | http://localhost:4321/admin |
+| No contar mis visitas en las estadísticas | http://localhost:4321/no-contar-mis-visitas |
 
 ## Dónde se cambia cada cosa
 
@@ -56,6 +59,9 @@ Páginas que ya puedes ver:
 | Textos de la página de Valencia | `src/pages/transporte-maquinaria-valencia.astro` |
 | Textos de la historia (línea del tiempo, valores, taller) | `src/pages/talleres-aisa-historia.astro` |
 | Fotos antiguas del álbum | Déjalas en `src/assets/images/historia/album/` |
+| Artículos del blog | Desde el panel `/admin` (mira `GUIA.md`) o a mano en `src/content/blog/` |
+| Estadísticas (identificador de Umami) | `src/data/empresa.json` → `estadisticas` |
+| Repositorio de GitHub del panel del blog | `src/data/empresa.json` → `web.repositorioGithub` |
 | Una foto | `src/assets/images/` (mira `FOTOS.md`) |
 
 ## Otras órdenes útiles
@@ -65,5 +71,7 @@ Páginas que ya puedes ver:
 | `npm run build` | Construye la web final en la carpeta `dist/` (lo que se publica) |
 | `npm run preview` | Muestra la web final ya construida, para revisarla antes de publicar |
 | `npm run pendientes` | Lista los datos que faltan por rellenar |
+| `npm run panel` | Permite usar el panel del blog en tu ordenador (junto con `npm run dev`) |
 
-La publicación en internet, el panel del blog y el formulario se explican en las siguientes fases.
+El blog y las estadísticas se explican en `GUIA.md`. La publicación en internet y el formulario se explican en
+las siguientes fases.

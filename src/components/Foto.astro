@@ -6,12 +6,12 @@
  * Uso: <Foto src="flota/camion-2-ejes-miniexcavadora-zaragoza" alt="..." sizes="(min-width: 768px) 50vw, 100vw" />
  */
 import { Image } from 'astro:assets';
-import { buscarImagen } from '../lib/imagenes';
+import { buscarImagen, type FuenteImagen } from '../lib/imagenes';
 import Icono from './Icono.astro';
 
 interface Props {
-  /** Ruta dentro de src/assets/images, sin extensión. Con una lista, se usa la primera que exista. */
-  src: string | string[];
+  /** Ruta dentro de src/assets/images, sin extensión. Con una lista, se usa la primera que exista. También vale una foto importada. */
+  src: FuenteImagen;
   /** Descripción de la foto (importante para Google y accesibilidad) */
   alt: string;
   /** Ancho que ocupa la foto en pantalla, para elegir el tamaño adecuado */
@@ -94,7 +94,9 @@ if (img) {
     >
       <Icono nombre="Camera" class="size-8 text-ambar-600" />
       <span class="font-titulos text-lg font-bold uppercase tracking-wide text-acero-700">Foto pendiente</span>
-      <code class="max-w-full break-all text-xs">{Array.isArray(src) ? src[0] : src}.jpg</code>
+      {typeof src === 'string' || Array.isArray(src) ? (
+        <code class="max-w-full break-all text-xs">{Array.isArray(src) ? src[0] : src}.jpg</code>
+      ) : null}
     </div>
   )
 }

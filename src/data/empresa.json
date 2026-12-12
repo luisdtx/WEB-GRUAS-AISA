@@ -15,7 +15,13 @@
   },
   "web": {
     "url": "https://www.dominio-pendiente.es",
-    "dominio": "[DOMINIO]"
+    "dominio": "[DOMINIO]",
+    "repositorioGithub": "[USUARIO-GITHUB]/gruas-aisa-web",
+    "ramaGithub": "main"
+  },
+  "estadisticas": {
+    "umamiId": "",
+    "umamiScript": "https://cloud.umami.is/script.js"
   },
   "telefono": {
     "mostrar": "609 905 047",

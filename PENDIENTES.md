@@ -9,7 +9,7 @@ Para ver en cualquier momento lo que queda por rellenar, ejecuta en la terminal:
 npm run pendientes
 ```
 
-Última revisión: fase 3 (página Talleres Aisa).
+Última revisión: fase 4 (blog, panel del blog y estadísticas).
 
 ## 1. Datos que faltan
 
@@ -29,6 +29,8 @@ npm run pendientes
 | `[MEDIDAS PLATAFORMA CAMIÓN 2 EJES]` | Largo × ancho de la plataforma del camión urbano | `flota` → `zgz-ciudad-2-ejes` → `plataforma` |
 | `[CARGA ÚTIL TRÁILER]` | Carga útil de los tráileres de Zaragoza y Valencia | `flota` → `zgz-trailer` y `vlc-trailer` → `cargaUtil` |
 | Redes sociales | Enlaces de Facebook, Instagram, LinkedIn, etc. Si se dejan vacíos, no aparecen | `redes` |
+| `[USUARIO-GITHUB]` | Tu nombre de usuario de GitHub. El panel del blog guarda los artículos en el repositorio `tu-usuario/gruas-aisa-web`. Lo configuramos juntos al publicar | `web.repositorioGithub` |
+| Identificador de Umami (vacío) | El "Website ID" de tus estadísticas. Mientras esté vacío, no se cuentan visitas. Pasos en `GUIA.md` | `estadisticas.umamiId` |
 
 ## 2. Datos que he supuesto: confírmalos
 
@@ -42,6 +44,12 @@ npm run pendientes
 
 - **Historia (nuevo en la fase 3):** en la línea del tiempo he puesto que el taller "empezó a vender coches con los años", que el salto al transporte fue "con nuestros propios camiones portamaquinaria" y que es "la misma familia y el mismo sitio". Si algo no es exacto (por ejemplo, si el taller cambió de local), dímelo. Si sabes en qué año empezasteis a vender coches, lo pongo en lugar de "Con los años".
 - **Taller cerrado al público (nuevo en la fase 3):** la página dice claramente que no reparáis vehículos de particulares ni de otras empresas. Confírmame que es así.
+
+- **Artículos del blog (nuevo en la fase 4):** revisa los tres artículos de ejemplo, sobre todo lo que dicen de vosotros:
+  - *Cómo transportar una excavadora:* que movéis máquinas de hasta 12 t y que, si pesan más, "te diremos qué opciones tienes".
+  - *Centro de Zaragoza:* que empezáis a trabajar a las 7:00 y que hacéis también la recogida de la máquina cuando termina la obra.
+  - *Historia:* no lleva el nombre del fundador ni el año del paso al transporte. Cuando me los digas, los añado también aquí.
+  - Las fechas de publicación (18 de noviembre, 2 y 10 de diciembre de 2026) son de ejemplo. Puedes cambiarlas desde el panel.
 
 ## 3. Ya resuelto
 

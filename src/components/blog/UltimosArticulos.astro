@@ -1,0 +1,61 @@
+---
+// Bloque con artículos del blog para otras páginas (portada, delegaciones).
+// Si un artículo indicado ya no existe, simplemente no se muestra.
+import Encabezado from '../Encabezado.astro';
+import Icono from '../Icono.astro';
+import TarjetaArticulo from './TarjetaArticulo.astro';
+import { articulosPublicados } from '../../lib/blog';
+
+interface Props {
+  antetitulo?: string;
+  titulo?: string;
+  /** Artículos concretos (nombre del archivo sin .md). Sin valor, salen los más recientes. */
+  ids?: string[];
+  limite?: number;
+  fondo?: 'blanco' | 'gris';
+}
+const {
+  antetitulo = 'Blog',
+  titulo = 'Últimos artículos',
+  ids,
+  limite = 3,
+  fondo = 'blanco',
+} = Astro.props;
+
+const todos = await articulosPublicados();
+const elegidos = (ids ? ids.map((id) => todos.find((a) => a.id === id)).filter((a) => a !== undefined) : todos).slice(
+  0,
+  limite,
+);
+const idTitulo = `titulo-blog-${titulo.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-')}`;
+---
+
+{
+  elegidos.length > 0 && (
+    <section class:list={['py-16 md:py-20', fondo === 'gris' ? 'bg-acero-50' : 'bg-white']} aria-labelledby={idTitulo}>
+      <div class="contenedor">
+        <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <Encabezado antetitulo={antetitulo} titulo={titulo} id={idTitulo} />
+          <a
+            href="/blog"
+            class="inline-flex shrink-0 items-center gap-2 font-titulos text-lg font-bold uppercase tracking-wide text-azul-700 hover:text-azul-500"
+          >
+            Ver todos los artículos
+            <Icono nombre="ArrowRight" class="size-5" />
+          </a>
+        </div>
+        <div
+          class:list={[
+            'mt-10 grid gap-8',
+            elegidos.length === 1 ? 'max-w-xl' : 'sm:grid-cols-2',
+            elegidos.length >= 3 && 'lg:grid-cols-3',
+          ]}
+        >
+          {elegidos.map((a) => (
+            <TarjetaArticulo articulo={a} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

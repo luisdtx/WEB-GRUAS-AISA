@@ -83,7 +83,14 @@ Mientras la carpeta esté vacía, la galería no se muestra. Dentro tienes un `L
 ### Blog (`blog/`)
 | Archivo | Estado | Qué foto hacer |
 |---|---|---|
-| `excavadora-transporte-seguro` | 🔄 | Una excavadora **bien sujeta** en la plataforma: cadenas, tensores y calzos a la vista. |
+| `excavadora-transporte-seguro` | 🔄 | Una excavadora **bien sujeta** en la plataforma: cadenas, tensores y calzos a la vista. Es la foto principal del artículo "Cómo transportar una excavadora de forma segura". |
+
+Los otros dos artículos ya usan fotos vuestras (el camión de 2 ejes con la miniexcavadora y la foto rotulando el
+camión). El artículo del centro de Zaragoza lleva dentro la foto provisional `servicios/miniexcavadora-obra-centro-ciudad`:
+cuando tengáis una **descarga real en una calle del centro**, se cambia desde el panel.
+
+**Fotos para artículos nuevos:** se suben desde el panel del blog (mira `GUIA.md`) y se guardan solas en esta
+carpeta. En JPG o PNG, horizontales y sin reducir: la web las optimiza.
 
 ### Clientes (`clientes/`)
 Logotipos de Italpannelli, Valquisa, Kyorent, Alayan, Axor Rentals, Unamsa y Maxber. Mejor en PNG con fondo transparente o en SVG.

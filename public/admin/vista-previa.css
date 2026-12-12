@@ -1,0 +1,40 @@
+/* Estilo de la vista previa del panel del blog (se parece al de la web) */
+body {
+  font-family: Barlow, system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.75;
+  color: #1c2029;
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+h1, h2, h3 {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  color: #0f1b50;
+  line-height: 1.1;
+}
+h2 { text-transform: uppercase; font-size: 2rem; margin-top: 2.5rem; }
+h3 { font-size: 1.5rem; }
+a { color: #1c2d82; font-weight: 600; }
+img { max-width: 100%; height: auto; border-radius: 8px; }
+blockquote {
+  margin: 1.5rem 0;
+  padding: 0.75rem 1.25rem;
+  border-left: 5px solid #f6b500;
+  background: #fff4cc;
+}
+h1 { font-size: 2.6rem; margin: 0.25rem 0 0.75rem; }
+.categoria {
+  display: inline-block;
+  margin: 0;
+  padding: 0.15rem 0.6rem;
+  background: #f6b500;
+  color: #0a1238;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  border-radius: 4px;
+}
+.entradilla { color: #4b5260; font-size: 1.2rem; }
+.principal { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin: 0.5rem 0 1.5rem; }
+.aviso { padding: 0.5rem 1rem; background: #b3202e; color: #fff; font-weight: 700; border-radius: 4px; }

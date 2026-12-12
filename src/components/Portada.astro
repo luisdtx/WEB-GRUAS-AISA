@@ -19,7 +19,7 @@ interface Props {
 const { antetitulo, titulo, texto, imagen, alt, posicion = 'center', datos = [], mensajeWhatsapp } = Astro.props;
 ---
 
-<section class="relative isolate overflow-hidden bg-azul-950">
+<section data-zona="Portada" class="relative isolate overflow-hidden bg-azul-950">
   <div class="relative md:static">
     <Foto
       src={imagen}

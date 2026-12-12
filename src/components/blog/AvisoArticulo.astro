@@ -1,0 +1,52 @@
+---
+// Recuadro "Te lo contamos en el blog" que enlaza a un artículo concreto.
+// Si el artículo se borra o se pasa a borrador, el recuadro desaparece solo.
+import Icono from '../Icono.astro';
+import { articulosPublicados, urlArticulo, minutosLectura } from '../../lib/blog';
+
+interface Props {
+  /** Nombre del archivo del artículo, sin .md */
+  id: string;
+  texto?: string;
+  claro?: boolean;
+  class?: string;
+}
+const { id, texto = 'Te lo contamos con más detalle en el blog', claro = false, class: clase } = Astro.props;
+const articulo = (await articulosPublicados()).find((a) => a.id === id);
+---
+
+{
+  articulo && (
+    <a
+      href={urlArticulo(articulo)}
+      class:list={[
+        'group flex items-center gap-4 rounded-lg p-4 ring-1 transition sm:p-5',
+        claro
+          ? 'bg-white/5 ring-white/20 hover:bg-white/10'
+          : 'bg-white ring-acero-200 hover:shadow-md hover:ring-acero-400',
+        clase,
+      ]}
+    >
+      <span class="flex size-12 shrink-0 items-center justify-center rounded-full bg-ambar-500 text-azul-950">
+        <Icono nombre="BookOpen" class="size-6" />
+      </span>
+      <span class="min-w-0 flex-1">
+        <span class:list={['block text-sm font-semibold', claro ? 'text-ambar-400' : 'text-acero-600']}>
+          {texto} · {minutosLectura(articulo.body)} min
+        </span>
+        <span
+          class:list={[
+            'mt-0.5 block font-titulos text-xl font-bold leading-tight',
+            claro ? 'text-white' : 'text-azul-900',
+          ]}
+        >
+          {articulo.data.titulo}
+        </span>
+      </span>
+      <Icono
+        nombre="ArrowRight"
+        class:list={['size-6 shrink-0 transition group-hover:translate-x-1', claro ? 'text-ambar-400' : 'text-azul-700']}
+      />
+    </a>
+  )
+}

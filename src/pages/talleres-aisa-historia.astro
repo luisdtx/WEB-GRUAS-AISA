@@ -7,6 +7,7 @@ import Encabezado from '../components/Encabezado.astro';
 import Foto from '../components/Foto.astro';
 import Icono from '../components/Icono.astro';
 import LlamadaAccion from '../components/LlamadaAccion.astro';
+import AvisoArticulo from '../components/blog/AvisoArticulo.astro';
 import Delegaciones from '../components/inicio/Delegaciones.astro';
 import LineaTiempo, { type Hito } from '../components/historia/LineaTiempo.astro';
 import AlbumFotos from '../components/historia/AlbumFotos.astro';
@@ -196,6 +197,7 @@ const preguntas = [
         maquinaria.
       </Encabezado>
       <LineaTiempo hitos={hitos} />
+      <AvisoArticulo id="historia-gruas-aisa" texto="Nuestra historia, en el blog" class="mt-12 max-w-2xl" />
     </div>
   </section>
 

@@ -8,9 +8,11 @@
     "build": "astro build",
     "preview": "astro preview",
     "pendientes": "node scripts/pendientes.mjs",
-    "astro": "astro"
+    "astro": "astro",
+    "panel": "npx --yes decap-server@3"
   },
   "dependencies": {
+    "@astrojs/markdown-satteri": "^0.5.0",
     "@astrojs/sitemap": "^3.7.7",
     "@fontsource/barlow": "^5.3.1",
     "@fontsource/barlow-condensed": "^5.3.1",

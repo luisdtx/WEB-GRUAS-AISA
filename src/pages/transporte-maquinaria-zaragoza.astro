@@ -7,6 +7,8 @@ import Encabezado from '../components/Encabezado.astro';
 import Foto from '../components/Foto.astro';
 import Icono from '../components/Icono.astro';
 import LlamadaAccion from '../components/LlamadaAccion.astro';
+import AvisoArticulo from '../components/blog/AvisoArticulo.astro';
+import UltimosArticulos from '../components/blog/UltimosArticulos.astro';
 import ServiciosLista from '../components/delegacion/ServiciosLista.astro';
 import FichaVehiculo from '../components/delegacion/FichaVehiculo.astro';
 import GuiaCamiones from '../components/delegacion/GuiaCamiones.astro';
@@ -234,6 +236,11 @@ const preguntas = [
             Consultar por WhatsApp
           </a>
         </div>
+        <AvisoArticulo
+          id="transporte-maquinaria-centro-zaragoza"
+          texto="Guía en el blog"
+          class="mt-8"
+        />
       </div>
     </div>
   </section>
@@ -269,6 +276,12 @@ const preguntas = [
   <DatosContacto clave="zaragoza" mensajeWhatsapp={mensajeWhatsapp} />
 
   <PreguntasFrecuentes titulo="Transporte de maquinaria en Zaragoza: dudas habituales" preguntas={preguntas} />
+
+  <UltimosArticulos
+    antetitulo="Blog"
+    titulo="Guías para transportar tu maquinaria"
+    ids={['como-transportar-una-excavadora-de-forma-segura', 'transporte-maquinaria-centro-zaragoza']}
+  />
 
   <!-- Enlace a la otra delegación -->
   <section class="py-12">

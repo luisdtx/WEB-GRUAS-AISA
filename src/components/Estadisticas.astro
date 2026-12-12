@@ -1,0 +1,58 @@
+---
+/**
+ * Estadísticas de visitas con Umami (sin cookies y sin datos personales).
+ * - Solo se activa si hay un identificador en src/data/empresa.json → estadisticas.umamiId
+ * - Solo cuenta las visitas a la web publicada con tu dominio (no las pruebas en tu ordenador).
+ * - Además de las visitas, cuenta los clics importantes: Llamar, WhatsApp, Pedir presupuesto,
+ *   Email, Ver mapa y Cómo llegar, y desde qué parte de la página se hicieron.
+ */
+import empresa from '../data/empresa.json';
+import { esMarcador } from '../lib/contacto';
+
+const { umamiId, umamiScript } = empresa.estadisticas;
+const dominio = new URL(Astro.site!).hostname.replace(/^www\./, '');
+const activo = import.meta.env.PROD && Boolean(umamiId) && !esMarcador(umamiId);
+---
+
+{
+  activo && (
+    <script
+      is:inline
+      defer
+      src={umamiScript}
+      data-website-id={umamiId}
+      data-domains={`${dominio},www.${dominio}`}
+    />
+  )
+}
+
+<script>
+  // Clics que se cuentan como "eventos" en el panel de estadísticas
+  type Umami = { track: (evento: string, datos?: Record<string, string>) => void };
+
+  function nombreEvento(el: Element): string | undefined {
+    const href = el.getAttribute('href') ?? '';
+    if (href.startsWith('tel:')) return 'Llamar';
+    if (href.startsWith('mailto:')) return 'Email';
+    if (href.startsWith('https://wa.me/?')) return 'Compartir por WhatsApp';
+    if (href.startsWith('https://wa.me/')) return 'WhatsApp';
+    if (href.includes('#presupuesto')) return 'Pedir presupuesto';
+    if (el.matches('.mapa-cargar')) return 'Ver mapa';
+    if (href.includes('google.com/maps')) return 'Cómo llegar';
+    if (el.matches('[data-copiar-enlace]')) return 'Copiar enlace';
+    return undefined;
+  }
+
+  document.addEventListener(
+    'click',
+    (e) => {
+      const el = (e.target as Element | null)?.closest('a, button');
+      if (!el) return;
+      const evento = nombreEvento(el);
+      if (!evento) return;
+      const zona = el.closest('[data-zona]')?.getAttribute('data-zona') ?? 'Contenido';
+      (window as unknown as { umami?: Umami }).umami?.track(evento, { pagina: location.pathname, zona });
+    },
+    { capture: true },
+  );
+</script>

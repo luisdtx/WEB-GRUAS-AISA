@@ -241,4 +241,98 @@
   .prosa strong {
     color: var(--color-acero-900);
   }
+  /* Artículos del blog: se suma a .prosa (letra un poco mayor, fotos, tablas y avisos) */
+  .articulo {
+    font-size: 1.125rem;
+    line-height: 1.75;
+    color: var(--color-acero-900);
+  }
+  .articulo > :first-child {
+    margin-top: 0;
+  }
+  .articulo h2 {
+    font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+    text-transform: uppercase;
+    margin-top: 2.75rem;
+    scroll-margin-top: 6rem;
+  }
+  .articulo h3 {
+    scroll-margin-top: 6rem;
+  }
+  .articulo ul {
+    list-style: none;
+    padding-left: 1.5rem;
+  }
+  .articulo ul > li {
+    position: relative;
+  }
+  .articulo ul > li::before {
+    content: "";
+    position: absolute;
+    left: -1.15rem;
+    top: 0.7em;
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--color-ambar-500);
+    transform: rotate(45deg);
+  }
+  .articulo ol > li::marker {
+    color: var(--color-azul-700);
+    font-weight: 700;
+  }
+  .articulo a {
+    font-weight: 600;
+    color: var(--color-azul-700);
+  }
+  .articulo a:hover {
+    color: var(--color-azul-500);
+  }
+  .articulo img {
+    width: 100%;
+    height: auto;
+    margin: 0.5rem 0;
+    border-radius: 0.5rem;
+  }
+  .articulo blockquote {
+    margin: 1.75rem 0;
+    padding: 1rem 1.25rem;
+    border-left: 5px solid var(--color-ambar-500);
+    background: var(--color-ambar-100);
+    border-radius: 0 0.375rem 0.375rem 0;
+    color: var(--color-azul-950);
+  }
+  .articulo blockquote > :last-child {
+    margin-bottom: 0;
+  }
+  .articulo table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    margin: 1.5rem 0;
+    border-collapse: collapse;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .articulo th,
+  .articulo td {
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--color-acero-200);
+    text-align: left;
+    vertical-align: top;
+  }
+  .articulo th {
+    background: var(--color-azul-900);
+    color: #fff;
+    font-weight: 600;
+  }
+  .articulo tr:nth-child(even) td {
+    background: var(--color-acero-50);
+  }
+  .articulo hr {
+    margin: 2.5rem 0;
+    border: 0;
+    height: 4px;
+    width: 4rem;
+    background: linear-gradient(90deg, var(--color-ambar-500) 0 70%, var(--color-rojo-600) 70% 100%);
+  }
 }

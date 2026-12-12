@@ -1,19 +1,21 @@
 ---
+import { rutaLimpia } from '../lib/rutas';
 import '../styles/global.css';
 import { Font, getImage } from 'astro:assets';
 import Cabecera from '../components/Cabecera.astro';
 import Pie from '../components/Pie.astro';
 import BarraMovil from '../components/BarraMovil.astro';
+import Estadisticas from '../components/Estadisticas.astro';
 import empresa from '../data/empresa.json';
-import { buscarImagen } from '../lib/imagenes';
+import { buscarImagen, type FuenteImagen } from '../lib/imagenes';
 
 interface Props {
   /** Título de la pestaña y de Google (unos 50-60 caracteres) */
   titulo: string;
   /** Meta descripción para Google (unos 140-160 caracteres) */
   descripcion: string;
-  /** Foto para compartir en WhatsApp y redes (ruta en src/assets/images, sin extensión) */
-  imagen?: string;
+  /** Foto para compartir en WhatsApp y redes (ruta en src/assets/images, sin extensión, o foto importada) */
+  imagen?: FuenteImagen;
   imagenAlt?: string;
   tipo?: 'website' | 'article';
   noIndex?: boolean;
@@ -31,7 +33,7 @@ const {
   schema = [],
 } = Astro.props;
 
-const ruta = Astro.url.pathname.replace(/\/$/, '') || '/';
+const ruta = rutaLimpia(Astro.url);
 const canonica = new URL(ruta, Astro.site).href;
 
 const fotoSocial = buscarImagen(imagen);
@@ -73,6 +75,7 @@ const ogUrl = og ? new URL(og.src, Astro.site).href : undefined;
 
     {schema.map((s) => <script is:inline type="application/ld+json" set:html={JSON.stringify(s)} />)}
     <slot name="head" />
+    <Estadisticas />
   </head>
   <body class="flex min-h-dvh flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] antialiased md:pb-0">
     <a

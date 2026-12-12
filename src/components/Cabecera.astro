@@ -1,4 +1,5 @@
 ---
+import { rutaLimpia } from '../lib/rutas';
 import { Image } from 'astro:assets';
 import logo from '../assets/images/marca/logo-gruas-aisa.png';
 import Icono from './Icono.astro';
@@ -6,13 +7,13 @@ import empresa from '../data/empresa.json';
 import { menu, urlPresupuesto } from '../data/navegacion';
 import { telefonoHref } from '../lib/contacto';
 
-const ruta = Astro.url.pathname.replace(/\/$/, '') || '/';
+const ruta = rutaLimpia(Astro.url);
 const activo = (href: string) => (href === '/' ? ruta === '/' : ruta.startsWith(href));
 const zgz = empresa.delegaciones.zaragoza;
 const vlc = empresa.delegaciones.valencia;
 ---
 
-<header class="sticky top-0 z-40 bg-white shadow-[0_1px_0_rgb(0_0_0/0.06),0_6px_20px_-12px_rgb(15_27_80/0.35)]">
+<header data-zona="Cabecera" class="sticky top-0 z-40 bg-white shadow-[0_1px_0_rgb(0_0_0/0.06),0_6px_20px_-12px_rgb(15_27_80/0.35)]">
   <!-- Barra superior (solo escritorio) -->
   <div class="hidden bg-azul-950 text-sm text-azul-100 md:block">
     <div class="contenedor flex h-9 items-center justify-between gap-6">

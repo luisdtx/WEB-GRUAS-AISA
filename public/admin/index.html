@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Panel del blog · Grúas AISA</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- La configuración del panel se genera sola a partir de src/data/empresa.json -->
+    <link href="/admin/config.yml" type="text/yaml" rel="cms-config-url" />
+  </head>
+  <body>
+    <!-- Panel Decap CMS (gratuito y de código abierto): https://decapcms.org -->
+    <script src="https://unpkg.com/decap-cms@3.19.0/dist/decap-cms.js"></script>
+    <script>
+      // La vista previa de la derecha se parece al artículo publicado en la web
+      CMS.registerPreviewStyle('/admin/vista-previa.css');
+      var VistaArticulo = createClass({
+        render: function () {
+          var datos = this.props.entry.get('data');
+          var foto = datos.get('imagen') ? this.props.getAsset(datos.get('imagen')) : null;
+          return h(
+            'article',
+            {},
+            h('p', { className: 'categoria' }, datos.get('categoria') || ''),
+            h('h1', {}, datos.get('titulo') || 'Título del artículo'),
+            h('p', { className: 'entradilla' }, datos.get('descripcion') || ''),
+            foto ? h('img', { className: 'principal', src: foto.toString(), alt: datos.get('imagenAlt') || '' }) : null,
+            datos.get('borrador') ? h('p', { className: 'aviso' }, 'Borrador: este artículo no sale en la web.') : null,
+            h('div', { className: 'texto' }, this.props.widgetFor('body'))
+          );
+        },
+      });
+      CMS.registerPreviewTemplate('blog', VistaArticulo);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,82 @@
+---
+// Tarjeta de un artículo del blog (listado del blog, portada y "Sigue leyendo").
+import Foto from '../Foto.astro';
+import Icono from '../Icono.astro';
+import {
+  type Articulo,
+  urlArticulo,
+  fotoArticulo,
+  altFotoArticulo,
+  fechaLarga,
+  fechaIso,
+  minutosLectura,
+} from '../../lib/blog';
+
+interface Props {
+  articulo: Articulo;
+  /** Tarjeta grande y horizontal (el último artículo del blog) */
+  destacado?: boolean;
+  nivel?: 'h2' | 'h3';
+}
+const { articulo, destacado = false, nivel = 'h3' } = Astro.props;
+const Titulo = nivel;
+const { titulo, descripcion, categoria, fecha, borrador } = articulo.data;
+const url = urlArticulo(articulo);
+---
+
+<article
+  class:list={[
+    'group relative flex overflow-hidden rounded-lg bg-white shadow-sm ring-1 ring-acero-200 transition hover:shadow-lg hover:ring-acero-400',
+    destacado ? 'flex-col md:flex-row' : 'flex-col',
+  ]}
+>
+  <div class:list={['relative overflow-hidden bg-acero-100', destacado && 'md:w-3/5 md:shrink-0']}>
+    <Foto
+      src={fotoArticulo(articulo)}
+      alt={altFotoArticulo(articulo)}
+      proporcion={16 / 10}
+      anchoMax={destacado ? 1100 : 720}
+      sizes={destacado ? '(min-width: 1216px) 690px, (min-width: 768px) 60vw, 100vw' : '(min-width: 1024px) 370px, (min-width: 640px) 50vw, 100vw'}
+      class:list={[
+        'aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-[1.03]',
+        destacado && 'md:aspect-auto md:h-full md:min-h-80',
+      ]}
+    />
+    <span
+      class="absolute left-3 top-3 rounded bg-ambar-500 px-2.5 py-1 font-titulos text-sm font-bold uppercase tracking-wide text-azul-950 shadow"
+    >
+      {categoria}
+    </span>
+  </div>
+  <div class:list={['flex flex-1 flex-col', destacado ? 'p-6 md:p-9' : 'p-6']}>
+    <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-acero-600">
+      <span class="inline-flex items-center gap-1.5">
+        <Icono nombre="CalendarDays" class="size-4" />
+        <time datetime={fechaIso(fecha)}>{fechaLarga(fecha)}</time>
+      </span>
+      <span class="inline-flex items-center gap-1.5">
+        <Icono nombre="Clock" class="size-4" />
+        {minutosLectura(articulo.body)} min de lectura
+      </span>
+      {borrador && <span class="rounded bg-rojo-600 px-2 py-0.5 text-xs font-bold uppercase text-white">Borrador</span>}
+    </p>
+    <Titulo
+      class:list={[
+        'mt-3 font-bold leading-tight text-azul-900',
+        destacado ? 'text-3xl md:text-4xl' : 'text-2xl',
+      ]}
+    >
+      <a href={url} class="after:absolute after:inset-0">
+        {titulo}
+      </a>
+    </Titulo>
+    <p class:list={['mt-3 leading-relaxed text-acero-600', !destacado && 'line-clamp-3']}>{descripcion}</p>
+    <p
+      class="mt-auto inline-flex items-center gap-2 pt-5 font-titulos text-lg font-bold uppercase tracking-wide text-azul-700 group-hover:text-azul-500"
+      aria-hidden="true"
+    >
+      Leer artículo
+      <Icono nombre="ArrowRight" class="size-5 transition group-hover:translate-x-1" />
+    </p>
+  </div>
+</article>

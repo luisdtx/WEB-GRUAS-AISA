@@ -12,8 +12,12 @@ const archivos = import.meta.glob<{ default: ImageMetadata }>(
 
 const EXTENSIONES = ['jpg', 'jpeg', 'png', 'webp', 'avif', 'JPG', 'JPEG', 'PNG', 'WEBP'];
 
+/** Una foto: su ruta sin extensión, una lista de rutas (se usa la primera que exista) o una foto ya importada. */
+export type FuenteImagen = string | string[] | ImageMetadata;
+
 /** Busca una foto por su ruta sin extensión, por ejemplo "flota/camion-2-ejes-miniexcavadora-zaragoza". */
-export function buscarImagen(ruta: string | string[]): ImageMetadata | undefined {
+export function buscarImagen(ruta: FuenteImagen): ImageMetadata | undefined {
+  if (typeof ruta === 'object' && !Array.isArray(ruta)) return ruta;
   if (Array.isArray(ruta)) {
     for (const r of ruta) {
       const encontrada = buscarImagen(r);

@@ -72,3 +72,63 @@ export function organizacion(site: URL, logo?: string) {
     sameAs: redes.length ? redes : undefined,
   };
 }
+
+/** Datos estructurados de un artículo del blog (BlogPosting). */
+export function articuloBlog(
+  a: {
+    url: string;
+    titulo: string;
+    descripcion: string;
+    imagen?: string;
+    publicado: Date;
+    actualizado?: Date;
+    categoria: string;
+    palabras: number;
+    logo?: string;
+  },
+  site: URL,
+) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    '@id': `${a.url}#articulo`,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': a.url },
+    headline: a.titulo,
+    description: a.descripcion,
+    image: a.imagen ? [a.imagen] : undefined,
+    datePublished: a.publicado.toISOString(),
+    dateModified: (a.actualizado ?? a.publicado).toISOString(),
+    author: { '@type': 'Organization', name: empresa.nombre, url: new URL('/', site).href },
+    publisher: {
+      '@type': 'Organization',
+      '@id': idOrganizacion(site),
+      name: empresa.nombre,
+      logo: a.logo ? { '@type': 'ImageObject', url: a.logo } : undefined,
+    },
+    articleSection: a.categoria,
+    wordCount: a.palabras,
+    inLanguage: 'es-ES',
+  };
+}
+
+/** Datos estructurados de la página del blog (Blog) con la lista de artículos. */
+export function blog(
+  articulos: { url: string; titulo: string; publicado: Date }[],
+  site: URL,
+) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    '@id': `${new URL('/blog', site).href}#blog`,
+    name: `Blog de ${empresa.nombre}`,
+    url: new URL('/blog', site).href,
+    inLanguage: 'es-ES',
+    publisher: { '@type': 'Organization', '@id': idOrganizacion(site), name: empresa.nombre },
+    blogPost: articulos.map((a) => ({
+      '@type': 'BlogPosting',
+      headline: a.titulo,
+      url: a.url,
+      datePublished: a.publicado.toISOString(),
+    })),
+  };
+}

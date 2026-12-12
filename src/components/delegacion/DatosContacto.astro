@@ -16,7 +16,7 @@ const d = empresa.delegaciones[clave];
 const direccionHtml = `${resaltarMarcadores(d.direccion)}<br />${d.codigoPostal} ${d.localidad} (${d.provincia})`;
 ---
 
-<section class="py-16 md:py-24" aria-labelledby={`titulo-contacto-${clave}`}>
+<section data-zona="Datos de contacto" class="py-16 md:py-24" aria-labelledby={`titulo-contacto-${clave}`}>
   <div class="contenedor">
     <Encabezado antetitulo="Dónde estamos" titulo={`${d.nombre}: dirección y horario`} id={`titulo-contacto-${clave}`} />
     <div class="mt-10 grid gap-8 lg:grid-cols-[1fr_1.2fr]">
