@@ -43,6 +43,11 @@
 }
 
 @layer base {
+  /* Los emails largos se parten en varias líneas en el móvil en vez de ensanchar la página */
+  a[href^='mailto:'] {
+    overflow-wrap: anywhere;
+  }
+
   html {
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
@@ -354,6 +359,12 @@
   }
   .formulario .opcional {
     @apply font-sans text-sm font-normal normal-case text-acero-500;
+  }
+  /* Los fieldset y las listas desplegables con opciones largas no deben ensanchar el formulario en el móvil */
+  .formulario fieldset,
+  .formulario .campo,
+  .formulario .campo > * {
+    @apply min-w-0;
   }
   .formulario .campo {
     @apply grid content-start gap-1.5;

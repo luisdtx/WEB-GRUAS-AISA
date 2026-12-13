@@ -4,7 +4,7 @@ import Icono from '../Icono.astro';
 import Encabezado from '../Encabezado.astro';
 import MapaGoogle from './MapaGoogle.astro';
 import empresa from '../../data/empresa.json';
-import { consultaMapa, resaltarMarcadores, whatsappHref, enlaceMapa, type ClaveDelegacion } from '../../lib/contacto';
+import { consultaMapa, enlaceMapa, esMarcador, resaltarMarcadores, type ClaveDelegacion, whatsappHref } from '../../lib/contacto';
 import { urlPresupuesto } from '../../data/navegacion';
 
 interface Props {
@@ -44,7 +44,7 @@ const direccionHtml = `${resaltarMarcadores(d.direccion)}<br />${d.codigoPostal}
             <Icono nombre="Mail" class="mt-1 size-6 shrink-0 text-ambar-600" />
             <span>
               <span class="block text-sm font-semibold uppercase tracking-wide text-acero-600">Email</span>
-              <span set:html={resaltarMarcadores(d.email)} />
+              {esMarcador(d.email) ? <span set:html={resaltarMarcadores(d.email)} /> : <a href={`mailto:${d.email}`} class="font-semibold text-azul-700 underline underline-offset-2 hover:text-azul-500">{d.email}</a>}
             </span>
           </li>
           <li class="flex gap-4">

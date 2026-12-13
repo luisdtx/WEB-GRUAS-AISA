@@ -1,7 +1,7 @@
 # Datos pendientes
 
 Casi todos estos datos se cambian en **un solo archivo**: `src/data/empresa.json`.
-En la web aparecen resaltados en amarillo, por ejemplo [EMAIL], para que no se escape ninguno.
+En la web aparecen resaltados en amarillo, por ejemplo [CIF], para que no se escape ninguno.
 
 Para ver en cualquier momento lo que queda por rellenar, ejecuta en la terminal:
 
@@ -15,7 +15,6 @@ npm run pendientes
 
 | Marcador | Qué hay que poner | Dónde se cambia (`src/data/empresa.json`) |
 |---|---|---|
-| `[EMAIL]` | Correo de contacto. Sale en la web y es también **donde te llegarán los presupuestos del formulario** (se configura en Netlify, mira `GUIA.md`) | `email` y `email` de cada delegación |
 | `[CALLE Y NÚMERO LA ALMUNIA]` | Calle y número de la nave/taller de La Almunia | `delegaciones.zaragoza.direccion` |
 | `[CALLE Y NÚMERO PUERTO DE SAGUNTO]` | Calle y número de la delegación de Valencia | `delegaciones.valencia.direccion` |
 | `[RAZÓN SOCIAL]` | Nombre legal de la empresa (por ejemplo "Grúas Aisa, S.L.") | `razonSocial` |
@@ -24,7 +23,7 @@ npm run pendientes
 | `[DATOS REGISTRO MERCANTIL]` | Tomo, folio, hoja e inscripción (si es sociedad) | `registroMercantil` |
 | `[FUNDADOR DEL TALLER]` | Nombre de quien abrió Talleres Aisa en 1970. Sale en la línea del tiempo y se envía a Google como fundador | `historia.fundador` |
 | `[AÑO PASO A TRANSPORTE]` | Año en que empezasteis a transportar maquinaria. Sale en la línea del tiempo | `historia.anoPasoATransporte` |
-| `[DOMINIO]` | Dominio de la web cuando lo compres (por ejemplo gruasaisa.es) | `web.dominio` y `web.url` (ahora pone `https://www.dominio-pendiente.es`) |
+| `[DOMINIO]` | El dominio que has comprado en Hostinger (por ejemplo gruasaisa.es): dime cuál es | `web.dominio` y `web.url` (ahora pone `https://www.dominio-pendiente.es`) |
 | `[MEDIDAS PLATAFORMA CAMIÓN CON PLUMA]` | Largo × ancho de la caja del camión con pluma | `flota` → `zgz-pluma` → `plataforma` |
 | `[MEDIDAS PLATAFORMA CAMIÓN 2 EJES]` | Largo × ancho de la plataforma del camión urbano | `flota` → `zgz-ciudad-2-ejes` → `plataforma` |
 | `[CARGA ÚTIL TRÁILER]` | Carga útil de los tráileres de Zaragoza y Valencia | `flota` → `zgz-trailer` y `vlc-trailer` → `cargaUtil` |
@@ -53,11 +52,24 @@ npm run pendientes
 
 - **Página de contacto (nuevo en la fase 5):**
   - Junto al peso de la máquina pone "Nuestros camiones llevan hasta 12 t. Si no lo sabes, elige «No lo sé»".
-  - En "Nuestras delegaciones" pone: "Pásate por la que te quede más cerca, pero llámanos antes: muchas horas estamos en ruta".
   - Después de enviar el formulario dice "Te llamaremos o te escribiremos lo antes posible, de lunes a viernes de 7:00 a 18:00", y ofrece llamar si es urgente.
-  - Los tipos de máquina para elegir son: excavadora, miniexcavadora, manipulador telescópico, plataforma elevadora, dúmper, rodillo o compactador, carretilla elevadora, tractor, apero o maquinaria agrícola, mercancía o bobinas (tráiler) y "Otra". Dime si quieres añadir o quitar alguno. Se cambian al principio de `src/pages/contacto.astro`.
 
-## 3. Ya resuelto
+## 3. Textos y fotos que puliremos al final
+
+Cuando esté toda la web creada, repasaremos juntos los textos y las fotos. Apunto aquí lo que ya sabemos:
+
+- **Contacto, "Nuestras delegaciones":** la frase "llámanos antes: muchas horas estamos en ruta" no te convencía. De
+  momento la he cambiado por una neutra: "Un mismo teléfono, el mismo email y el mismo horario para las dos
+  delegaciones".
+
+## 4. Ya resuelto
+
+- **Email:** luis.angel.aisa.ordonez@gmail.com, para las dos delegaciones. Es también donde llegan los presupuestos
+  del formulario. Si más adelante creas un email de tu dominio en Hostinger (por ejemplo info@tudominio.es), se
+  cambia en `src/data/empresa.json`.
+- **Alojamiento y dominio:** comprados en Hostinger para 4 años. La web se publicará ahí (fase de publicación).
+- **Tipos de máquina del formulario:** confirmados, con cargadora y plataforma articulada o de brazo añadidas. Si
+  eligen "Otra", aparece una casilla para escribir qué hay que llevar. Se cambian en `src/data/formulario.ts`.
 
 - **Teléfono:** el 609 905 047 (también WhatsApp) en toda la web, para las dos delegaciones.
 - **Auxilio en carretera:** no se hace. No aparece en la web.

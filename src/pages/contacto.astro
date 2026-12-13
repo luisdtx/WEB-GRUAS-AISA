@@ -1,7 +1,8 @@
 ---
 // Contacto y formulario de presupuesto.
-// El formulario funciona sin servidor propio gracias a Netlify Forms: al publicar la web en Netlify,
-// cada solicitud llega al panel de Netlify (Forms) y, si lo activas, a tu email. Pasos en GUIA.md.
+// El formulario se envía a enviar-presupuesto.php, un pequeño archivo que funciona en el alojamiento de
+// Hostinger y manda cada solicitud por email. Las opciones (tipos de máquina y pesos) están en
+// src/data/formulario.ts. Más detalles en GUIA.md, apartado 3.
 import Base from '../layouts/Base.astro';
 import Migas from '../components/Migas.astro';
 import Icono from '../components/Icono.astro';
@@ -19,25 +20,11 @@ import {
   type ClaveDelegacion,
 } from '../lib/contacto';
 import { paginaContacto } from '../lib/schema';
+import { OTRA, pesos, tiposMaquina, URL_ENVIO, URL_GRACIAS } from '../data/formulario';
 
 const NOMBRE_FORMULARIO = 'presupuesto';
 const mensajeWhatsapp = 'Hola, quiero pedir presupuesto para transportar una máquina.';
 const hayEmail = !esMarcador(empresa.email);
-
-const tiposMaquina = [
-  'Excavadora',
-  'Miniexcavadora',
-  'Manipulador telescópico',
-  'Plataforma elevadora',
-  'Dúmper',
-  'Rodillo o compactador',
-  'Carretilla elevadora',
-  'Tractor',
-  'Apero o maquinaria agrícola',
-  'Mercancía o bobinas (tráiler)',
-  'Otra (cuéntanos en comentarios)',
-];
-const pesos = ['Menos de 3 t', 'De 3 a 6 t', 'De 6 a 9 t', 'De 9 a 12 t', 'Más de 12 t', 'No lo sé'];
 
 const opcionesDelegacion = listaDelegaciones.map((d) => ({
   clave: d.id as ClaveDelegacion,
@@ -101,7 +88,7 @@ const schema = [paginaContacto(Astro.site!)];
   <!-- Formulario -->
   <section id="presupuesto" data-zona="Formulario de presupuesto" class="scroll-mt-24 bg-acero-50 py-12 md:py-20">
     <div class="contenedor grid items-start gap-10 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] lg:gap-12">
-      <div id="formulario" class="scroll-mt-28 rounded-lg bg-white p-5 shadow-[0_1px_2px_rgb(0_0_0/0.05)] ring-1 ring-acero-200 sm:p-8 md:p-10">
+      <div id="formulario" class="min-w-0 scroll-mt-28 rounded-lg bg-white p-5 shadow-[0_1px_2px_rgb(0_0_0/0.05)] ring-1 ring-acero-200 sm:p-8 md:p-10">
         <h2 class="text-3xl uppercase text-azul-900 md:text-4xl">Formulario de presupuesto</h2>
         <p class="mt-2 text-acero-600">
           Tardas un par de minutos. Los campos con <span class="font-bold text-rojo-600" aria-hidden="true">*</span>
@@ -111,16 +98,13 @@ const schema = [paginaContacto(Astro.site!)];
         <form
           name={NOMBRE_FORMULARIO}
           method="POST"
-          action="/presupuesto-enviado"
-          data-netlify="true"
-          netlify-honeypot="campo-trampa"
-          data-remove-prefix
+          action={URL_ENVIO}
+          data-gracias={URL_GRACIAS}
           class="formulario mt-8 grid gap-8"
           id="formulario-presupuesto"
           novalidate
         >
-          <input type="hidden" name="form-name" value={NOMBRE_FORMULARIO} />
-          <input type="hidden" name="subject" value="Nueva solicitud de presupuesto desde la web" data-asunto />
+          <input type="hidden" name="inicio" value="" data-inicio />
           <p class="hidden" aria-hidden="true">
             <label>No rellenes este campo: <input name="campo-trampa" tabindex="-1" autocomplete="off" /></label>
           </p>
@@ -198,6 +182,18 @@ const schema = [paginaContacto(Astro.site!)];
                   {tiposMaquina.map((t) => <option value={t}>{t}</option>)}
                 </select>
                 <p class="mensaje-error" data-error-de="tipo-maquina" hidden>Elige el tipo de máquina.</p>
+              </div>
+              <div class="campo sm:order-last sm:col-span-2" data-campo-otra hidden>
+                <label for="otra-maquina">¿Qué necesitas llevar? <span class="obligatorio" aria-hidden="true">*</span></label>
+                <input
+                  id="otra-maquina"
+                  name="otra-maquina"
+                  type="text"
+                  maxlength="150"
+                  disabled
+                  placeholder="Por ejemplo: un grupo electrógeno, una caseta de obra, palés de material…"
+                />
+                <p class="mensaje-error" data-error-de="otra-maquina" hidden>Cuéntanos qué máquina o mercancía hay que llevar.</p>
               </div>
               <div class="campo">
                 <label for="peso">Peso aproximado <span class="obligatorio" aria-hidden="true">*</span></label>
@@ -353,8 +349,7 @@ const schema = [paginaContacto(Astro.site!)];
       <p class="antetitulo">Dónde estamos</p>
       <h2 id="titulo-delegaciones-contacto" class="mt-3 text-4xl uppercase text-azul-900 md:text-5xl">Nuestras delegaciones</h2>
       <p class="mt-4 max-w-2xl text-lg text-acero-600">
-        Un mismo teléfono para las dos. Pásate por la que te quede más cerca, pero llámanos antes: muchas horas
-        estamos en ruta.
+        Un mismo teléfono, el mismo email y el mismo horario para las dos delegaciones.
       </p>
       <div class="mt-10 grid gap-8 lg:grid-cols-2">
         {
@@ -421,9 +416,12 @@ const schema = [paginaContacto(Astro.site!)];
 </Base>
 
 <script>
+  import { OTRA } from '../data/formulario';
+
   // Envío del formulario de presupuesto:
   // - Comprueba los campos y explica en castellano qué falta.
-  // - Envía los datos a Netlify Forms sin salir de la página y, si todo va bien, lleva a /presupuesto-enviado.
+  // - Envía los datos a enviar-presupuesto.php (Hostinger) sin salir de la página y, si todo va bien,
+  //   lleva a /presupuesto-enviado.
   // - En tu ordenador y en la vista previa privada no se envía nada de verdad: se simula el envío.
   const form = document.querySelector<HTMLFormElement>('#formulario-presupuesto');
 
@@ -432,7 +430,9 @@ const schema = [paginaContacto(Astro.site!)];
     const avisoRevisar = form.querySelector<HTMLElement>('[data-aviso-revisar]')!;
     const boton = form.querySelector<HTMLButtonElement>('[data-boton-enviar]')!;
     const textoBoton = form.querySelector<HTMLElement>('[data-texto-boton]')!;
-    const asunto = form.querySelector<HTMLInputElement>('[data-asunto]')!;
+    const otraCampo = form.querySelector<HTMLElement>('[data-campo-otra]')!;
+    const otraTexto = form.querySelector<HTMLInputElement>('#otra-maquina')!;
+    const tipo = form.querySelector<HTMLSelectElement>('#tipo-maquina')!;
     const radios = [...form.querySelectorAll<HTMLInputElement>('input[name="delegacion"]')];
 
     // Fecha mínima: hoy
@@ -450,14 +450,21 @@ const schema = [paginaContacto(Astro.site!)];
     const radioPedido = radios.find((r) => r.dataset.clave === pedida);
     if (radioPedido) radioPedido.checked = true;
 
-    const actualizarAsunto = () => {
-      const elegida = radios.find((r) => r.checked);
-      asunto.value = elegida
-        ? `Nueva solicitud de presupuesto (${elegida.value}) desde la web`
-        : 'Nueva solicitud de presupuesto desde la web';
+    // Momento en que se abre la página (los robots rellenan el formulario en menos de 3 segundos)
+    form.querySelector<HTMLInputElement>('[data-inicio]')!.value = String(Date.now());
+
+    // "Otra": aparece un campo para escribir qué hay que llevar
+    const actualizarOtra = () => {
+      const visible = tipo.value === OTRA;
+      otraCampo.hidden = !visible;
+      otraTexto.disabled = !visible;
+      otraTexto.required = visible;
+      if (!visible) mostrarError('otra-maquina', false);
     };
-    radios.forEach((r) => r.addEventListener('change', actualizarAsunto));
-    actualizarAsunto();
+    tipo.addEventListener('change', () => {
+      actualizarOtra();
+      if (tipo.value === OTRA) otraTexto.focus();
+    });
 
     const campos = [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input, select, textarea')].filter(
       (c) => c.type !== 'hidden' && c.name !== 'campo-trampa',
@@ -489,6 +496,8 @@ const schema = [paginaContacto(Astro.site!)];
       });
     });
 
+    actualizarOtra();
+
     const simulado = ['localhost', '127.0.0.1'].includes(location.hostname) || form.dataset.simular === 'true';
 
     form.addEventListener('submit', async (e) => {
@@ -498,7 +507,7 @@ const schema = [paginaContacto(Astro.site!)];
       let primero: HTMLElement | null = null;
       const vistos = new Set<string>();
       for (const c of campos) {
-        if (vistos.has(c.name)) continue;
+        if (vistos.has(c.name) || c.disabled) continue;
         vistos.add(c.name);
         const ok = valido(c);
         mostrarError(c.name, !ok);
@@ -524,15 +533,16 @@ const schema = [paginaContacto(Astro.site!)];
       textoBoton.textContent = 'Enviando…';
       try {
         if (!simulado) {
-          const respuesta = await fetch('/', {
+          const respuesta = await fetch(form.action, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
             body: new URLSearchParams(datos as unknown as Record<string, string>).toString(),
           });
-          if (!respuesta.ok) throw new Error(String(respuesta.status));
+          const resultado = await respuesta.json().catch(() => null);
+          if (!respuesta.ok || !resultado?.ok) throw new Error(String(respuesta.status));
         }
         sessionStorage.setItem('presupuesto-enviado', JSON.stringify(resumen));
-        location.href = form.getAttribute('action')!;
+        location.href = form.dataset.gracias!;
       } catch {
         avisoEnvio.classList.remove('hidden');
         avisoEnvio.focus();

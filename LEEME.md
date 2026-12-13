@@ -61,7 +61,9 @@ Páginas que ya puedes ver:
 | Textos de la página de Valencia | `src/pages/transporte-maquinaria-valencia.astro` |
 | Textos de la historia (línea del tiempo, valores, taller) | `src/pages/talleres-aisa-historia.astro` |
 | Fotos antiguas del álbum | Déjalas en `src/assets/images/historia/album/` |
-| Textos y campos del formulario de presupuesto | `src/pages/contacto.astro` |
+| Tipos de máquina y pesos del formulario | `src/data/formulario.ts` |
+| Textos del formulario de presupuesto | `src/pages/contacto.astro` |
+| Archivo que envía los presupuestos por email (Hostinger) | `public/enviar-presupuesto.php` (mira `GUIA.md`) |
 | Mensaje que sale al enviar el formulario | `src/pages/presupuesto-enviado.astro` |
 | Artículos del blog | Desde el panel `/admin` (mira `GUIA.md`) o a mano en `src/content/blog/` |
 | Estadísticas (identificador de Umami) | `src/data/empresa.json` → `estadisticas` |

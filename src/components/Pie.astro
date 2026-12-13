@@ -4,7 +4,7 @@ import logoBlanco from '../assets/images/marca/logo-gruas-aisa-blanco.png';
 import Icono from './Icono.astro';
 import empresa from '../data/empresa.json';
 import { menu, enlacesLegales, urlPresupuesto } from '../data/navegacion';
-import { telefonoHref, whatsappHref, resaltarMarcadores, listaDelegaciones } from '../lib/contacto';
+import { esMarcador, listaDelegaciones, resaltarMarcadores, telefonoHref, whatsappHref } from '../lib/contacto';
 
 const ano = new Date().getFullYear();
 const redes = Object.entries(empresa.redes).filter(([, url]) => url);
@@ -63,7 +63,7 @@ const redes = Object.entries(empresa.redes).filter(([, url]) => url);
             </li>
             <li class="flex gap-3">
               <Icono nombre="Mail" class="mt-0.5 size-5 shrink-0 text-ambar-400" />
-              <span set:html={resaltarMarcadores(d.email)} />
+              {esMarcador(d.email) ? <span set:html={resaltarMarcadores(d.email)} /> : <a href={`mailto:${d.email}`} class="hover:text-white">{d.email}</a>}
             </li>
             <li class="flex gap-3">
               <Icono nombre="Clock" class="mt-0.5 size-5 shrink-0 text-ambar-400" />
