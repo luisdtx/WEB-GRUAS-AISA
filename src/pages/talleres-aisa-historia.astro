@@ -94,8 +94,8 @@ const hitos: Hito[] = [
     texto: `${totalCamiones} camiones portamaquinaria y ${totalTrailers} tráileres entre ${zgz.localidad} y ${vlc.localidad}, con plataformas deslizantes, pluma de 3.000 kg y un camión de 2 ejes para el centro de Zaragoza. Y el taller sigue con nosotros, cuidando de todos ellos.`,
     enlace: { texto: 'Ver la flota de Zaragoza', href: `${zgz.url}#flota` },
     foto: {
-      src: 'flota/flota-camiones-gruas-aisa',
-      alt: `Camiones portamaquinaria de ${empresa.nombre} en ${zgz.localidad}`,
+      src: 'zaragoza/camion-portamaquinaria-hoces-rio-mesa-jaraba',
+      alt: `Camión portamaquinaria de ${empresa.nombre} en las hoces del río Mesa, en Jaraba (Zaragoza)`,
     },
   },
 ];
@@ -164,17 +164,17 @@ const preguntas = [
 <Base
   titulo={titulo}
   descripcion={`De taller de chapa y pintura en La Almunia de Doña Godina (${h.anoFundacion}) a transporte de maquinaria en Zaragoza y Valencia. Empresa familiar con taller propio.`}
-  imagen="historia/rotulando-camion-gruas-aisa"
-  imagenAlt={`Rotulando un camión de ${empresa.nombre} en La Almunia de Doña Godina`}
+  imagen={['historia/cabecera-historia', 'marca/rotulo-gruas-aisa-camion']}
+  imagenAlt={`Logotipo de ${empresa.nombre} en la cabina de uno de nuestros camiones`}
   schema={schema}
 >
   <Portada
     antetitulo={`Nuestra historia · desde ${h.anoFundacion}`}
     titulo={`${h.nombreOriginal}: más de 50 años en La Almunia`}
     texto={`Empezamos en ${h.anoFundacion} como taller de chapa y pintura en La Almunia de Doña Godina. Hoy transportamos maquinaria en Zaragoza, Aragón y la Comunidad Valenciana, y el taller sigue con nosotros, cuidando de nuestros camiones.`}
-    imagen={['historia/cabecera-historia', 'historia/rotulando-camion-gruas-aisa']}
-    alt={`Rotulando con el logotipo de ${empresa.nombre} uno de los camiones de la flota en La Almunia de Doña Godina`}
-    posicion="center 45%"
+    imagen={['historia/cabecera-historia', 'marca/rotulo-gruas-aisa-camion']}
+    alt={`Logotipo de ${empresa.nombre} en la cabina amarilla de uno de los camiones de la flota`}
+    posicion="center 55%"
     datos={[
       { icono: 'History', texto: `Desde ${h.anoFundacion}` },
       { icono: 'Users', texto: 'Empresa familiar' },
@@ -252,7 +252,7 @@ const preguntas = [
           buscarImagen('taller/herramientas-taller-la-almunia') && (
             <Foto
               src="taller/herramientas-taller-la-almunia"
-              alt={`Herramientas del taller de ${empresa.nombre} en La Almunia de Doña Godina`}
+              alt="Herramientas y piezas de motor en el banco de trabajo de un taller mecánico"
               proporcion={3 / 1}
               sizes="(min-width: 1024px) 560px, 100vw"
               anchoMax={1200}
@@ -286,7 +286,18 @@ const preguntas = [
     </div>
   </section>
 
-  <Delegaciones />
+  <Delegaciones
+    fotos={{
+      zaragoza: {
+        imagen: 'zaragoza/basilica-del-pilar-noche-zaragoza',
+        alt: 'Cúpula de la Basílica del Pilar iluminada de noche, en Zaragoza',
+      },
+      valencia: {
+        imagen: 'valencia/naranjo-calle-valencia',
+        alt: 'Naranjo cargado de fruta en una calle de la Comunidad Valenciana',
+      },
+    }}
+  />
 
   <PreguntasFrecuentes titulo={`${h.nombreOriginal} y ${empresa.nombre}: dudas habituales`} preguntas={preguntas} />
 

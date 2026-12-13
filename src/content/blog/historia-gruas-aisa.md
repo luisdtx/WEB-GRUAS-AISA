@@ -3,8 +3,8 @@ titulo: "Historia de Grúas AISA: de taller en La Almunia a transportistas de ma
 descripcion: "Desde 1970 en La Almunia de Doña Godina: cómo un taller de chapa y pintura se convirtió en Grúas AISA, transporte de maquinaria en Zaragoza y Valencia."
 fecha: 2026-12-10
 categoria: Historia
-imagen: ../../assets/images/historia/rotulando-camion-gruas-aisa.jpg
-imagenAlt: Rotulando el logotipo de Grúas AISA en la cabina de uno de los camiones de la flota en La Almunia de Doña Godina
+imagen: ../../assets/images/flota/cabina-man-gruas-aisa.jpg
+imagenAlt: Cabina de uno de los camiones de Grúas AISA con el logotipo de la empresa
 borrador: false
 ---
 
@@ -22,7 +22,7 @@ Con los años llegó el siguiente paso: el **transporte de maquinaria**. Así na
 
 El oficio de taller sigue presente en cada camión. Saber cómo está hecho un vehículo, cómo se cuida y cómo se repara es lo que nos permite tener la flota a punto y no fallar a un cliente por una avería.
 
-![Camiones de la flota de Grúas AISA: un camión verde, uno blanco y uno amarillo con el logotipo de la empresa](../../assets/images/flota/flota-camiones-gruas-aisa.jpg)
+![Camión en un taller mecánico junto a la caja de herramientas](../../assets/images/blog/camion-taller-herramientas.jpg)
 
 ## Hoy: transporte de maquinaria en Zaragoza, Aragón y Valencia
 

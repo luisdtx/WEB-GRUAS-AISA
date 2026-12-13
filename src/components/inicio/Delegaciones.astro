@@ -4,6 +4,13 @@ import Icono from '../Icono.astro';
 import Encabezado from '../Encabezado.astro';
 import empresa from '../../data/empresa.json';
 
+type FotoTarjeta = { imagen: string; alt: string };
+interface Props {
+  /** Fotos distintas para cada delegación (por ejemplo, en la página de historia) */
+  fotos?: { zaragoza?: FotoTarjeta; valencia?: FotoTarjeta };
+}
+const { fotos = {} } = Astro.props;
+
 const resumenFlota = (id: string) => {
   const v = empresa.flota.filter((f) => f.delegacion === id);
   const camiones = v.filter((f) => f.tipo === 'rigido').reduce((n, f) => n + f.unidades, 0);
@@ -15,19 +22,21 @@ const resumenFlota = (id: string) => {
 const tarjetas = [
   {
     d: empresa.delegaciones.zaragoza,
-    imagen: 'zaragoza/camion-portamaquinaria-hoces-rio-mesa-jaraba-horizontal',
-    alt: 'Camión portamaquinaria de Grúas AISA en las hoces del río Mesa, en Jaraba (Zaragoza)',
+    imagen: 'zaragoza/cupula-iglesia-casco-historico-zaragoza',
+    alt: 'Cúpula de una iglesia del casco histórico de Zaragoza, zona de servicio de Grúas AISA Zaragoza',
     posicion: 'center',
     enlace: 'Transporte de maquinaria en Zaragoza',
     etiqueta: `Desde ${empresa.delegaciones.zaragoza.desde}`,
+    ...fotos.zaragoza,
   },
   {
     d: empresa.delegaciones.valencia,
-    imagen: 'valencia/comunidad-valenciana-costa',
-    alt: 'Vista de la costa de la Comunidad Valenciana, zona de servicio de Grúas AISA Valencia',
+    imagen: 'valencia/ciudad-artes-ciencias-valencia',
+    alt: 'Ciudad de las Artes y las Ciencias de Valencia, zona de servicio de Grúas AISA Valencia',
     posicion: 'center',
     enlace: 'Transporte de maquinaria en Valencia',
     etiqueta: `Nueva delegación · ${empresa.delegaciones.valencia.desde}`,
+    ...fotos.valencia,
   },
 ];
 ---

@@ -28,8 +28,11 @@ const trailers = flota.filter((v) => v.tipo === 'trailer').reduce((n, v) => n + 
 
 const fotoPrincipal = 'zaragoza/camion-portamaquinaria-hoces-rio-mesa-jaraba-horizontal';
 // Fotos provisionales mientras falte la foto propia de un vehículo
-const fotosAlternativas: Record<string, string> = {
-  'zgz-trailer': 'servicios/trailer-transporte-mercancias',
+const fotosAlternativas: Record<string, { src: string; alt: string }> = {
+  'zgz-trailer': {
+    src: 'servicios/trailer-transporte-mercancias',
+    alt: 'Tráiler para transporte de mercancías en carretera',
+  },
 };
 const imgSchema = await getImage({ src: buscarImagen(fotoPrincipal)!, width: 1200, format: 'jpg' });
 const schema = [negocioLocal('zaragoza', Astro.site!, new URL(imgSchema.src, Astro.site).href)];
@@ -42,12 +45,16 @@ const servicios = [
     titulo: 'Maquinaria de construcción',
     texto:
       'Excavadoras y miniexcavadoras, manipuladores telescópicos, plataformas elevadoras, dúmperes, rodillos y carretillas. Para alquiladores, concesionarios y constructoras.',
+    imagen: 'zaragoza/miniexcavadora-obra-zaragoza',
+    alt: 'Miniexcavadora trabajando en una obra, uno de los tipos de maquinaria de construcción que transportamos en Zaragoza',
   },
   {
     icono: 'Tractor',
     titulo: 'Maquinaria agrícola',
     texto:
       'Tractores, aperos, atomizadores y cosechadoras pequeñas, del concesionario a la finca. Llegamos a fincas y caminos rurales de Valdejalón, el Campo de Cariñena o Calatayud.',
+    imagen: 'zaragoza/tractor-sembradora-campo-aragon',
+    alt: 'Tractor con sembradora en un campo de secano: transporte de tractores y maquinaria agrícola en Aragón',
   },
   {
     icono: 'Building2',
@@ -55,18 +62,24 @@ const servicios = [
     texto:
       'Nuestro camión de 2 ejes entra donde un camión grande no puede: calles estrechas, cascos históricos y obras sin sitio para maniobrar.',
     enlace: { texto: 'Ver el camión urbano', href: '#camion-urbano' },
+    imagen: 'zaragoza/calle-estrecha-entregas-centro',
+    alt: 'Calle estrecha de un casco histórico, el tipo de acceso al que llega nuestro camión de 2 ejes',
   },
   {
     icono: 'Forklift',
     titulo: 'Carga y descarga con pluma',
     texto:
       'Pluma de 3.000 kg para cargar y descargar sin muelle ni rampas: casetas, contenedores, material y equipos ligeros.',
+    imagen: 'zaragoza/bobina-izada-con-grua',
+    alt: 'Bobina metálica izada con grúa, un ejemplo de carga y descarga con pluma',
   },
   {
     icono: 'Package',
     titulo: 'Transporte de mercancías',
     texto:
       'Tráiler de caja abierta con portabobinas para bobinas, perfiles, material de construcción y carga general.',
+    imagen: 'zaragoza/camion-carretera-mercancias',
+    alt: 'Camión con semirremolque circulando por carretera: transporte de mercancías desde Zaragoza',
   },
   {
     icono: 'Route',
@@ -74,6 +87,8 @@ const servicios = [
     texto:
       'Zaragoza, Huesca y Teruel, y rutas entre Aragón y la Comunidad Valenciana con nuestra delegación de Puerto de Sagunto.',
     enlace: { texto: 'Grúas AISA Valencia', href: empresa.delegaciones.valencia.url },
+    imagen: 'zaragoza/carretera-campos-aragon',
+    alt: 'Autovía entre campos de secano, como las rutas por Zaragoza, Huesca y Teruel',
   },
 ];
 
@@ -155,7 +170,7 @@ const preguntas = [
         encaja con tu máquina y con el sitio de entrega.
       </Encabezado>
       <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {flota.map((v) => <FichaVehiculo v={v} fotoAlternativa={fotosAlternativas[v.id]} />)}
+        {flota.map((v) => <FichaVehiculo v={v} fotoAlternativa={fotosAlternativas[v.id]?.src} altAlternativa={fotosAlternativas[v.id]?.alt} />)}
       </div>
       <div class="mt-10">
         <GuiaCamiones
@@ -176,8 +191,8 @@ const preguntas = [
     <div class="contenedor grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
       <div class="order-last grid grid-cols-2 gap-4 lg:order-first">
         <Foto
-          src="flota/camion-2-ejes-plataforma-deslizante-ciudad"
-          alt="Camión de 2 ejes de Grúas AISA con plataforma deslizante, preparado para entregar maquinaria en el centro de Zaragoza"
+          src="flota/camion-2-ejes-frontal-zaragoza"
+          alt="Vista frontal del camión de 2 ejes de Grúas AISA, compacto para entregar maquinaria en el centro de Zaragoza"
           proporcion={3 / 4}
           sizes="(min-width: 1024px) 280px, 50vw"
           anchoMax={800}
@@ -185,8 +200,8 @@ const preguntas = [
         />
         <div class="grid gap-4">
           <Foto
-            src="flota/camion-2-ejes-miniexcavadora-zaragoza"
-            alt="Miniexcavadora cargada en el camión de 2 ejes de Grúas AISA para una entrega urbana en Zaragoza"
+            src="zaragoza/calle-estrecha-casco-historico"
+            alt="Calle estrecha con bolardos en un casco histórico, donde un camión grande no puede maniobrar"
             proporcion={4 / 3}
             sizes="(min-width: 1024px) 280px, 50vw"
             anchoMax={800}

@@ -9,13 +9,13 @@ Para ver en cualquier momento lo que queda por rellenar, ejecuta en la terminal:
 npm run pendientes
 ```
 
-Última revisión: fase 4 (blog, panel del blog y estadísticas).
+Última revisión: fase 5 (contacto y formulario de presupuesto).
 
 ## 1. Datos que faltan
 
 | Marcador | Qué hay que poner | Dónde se cambia (`src/data/empresa.json`) |
 |---|---|---|
-| `[EMAIL]` | Correo de contacto | `email` y `email` de cada delegación |
+| `[EMAIL]` | Correo de contacto. Sale en la web y es también **donde te llegarán los presupuestos del formulario** (se configura en Netlify, mira `GUIA.md`) | `email` y `email` de cada delegación |
 | `[CALLE Y NÚMERO LA ALMUNIA]` | Calle y número de la nave/taller de La Almunia | `delegaciones.zaragoza.direccion` |
 | `[CALLE Y NÚMERO PUERTO DE SAGUNTO]` | Calle y número de la delegación de Valencia | `delegaciones.valencia.direccion` |
 | `[RAZÓN SOCIAL]` | Nombre legal de la empresa (por ejemplo "Grúas Aisa, S.L.") | `razonSocial` |
@@ -50,6 +50,11 @@ npm run pendientes
   - *Centro de Zaragoza:* que empezáis a trabajar a las 7:00 y que hacéis también la recogida de la máquina cuando termina la obra.
   - *Historia:* no lleva el nombre del fundador ni el año del paso al transporte. Cuando me los digas, los añado también aquí.
   - Las fechas de publicación (18 de noviembre, 2 y 10 de diciembre de 2026) son de ejemplo. Puedes cambiarlas desde el panel.
+
+- **Página de contacto (nuevo en la fase 5):**
+  - Junto al peso de la máquina pone "Nuestros camiones llevan hasta 12 t. Si no lo sabes, elige «No lo sé»".
+  - Después de enviar el formulario dice "Te llamaremos o te escribiremos lo antes posible, de lunes a viernes de 7:00 a 18:00", y ofrece llamar si es urgente.
+  - Los tipos de máquina para elegir son: excavadora, miniexcavadora, manipulador telescópico, plataforma elevadora, dúmper, rodillo o compactador, carretilla elevadora, tractor, apero o maquinaria agrícola, mercancía o bobinas (tráiler) y "Otra". Dime si quieres añadir o quitar alguno. Se cambian al principio de `src/pages/contacto.astro`.
 
 ## 3. Ya resuelto
 

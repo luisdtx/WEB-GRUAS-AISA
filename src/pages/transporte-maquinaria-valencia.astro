@@ -25,10 +25,21 @@ const zgz = empresa.delegaciones.zaragoza;
 const flota = empresa.flota.filter((v) => v.delegacion === 'valencia');
 
 // Mientras no haya foto del camión de Valencia, se usa una foto real de la flota.
-const fotoPortada = ['valencia/camion-3-ejes-plataforma-deslizante-valencia', 'flota/flota-camiones-gruas-aisa'];
-const fotosAlternativas: Record<string, string> = {
-  'vlc-deslizante-12t': 'portada/camion-3-ejes-plataformas-elevadoras-aragon',
-  'vlc-trailer': 'servicios/trailer-transporte-mercancias',
+const fotoPortada = ['valencia/camion-3-ejes-plataforma-deslizante-valencia', 'valencia/transporte-maquinaria-pesada-valencia'];
+// Mientras no esté la foto del camión de Valencia, la cabecera usa una foto provisional y su texto alternativo
+const hayFotoCamionValencia = Boolean(buscarImagen(fotoPortada[0]));
+const altPortada = hayFotoCamionValencia
+  ? 'Camión portamaquinaria de 3 ejes de Grúas AISA en Valencia y la Comunidad Valenciana'
+  : 'Transporte de maquinaria pesada en camión, un servicio de Grúas AISA en Valencia y la Comunidad Valenciana';
+const fotosAlternativas: Record<string, { src: string; alt: string }> = {
+  'vlc-deslizante-12t': {
+    src: 'portada/camion-3-ejes-plataformas-elevadoras-aragon',
+    alt: 'Camión portamaquinaria de 3 ejes de Grúas AISA con plataforma deslizante, del mismo tipo que el de Valencia',
+  },
+  'vlc-trailer': {
+    src: 'valencia/trailer-carretera-valencia',
+    alt: 'Camión con semirremolque para transporte de mercancías por carretera',
+  },
 };
 
 const imgSchema = await getImage({ src: buscarImagen(fotoPortada)!, width: 1200, format: 'jpg' });
@@ -42,18 +53,24 @@ const servicios = [
     titulo: 'Maquinaria de construcción',
     texto:
       'Excavadoras y miniexcavadoras, manipuladores telescópicos, plataformas elevadoras, dúmperes y rodillos de hasta 12 toneladas, para alquiladores, concesionarios y constructoras.',
+    imagen: 'valencia/obra-urbana-excavadora-valencia',
+    alt: 'Excavadora en una obra urbana junto a edificios y palmeras: transporte de maquinaria de construcción en Valencia',
   },
   {
     icono: 'Tractor',
     titulo: 'Maquinaria agrícola',
     texto:
       'Tractores, aperos, atomizadores y pequeña maquinaria para la huerta y los campos de cítricos, del concesionario a la finca.',
+    imagen: 'valencia/tractor-campo-valencia',
+    alt: 'Tractor trabajando en el campo: transporte de tractores y maquinaria agrícola en la Comunidad Valenciana',
   },
   {
     icono: 'Package',
     titulo: 'Mercancías y bobinas',
     texto:
       'Tráiler de caja abierta con portabobinas para bobinas, perfiles, material de construcción y carga general, desde y hacia el polígono y el puerto de Sagunto.',
+    imagen: 'valencia/puerto-contenedores-mercancias',
+    alt: 'Puerto con grúas y contenedores: transporte de mercancías y bobinas desde Puerto de Sagunto',
   },
   {
     icono: 'Route',
@@ -61,6 +78,8 @@ const servicios = [
     texto:
       'Unimos la Comunidad Valenciana con Aragón por la A-23 con el apoyo de nuestra base de La Almunia de Doña Godina.',
     enlace: { texto: 'Grúas AISA Zaragoza', href: zgz.url },
+    imagen: 'valencia/cosechadora-aerogeneradores-ruta-aragon',
+    alt: 'Campos de cereal y aerogeneradores en el interior, en la ruta entre la Comunidad Valenciana y Aragón',
   },
 ];
 
@@ -100,7 +119,7 @@ const preguntas = [
   titulo="Transporte de maquinaria en Valencia | Grúas AISA"
   descripcion="Transporte de maquinaria y mercancías en Valencia, Castellón y toda la Comunidad Valenciana desde Puerto de Sagunto. Hasta 12 t. Pide presupuesto."
   imagen={fotoPortada}
-  imagenAlt="Camiones portamaquinaria de Grúas AISA, ahora también en Valencia"
+  imagenAlt={altPortada}
   schema={schema}
 >
   <Portada
@@ -108,7 +127,7 @@ const preguntas = [
     titulo="Transporte de maquinaria en Valencia"
     texto="Desde Puerto de Sagunto llevamos excavadoras, plataformas elevadoras, tractores y mercancías a Valencia, Castellón y toda la Comunidad Valenciana. Una delegación nueva con la experiencia de una empresa familiar con más de 50 años."
     imagen={fotoPortada}
-    alt="Camiones portamaquinaria de Grúas AISA, que ahora también trabajan en Valencia y la Comunidad Valenciana"
+    alt={altPortada}
     mensajeWhatsapp={mensajeWhatsapp}
     datos={[
       { icono: 'Sparkles', texto: `Nueva delegación ${d.desde}` },
@@ -179,7 +198,7 @@ const preguntas = [
         Zaragoza.
       </Encabezado>
       <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {flota.map((v) => <FichaVehiculo v={v} fotoAlternativa={fotosAlternativas[v.id]} />)}
+        {flota.map((v) => <FichaVehiculo v={v} fotoAlternativa={fotosAlternativas[v.id]?.src} altAlternativa={fotosAlternativas[v.id]?.alt} />)}
         <div class="flex flex-col justify-center rounded-lg border-2 border-dashed border-acero-300 bg-acero-50 p-6 sm:col-span-2 lg:col-span-1 md:p-8">
           <span class="flex size-12 items-center justify-center rounded-md bg-ambar-100 text-ambar-600">
             <Icono nombre="TrendingUp" class="size-7" trazo={1.75} />

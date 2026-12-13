@@ -42,7 +42,7 @@ No todas las excavadoras se mueven igual. Estos son los camiones que usamos seg�
 
 Puedes ver todas las características en las fichas de la [flota de Zaragoza](/transporte-maquinaria-zaragoza#flota).
 
-![Camión portamaquinaria de 3 ejes de Grúas AISA cargado con dos plataformas elevadoras en Aragón](../../assets/images/portada/camion-3-ejes-plataformas-elevadoras-aragon.jpg)
+![Máquina subida por las rampas a la plataforma de un camión, lista para amarrarla](../../assets/images/blog/maquina-subiendo-camion-rampas.jpg)
 
 ## 4. Prepara la máquina y la zona de carga
 

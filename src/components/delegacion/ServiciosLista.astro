@@ -1,5 +1,6 @@
 ---
-// Lista de servicios con icono, título y texto. Opcionalmente cada uno enlaza a otra parte.
+// Lista de servicios con foto (opcional), icono, título y texto. Opcionalmente cada uno enlaza a otra parte.
+import Foto from '../Foto.astro';
 import Icono from '../Icono.astro';
 
 interface Servicio {
@@ -7,6 +8,10 @@ interface Servicio {
   titulo: string;
   texto: string;
   enlace?: { texto: string; href: string };
+  /** Foto de la tarjeta (ruta en src/assets/images sin extensión) */
+  imagen?: string;
+  alt?: string;
+  posicion?: string;
 }
 interface Props {
   servicios: Servicio[];
@@ -19,18 +24,38 @@ const columnas = servicios.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3';
 <ul class:list={['grid gap-5 sm:grid-cols-2', columnas]}>
   {
     servicios.map((s) => (
-      <li class="flex flex-col rounded-lg border-t-4 border-ambar-500 bg-white p-6 shadow-[0_1px_2px_rgb(0_0_0/0.05)] ring-1 ring-acero-200">
-        <span class="flex size-12 items-center justify-center rounded-md bg-azul-50 text-azul-700">
-          <Icono nombre={s.icono} class="size-7" trazo={1.75} />
-        </span>
-        <h3 class="mt-4 text-2xl uppercase text-azul-900">{s.titulo}</h3>
-        <p class="mt-2 flex-1 leading-relaxed text-acero-600">{s.texto}</p>
-        {s.enlace && (
-          <a href={s.enlace.href} class="mt-4 inline-flex items-center gap-2 font-titulos text-lg font-bold uppercase tracking-wide text-azul-700 hover:text-azul-500">
-            {s.enlace.texto}
-            <Icono nombre="ArrowRight" class="size-5" />
-          </a>
+      <li class="flex flex-col overflow-hidden rounded-lg border-t-4 border-ambar-500 bg-white shadow-[0_1px_2px_rgb(0_0_0/0.05)] ring-1 ring-acero-200">
+        {s.imagen && (
+          <div class="aspect-[16/10] overflow-hidden bg-acero-100">
+            <Foto
+              src={s.imagen}
+              alt={s.alt ?? s.titulo}
+              proporcion={16 / 10}
+              posicion={s.posicion}
+              sizes={`(min-width: 1024px) ${servicios.length === 4 ? '290px' : '390px'}, (min-width: 640px) 50vw, 100vw`}
+              anchoMax={900}
+              class="h-full w-full object-cover"
+            />
+          </div>
         )}
+        <div class:list={['flex flex-1 flex-col p-6', s.imagen && 'relative pt-9']}>
+          <span
+            class:list={[
+              'flex size-12 items-center justify-center rounded-md',
+              s.imagen ? 'absolute -top-6 left-6 bg-ambar-500 text-azul-950 shadow-md' : 'bg-azul-50 text-azul-700',
+            ]}
+          >
+            <Icono nombre={s.icono} class="size-7" trazo={1.75} />
+          </span>
+          <h3 class:list={['text-2xl uppercase text-azul-900', !s.imagen && 'mt-4']}>{s.titulo}</h3>
+          <p class="mt-2 flex-1 leading-relaxed text-acero-600">{s.texto}</p>
+          {s.enlace && (
+            <a href={s.enlace.href} class="mt-4 inline-flex items-center gap-2 font-titulos text-lg font-bold uppercase tracking-wide text-azul-700 hover:text-azul-500">
+              {s.enlace.texto}
+              <Icono nombre="ArrowRight" class="size-5" />
+            </a>
+          )}
+        </div>
       </li>
     ))
   }

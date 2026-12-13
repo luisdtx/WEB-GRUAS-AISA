@@ -132,3 +132,41 @@ export function blog(
     })),
   };
 }
+
+/** Datos estructurados de la página de contacto (ContactPage) con los puntos de contacto de la empresa. */
+export function paginaContacto(site: URL) {
+  const url = new URL('/contacto', site).href;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    '@id': `${url}#pagina`,
+    url,
+    name: `Contacto y presupuesto | ${empresa.nombre}`,
+    inLanguage: 'es-ES',
+    about: { '@id': idOrganizacion(site) },
+    mainEntity: {
+      '@type': 'Organization',
+      '@id': idOrganizacion(site),
+      name: empresa.nombre,
+      contactPoint: [
+        {
+          '@type': 'ContactPoint',
+          contactType: 'customer service',
+          telephone: empresa.telefono.enlace,
+          email: real(empresa.email),
+          availableLanguage: ['es'],
+          areaServed: ['ES'],
+          hoursAvailable: {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: empresa.horario.dias,
+            opens: empresa.horario.abre,
+            closes: empresa.horario.cierra,
+          },
+        },
+      ],
+      subOrganization: Object.values(empresa.delegaciones).map((d) => ({
+        '@id': `${new URL(d.url, site).href}#negocio`,
+      })),
+    },
+  };
+}

@@ -3,8 +3,8 @@ titulo: "Transporte de maquinaria en el centro de Zaragoza: qué hay que tener e
 descripcion: "Calles estrechas, permisos, horarios y Zona de Bajas Emisiones: qué preparar para llevar maquinaria al centro de Zaragoza sin sorpresas el día de la entrega."
 fecha: 2026-12-02
 categoria: Consejos
-imagen: ../../assets/images/flota/camion-2-ejes-miniexcavadora-zaragoza.jpg
-imagenAlt: Camión portamaquinaria de 2 ejes de Grúas AISA con una miniexcavadora cargada, listo para una entrega en el centro de Zaragoza
+imagen: ../../assets/images/blog/obras-calle-maquinaria-ciudad.jpg
+imagenAlt: Rodillos, fresadora y minicargadora trabajando en una calle de la ciudad, junto a una zona arbolada
 borrador: false
 ---
 
@@ -18,7 +18,7 @@ Llevar una miniexcavadora a una obra del Casco Histórico o una plataforma eleva
 - **Calles peatonales y de acceso restringido.** Para entrar en algunas zonas con un camión hace falta autorización.
 - **Zona de Bajas Emisiones.** Zaragoza tiene una Zona de Bajas Emisiones y sus normas han cambiado varias veces en los últimos meses. Antes de cada trabajo conviene consultar la normativa vigente en la web del Ayuntamiento de Zaragoza.
 
-![Miniexcavadora trabajando en una obra en el centro de una ciudad, entre vallas y árboles](../../assets/images/servicios/miniexcavadora-obra-centro-ciudad.jpg)
+![Calle estrecha de un casco antiguo, con fachadas de ladrillo a ambos lados](../../assets/images/blog/calle-estrecha-casco-antiguo.jpg)
 
 ## Permisos: ocupar la calle y cargar y descargar
 

@@ -1,6 +1,7 @@
-# Guía de uso: blog y estadísticas
+# Guía de uso: blog, estadísticas y formulario
 
-Esta guía explica, sin tecnicismos, cómo publicar artículos en el blog y cómo ver las estadísticas de la web.
+Esta guía explica, sin tecnicismos, cómo publicar artículos en el blog, cómo ver las estadísticas de la web y cómo
+te llegan las peticiones de presupuesto del formulario.
 La publicación de la web en internet se explicará en la última fase.
 
 ---
@@ -139,6 +140,7 @@ Para que el panel funcione en internet hacen falta tres pasos, que haremos junto
 | **Llamar** | Alguien pulsa un botón o enlace de teléfono. |
 | **WhatsApp** | Alguien pulsa un botón de WhatsApp. |
 | **Pedir presupuesto** | Alguien pulsa un botón de "Pedir presupuesto". |
+| **Formulario enviado** | Alguien envía el formulario de presupuesto. Se guarda también la delegación, el tipo de máquina y el peso. |
 | **Email** | Alguien pulsa un email (cuando lo pongamos). |
 | **Ver mapa** | Alguien abre el mapa de una delegación. |
 | **Cómo llegar** | Alguien abre la dirección en Google Maps. |
@@ -148,7 +150,8 @@ En cada interacción se guarda también **en qué página** y **en qué parte de
 Barra del móvil, Portada, Franja de presupuesto, Datos de contacto, Recuadro del artículo o Pie de página. Así
 sabrás, por ejemplo, si los clientes llaman desde la barra fija del móvil o desde la portada.
 
-En la fase 5 se sumará el evento **"Formulario enviado"**, cuando alguien mande el formulario de presupuesto.
+**"Formulario enviado"** es la cifra más importante: son clientes que te han pedido precio. En Umami, entra en
+"Events" y pulsa sobre él para ver cuántos son de Zaragoza y cuántos de Valencia, o qué máquinas se piden más.
 
 > Umami cuenta **clics**, no llamadas: si alguien pulsa "Llamar" y luego cuelga sin llamar, cuenta igual. Y no
 > sabe **quién** es cada visitante: solo da totales.
@@ -192,4 +195,69 @@ Umami dice qué pasa **dentro** de la web. Para el resto hay tres fuentes gratui
 |---|---|
 | **Google Search Console** | Qué buscan en Google para llegar a tu web ("transporte excavadora Zaragoza"…), en qué posición sales y cuántos hacen clic. |
 | **Perfil de Empresa de Google** (Google Business) | Cuántos te llaman, piden la ruta o visitan la web desde tu ficha de Google Maps. Una ficha por delegación. |
-| **Netlify Forms** | Los presupuestos que llegan por el formulario (fase 5). También te llegan por email. |
+| **Netlify Forms** | Los presupuestos que llegan por el formulario. También te llegan por email (mira el apartado 3). |
+
+---
+
+## 3. El formulario de presupuesto
+
+### Cómo funciona
+
+En la página **Contacto** (`/contacto`) el cliente elige la delegación (Zaragoza o Valencia) y rellena sus datos,
+la máquina, el peso, el origen, el destino, la fecha y los comentarios. Al pulsar **"Enviar solicitud"**:
+
+1. La web comprueba que no falte nada obligatorio. Si falta algo, lo marca en rojo y le dice qué corregir.
+2. Envía la solicitud a **Netlify**, la empresa donde publicaremos la web (gratis). No hace falta servidor propio.
+3. El cliente ve el mensaje **"¡Gracias, [nombre]!"** con un botón para mandarte fotos por WhatsApp y otro para llamar
+   si es urgente.
+4. A ti te llega un **email** con todos los datos, con el asunto "Nueva solicitud de presupuesto (Grúas AISA Zaragoza)
+   desde la web" o "(Grúas AISA Valencia)". Así sabes de un vistazo a qué delegación va.
+
+Si un cliente entra en Contacto desde la página de Valencia, la delegación de Valencia ya sale marcada. Lo mismo
+con Zaragoza.
+
+### En tu ordenador y en la vista previa, el envío es de prueba
+
+Mientras la web no esté publicada en Netlify, el formulario **no envía nada de verdad**: hace como que lo envía y
+muestra el mensaje de gracias con el aviso "Esto es una prueba". Así puedes probarlo tranquilamente:
+
+```bash
+npm run dev
+```
+
+Y abre **http://localhost:4321/contacto**.
+
+### Lo que haremos al publicar la web (una sola vez)
+
+1. En el panel de Netlify, entra en **Forms** y pulsa **"Enable form detection"** (activar formularios). Después
+   vuelve a publicar la web; Netlify encontrará solo el formulario "presupuesto".
+2. En **Forms → presupuesto → Form notifications** añade **"Email notification"** con el email donde quieres recibir
+   los presupuestos (el que me pases para `[EMAIL]`).
+3. Haz una prueba real desde el móvil y comprueba que te llega el email.
+
+### Dónde ver las solicitudes
+
+- **En tu email**, cada vez que llega una.
+- **En Netlify → Forms → presupuesto**: la lista de todas las solicitudes, con fecha. Desde ahí puedes descargarlas
+  en Excel (botón "Download as CSV").
+
+### Spam
+
+El formulario lleva una **trampa invisible para robots**: un campo oculto que las personas no ven y los robots
+rellenan. Netlify descarta esas solicitudes y además pasa su propio filtro de spam. Si alguna vez ves spam, está en
+**Forms → presupuesto → Spam submissions**; si ahí aparece una solicitud buena, puedes marcarla como válida.
+
+### Límites del plan gratuito
+
+Con los planes actuales de Netlify (desde abril de 2026), los envíos de formulario son **gratis y sin límite**, también
+en el plan gratuito. Lo que sí tiene límite es el uso general de la web en el plan gratuito (300 "créditos" al mes,
+sobre todo por visitas y publicaciones). Una web como la vuestra queda muy por debajo, pero si algún mes se pasara,
+Netlify pausa la web hasta el mes siguiente y mientras tanto no llegan formularios. En Netlify puedes ver cuánto
+llevas gastado en **Usage**.
+
+### Si quieres cambiar el formulario
+
+- Los tipos de máquina y los pesos están al principio de `src/pages/contacto.astro`.
+- El mensaje de gracias está en `src/pages/presupuesto-enviado.astro`.
+
+Si añades o quitas un campo, avísame: hay que tocarlo en dos sitios para que Netlify lo recoja bien.

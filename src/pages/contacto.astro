@@ -1,0 +1,544 @@
+---
+// Contacto y formulario de presupuesto.
+// El formulario funciona sin servidor propio gracias a Netlify Forms: al publicar la web en Netlify,
+// cada solicitud llega al panel de Netlify (Forms) y, si lo activas, a tu email. Pasos en GUIA.md.
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Icono from '../components/Icono.astro';
+import Foto from '../components/Foto.astro';
+import MapaGoogle from '../components/delegacion/MapaGoogle.astro';
+import empresa from '../data/empresa.json';
+import {
+  consultaMapa,
+  enlaceMapa,
+  esMarcador,
+  listaDelegaciones,
+  resaltarMarcadores,
+  telefonoHref,
+  whatsappHref,
+  type ClaveDelegacion,
+} from '../lib/contacto';
+import { paginaContacto } from '../lib/schema';
+
+const NOMBRE_FORMULARIO = 'presupuesto';
+const mensajeWhatsapp = 'Hola, quiero pedir presupuesto para transportar una máquina.';
+const hayEmail = !esMarcador(empresa.email);
+
+const tiposMaquina = [
+  'Excavadora',
+  'Miniexcavadora',
+  'Manipulador telescópico',
+  'Plataforma elevadora',
+  'Dúmper',
+  'Rodillo o compactador',
+  'Carretilla elevadora',
+  'Tractor',
+  'Apero o maquinaria agrícola',
+  'Mercancía o bobinas (tráiler)',
+  'Otra (cuéntanos en comentarios)',
+];
+const pesos = ['Menos de 3 t', 'De 3 a 6 t', 'De 6 a 9 t', 'De 9 a 12 t', 'Más de 12 t', 'No lo sé'];
+
+const opcionesDelegacion = listaDelegaciones.map((d) => ({
+  clave: d.id as ClaveDelegacion,
+  nombre: d.nombre,
+  corto: d.nombreCorto,
+  zona: `${d.localidad} · ${d.comunidad === 'Aragón' ? 'Zaragoza y Aragón' : 'Comunidad Valenciana'}`,
+}));
+
+const necesitamos = [
+  { icono: 'Truck', texto: 'Qué máquina es: tipo, marca y modelo' },
+  { icono: 'Weight', texto: 'Su peso aproximado y, si las tienes, sus medidas' },
+  { icono: 'Route', texto: 'De dónde a dónde hay que llevarla' },
+  { icono: 'CalendarDays', texto: 'Qué día te viene bien' },
+  { icono: 'Camera', texto: 'Si puedes, fotos de la máquina y del sitio de entrega (por WhatsApp)' },
+];
+
+const schema = [paginaContacto(Astro.site!)];
+---
+
+<Base
+  titulo="Contacto y presupuesto de transporte de maquinaria | Grúas AISA"
+  descripcion="Pide presupuesto para transportar tu máquina en Zaragoza, Aragón o Valencia. Formulario, teléfono y WhatsApp 609 905 047. Respuesta de lunes a viernes."
+  imagen="contacto/encargado-obra-llamando-telefono"
+  imagenAlt="Encargado de obra hablando por teléfono para pedir un transporte de maquinaria"
+  schema={schema}
+>
+  <!-- Cabecera -->
+  <section data-zona="Cabecera de contacto" class="relative overflow-hidden bg-azul-950 text-white">
+    <div
+      class="pointer-events-none absolute -right-20 top-0 hidden h-full w-[26rem] skew-x-[-18deg] bg-[repeating-linear-gradient(90deg,rgb(255_255_255/0.05)_0_26px,transparent_26px_52px)] md:block"
+      aria-hidden="true"
+    >
+    </div>
+    <div class="contenedor relative py-10 md:py-14">
+      <Migas items={[{ texto: 'Contacto', href: '/contacto' }]} claro />
+      <p class="antetitulo antetitulo-claro">Contacto y presupuesto</p>
+      <h1 class="mt-3 max-w-4xl text-[2.4rem] uppercase leading-[0.98] sm:text-6xl">
+        Pide presupuesto para transportar tu máquina
+      </h1>
+      <p class="mt-5 max-w-2xl text-lg leading-relaxed text-azul-100 md:text-xl">
+        Cuéntanos qué hay que mover, de dónde a dónde y cuándo. Te respondemos con precio y fecha, sin compromiso.
+      </p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <a href={telefonoHref} class="boton boton-primario">
+          <Icono nombre="Phone" class="size-5" />
+          Llamar al {empresa.telefono.mostrar}
+        </a>
+        <a href={whatsappHref(mensajeWhatsapp)} target="_blank" rel="noopener" class="boton boton-whatsapp">
+          <Icono nombre="whatsapp" class="size-5" />
+          Escribir por WhatsApp
+        </a>
+        <a href="#formulario" class="boton boton-contorno-claro">
+          <Icono nombre="ClipboardList" class="size-5" />
+          Rellenar el formulario
+        </a>
+      </div>
+    </div>
+    <div class="franja-obra"></div>
+  </section>
+
+  <!-- Formulario -->
+  <section id="presupuesto" data-zona="Formulario de presupuesto" class="scroll-mt-24 bg-acero-50 py-12 md:py-20">
+    <div class="contenedor grid items-start gap-10 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] lg:gap-12">
+      <div id="formulario" class="scroll-mt-28 rounded-lg bg-white p-5 shadow-[0_1px_2px_rgb(0_0_0/0.05)] ring-1 ring-acero-200 sm:p-8 md:p-10">
+        <h2 class="text-3xl uppercase text-azul-900 md:text-4xl">Formulario de presupuesto</h2>
+        <p class="mt-2 text-acero-600">
+          Tardas un par de minutos. Los campos con <span class="font-bold text-rojo-600" aria-hidden="true">*</span>
+          <span class="sr-only">asterisco</span> son obligatorios.
+        </p>
+
+        <form
+          name={NOMBRE_FORMULARIO}
+          method="POST"
+          action="/presupuesto-enviado"
+          data-netlify="true"
+          netlify-honeypot="campo-trampa"
+          data-remove-prefix
+          class="formulario mt-8 grid gap-8"
+          id="formulario-presupuesto"
+          novalidate
+        >
+          <input type="hidden" name="form-name" value={NOMBRE_FORMULARIO} />
+          <input type="hidden" name="subject" value="Nueva solicitud de presupuesto desde la web" data-asunto />
+          <p class="hidden" aria-hidden="true">
+            <label>No rellenes este campo: <input name="campo-trampa" tabindex="-1" autocomplete="off" /></label>
+          </p>
+
+          <!-- Delegación -->
+          <fieldset>
+            <legend class="leyenda">
+              <span class="leyenda-numero">1</span>
+              <span>¿Qué delegación te viene <span class="whitespace-nowrap">mejor? <span class="obligatorio" aria-hidden="true">*</span></span></span>
+            </legend>
+            <div class="mt-4 grid gap-3 sm:grid-cols-2">
+              {
+                opcionesDelegacion.map((o) => (
+                  <label class="opcion-delegacion">
+                    <input type="radio" name="delegacion" value={o.nombre} data-clave={o.clave} required class="peer sr-only" />
+                    <span class="flex items-start gap-3">
+                      <span class="marca-radio" aria-hidden="true" />
+                      <span>
+                        <span class="block font-titulos text-xl font-bold uppercase text-azul-900">{o.nombre}</span>
+                        <span class="block text-sm text-acero-600">{o.zona}</span>
+                      </span>
+                    </span>
+                  </label>
+                ))
+              }
+            </div>
+            <p class="mensaje-error" data-error-de="delegacion" hidden>Elige Zaragoza o Valencia.</p>
+          </fieldset>
+
+          <!-- Tus datos -->
+          <fieldset>
+            <legend class="leyenda"><span class="leyenda-numero">2</span> Tus datos</legend>
+            <div class="mt-4 grid gap-5 sm:grid-cols-2">
+              <div class="campo">
+                <label for="nombre">Nombre <span class="obligatorio" aria-hidden="true">*</span></label>
+                <input id="nombre" name="nombre" type="text" autocomplete="name" required maxlength="80" />
+                <p class="mensaje-error" data-error-de="nombre" hidden>Escribe tu nombre.</p>
+              </div>
+              <div class="campo">
+                <label for="empresa">Empresa <span class="opcional">(opcional)</span></label>
+                <input id="empresa" name="empresa" type="text" autocomplete="organization" maxlength="100" />
+              </div>
+              <div class="campo">
+                <label for="telefono">Teléfono <span class="obligatorio" aria-hidden="true">*</span></label>
+                <input
+                  id="telefono"
+                  name="telefono"
+                  type="tel"
+                  autocomplete="tel"
+                  inputmode="tel"
+                  required
+                  pattern="[0-9+\(\)\s.\-]{9,20}"
+                  aria-describedby="ayuda-telefono"
+                />
+                <p id="ayuda-telefono" class="ayuda">Te llamamos o te escribimos por WhatsApp a este número.</p>
+                <p class="mensaje-error" data-error-de="telefono" hidden>Escribe un teléfono válido, por ejemplo 600 123 456.</p>
+              </div>
+              <div class="campo">
+                <label for="email">Email <span class="opcional">(opcional)</span></label>
+                <input id="email" name="email" type="email" autocomplete="email" maxlength="120" aria-describedby="ayuda-email" />
+                <p id="ayuda-email" class="ayuda">Si quieres el presupuesto por escrito.</p>
+                <p class="mensaje-error" data-error-de="email" hidden>Revisa el email, parece que falta algo.</p>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- La máquina -->
+          <fieldset>
+            <legend class="leyenda"><span class="leyenda-numero">3</span> La máquina</legend>
+            <div class="mt-4 grid gap-5 sm:grid-cols-2">
+              <div class="campo">
+                <label for="tipo-maquina">Tipo de máquina <span class="obligatorio" aria-hidden="true">*</span></label>
+                <select id="tipo-maquina" name="tipo-maquina" required>
+                  <option value="">Elige una opción</option>
+                  {tiposMaquina.map((t) => <option value={t}>{t}</option>)}
+                </select>
+                <p class="mensaje-error" data-error-de="tipo-maquina" hidden>Elige el tipo de máquina.</p>
+              </div>
+              <div class="campo">
+                <label for="peso">Peso aproximado <span class="obligatorio" aria-hidden="true">*</span></label>
+                <select id="peso" name="peso" required aria-describedby="ayuda-peso">
+                  <option value="">Elige una opción</option>
+                  {pesos.map((p) => <option value={p}>{p}</option>)}
+                </select>
+                <p id="ayuda-peso" class="ayuda">Nuestros camiones llevan hasta 12 t. Si no lo sabes, elige «No lo sé».</p>
+                <p class="mensaje-error" data-error-de="peso" hidden>Elige el peso aproximado.</p>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- El viaje -->
+          <fieldset>
+            <legend class="leyenda"><span class="leyenda-numero">4</span> El viaje</legend>
+            <div class="mt-4 grid gap-5 sm:grid-cols-2">
+              <div class="campo">
+                <label for="origen">Origen <span class="obligatorio" aria-hidden="true">*</span></label>
+                <input id="origen" name="origen" type="text" required maxlength="150" placeholder="Población o dirección de recogida" />
+                <p class="mensaje-error" data-error-de="origen" hidden>Dinos desde dónde hay que llevarla.</p>
+              </div>
+              <div class="campo">
+                <label for="destino">Destino <span class="obligatorio" aria-hidden="true">*</span></label>
+                <input id="destino" name="destino" type="text" required maxlength="150" placeholder="Población o dirección de entrega" />
+                <p class="mensaje-error" data-error-de="destino" hidden>Dinos adónde hay que llevarla.</p>
+              </div>
+              <div class="campo">
+                <label for="fecha">Fecha deseada <span class="opcional">(opcional)</span></label>
+                <input id="fecha" name="fecha" type="date" aria-describedby="ayuda-fecha" />
+                <p id="ayuda-fecha" class="ayuda">Si es flexible, déjala en blanco y nos lo dices en comentarios.</p>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Comentarios -->
+          <div class="campo">
+            <label for="comentarios" class="leyenda !mb-0">
+              <span class="leyenda-numero">5</span>
+              <span>Comentarios <span class="opcional">(opcional)</span></span>
+            </label>
+            <textarea
+              id="comentarios"
+              name="comentarios"
+              rows="5"
+              maxlength="2000"
+              placeholder="Marca y modelo de la máquina, medidas, accesos difíciles, si hace falta pluma, si la entrega es en el centro…"
+            ></textarea>
+          </div>
+
+          <!-- Privacidad y envío -->
+          <div class="grid gap-5 border-t border-acero-200 pt-6">
+            <div>
+              <label class="flex items-start gap-3 text-acero-700">
+                <input type="checkbox" name="privacidad" value="Acepta la política de privacidad" required class="casilla mt-1" />
+                <span>
+                  He leído la <a href="/politica-privacidad" class="font-semibold text-azul-700 underline underline-offset-2" target="_blank">política de privacidad</a>
+                  y acepto que {empresa.nombre} use mis datos para responder a mi solicitud.
+                  <span class="obligatorio" aria-hidden="true">*</span>
+                </span>
+              </label>
+              <p class="mensaje-error" data-error-de="privacidad" hidden>Para enviarte el presupuesto necesitamos que aceptes la política de privacidad.</p>
+            </div>
+
+            <div role="alert" class="aviso-formulario hidden rounded-md bg-rojo-50 p-4 text-rojo-800 ring-1 ring-rojo-200" data-aviso-envio>
+              <p class="font-semibold">No hemos podido enviar tu solicitud.</p>
+              <p class="mt-1">
+                Inténtalo de nuevo en un momento o, si prefieres, llámanos al
+                <a href={telefonoHref} class="font-bold underline">{empresa.telefono.mostrar}</a>
+                o escríbenos por <a href={whatsappHref(mensajeWhatsapp)} target="_blank" rel="noopener" class="font-bold underline">WhatsApp</a>.
+              </p>
+            </div>
+            <div role="alert" class="hidden rounded-md bg-ambar-100 p-4 text-acero-900 ring-1 ring-ambar-300" data-aviso-revisar>
+              <p class="font-semibold">Revisa los campos marcados en rojo.</p>
+            </div>
+
+            <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
+              <button type="submit" class="boton boton-primario sm:!px-8" data-boton-enviar>
+                <Icono nombre="Send" class="size-5" />
+                <span data-texto-boton>Enviar solicitud</span>
+              </button>
+              <p class="text-sm text-acero-600">
+                Contestamos de lunes a viernes, de 7:00 a 18:00.
+              </p>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Columna lateral -->
+      <aside class="grid gap-6 lg:sticky lg:top-28" aria-label="Otras formas de pedir presupuesto">
+        <div class="relative overflow-hidden rounded-lg shadow-lg">
+          <Foto
+            src="contacto/encargado-obra-llamando-telefono"
+            alt="Encargado de obra hablando por teléfono para pedir un transporte de maquinaria"
+            proporcion={4 / 3}
+            sizes="(min-width: 1024px) 420px, 100vw"
+            anchoMax={900}
+            class="aspect-[4/3] w-full object-cover"
+          />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-azul-950/90 to-transparent p-5 pt-16 text-white">
+            <p class="font-titulos text-2xl font-bold uppercase leading-tight">¿Lo hablamos por teléfono?</p>
+          </div>
+        </div>
+
+        <div class="rounded-lg bg-azul-950 p-6 text-white">
+          <p class="text-sm font-semibold uppercase tracking-wide text-azul-200">Teléfono y WhatsApp</p>
+          <a href={telefonoHref} class="mt-1 block font-titulos text-4xl font-bold text-ambar-400 hover:text-ambar-300">
+            {empresa.telefono.mostrar}
+          </a>
+          <p class="mt-2 text-azul-100">{empresa.horario.texto}. {empresa.horario.cerrado}.</p>
+          <div class="mt-5 grid gap-3">
+            <a href={whatsappHref(mensajeWhatsapp)} target="_blank" rel="noopener" class="boton boton-whatsapp">
+              <Icono nombre="whatsapp" class="size-5" />
+              Enviar fotos por WhatsApp
+            </a>
+            {
+              hayEmail ? (
+                <a href={`mailto:${empresa.email}`} class="boton boton-contorno-claro">
+                  <Icono nombre="Mail" class="size-5" />
+                  {empresa.email}
+                </a>
+              ) : (
+                <p class="flex items-center gap-2 text-azul-100">
+                  <Icono nombre="Mail" class="size-5 text-ambar-400" />
+                  <span set:html={resaltarMarcadores(empresa.email)} />
+                </p>
+              )
+            }
+          </div>
+        </div>
+
+        <div class="rounded-lg bg-white p-6 ring-1 ring-acero-200">
+          <p class="font-titulos text-2xl font-bold uppercase text-azul-900">Para darte precio necesitamos</p>
+          <ul class="mt-4 space-y-3">
+            {
+              necesitamos.map((n) => (
+                <li class="flex gap-3 text-acero-700">
+                  <Icono nombre={n.icono} class="mt-0.5 size-5 shrink-0 text-ambar-600" />
+                  <span>{n.texto}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Delegaciones y mapas -->
+  <section data-zona="Delegaciones" class="py-16 md:py-24" aria-labelledby="titulo-delegaciones-contacto">
+    <div class="contenedor">
+      <p class="antetitulo">Dónde estamos</p>
+      <h2 id="titulo-delegaciones-contacto" class="mt-3 text-4xl uppercase text-azul-900 md:text-5xl">Nuestras delegaciones</h2>
+      <p class="mt-4 max-w-2xl text-lg text-acero-600">
+        Un mismo teléfono para las dos. Pásate por la que te quede más cerca, pero llámanos antes: muchas horas
+        estamos en ruta.
+      </p>
+      <div class="mt-10 grid gap-8 lg:grid-cols-2">
+        {
+          listaDelegaciones.map((d) => {
+            const clave = d.id as ClaveDelegacion;
+            const direccionHtml = `${resaltarMarcadores(d.direccion)}<br />${d.codigoPostal} ${d.localidad} (${d.provincia})`;
+            return (
+              <article class="flex flex-col overflow-hidden rounded-lg bg-white ring-1 ring-acero-200">
+                <div class="p-6 md:p-8">
+                  <h3 class="text-3xl uppercase text-azul-900">{d.nombre}</h3>
+                  <ul class="mt-5 grid gap-4 sm:grid-cols-2">
+                    <li class="flex gap-3">
+                      <Icono nombre="MapPin" class="mt-1 size-5 shrink-0 text-ambar-600" />
+                      <span>
+                        <span class="block text-sm font-semibold uppercase tracking-wide text-acero-600">Dirección</span>
+                        <span set:html={direccionHtml} />
+                        <a href={enlaceMapa(clave)} target="_blank" rel="noopener" class="mt-1 block font-semibold text-azul-700 underline underline-offset-2">
+                          Cómo llegar
+                        </a>
+                      </span>
+                    </li>
+                    <li class="flex gap-3">
+                      <Icono nombre="Phone" class="mt-1 size-5 shrink-0 text-ambar-600" />
+                      <span>
+                        <span class="block text-sm font-semibold uppercase tracking-wide text-acero-600">Teléfono</span>
+                        <a href={`tel:${d.telefonoEnlace}`} class="font-titulos text-2xl font-bold text-azul-900 hover:text-azul-600">{d.telefono}</a>
+                      </span>
+                    </li>
+                    <li class="flex gap-3">
+                      <Icono nombre="Mail" class="mt-1 size-5 shrink-0 text-ambar-600" />
+                      <span class="min-w-0">
+                        <span class="block text-sm font-semibold uppercase tracking-wide text-acero-600">Email</span>
+                        {esMarcador(d.email) ? (
+                          <span set:html={resaltarMarcadores(d.email)} />
+                        ) : (
+                          <a href={`mailto:${d.email}`} class="break-all font-semibold text-azul-700 underline underline-offset-2">{d.email}</a>
+                        )}
+                      </span>
+                    </li>
+                    <li class="flex gap-3">
+                      <Icono nombre="Clock" class="mt-1 size-5 shrink-0 text-ambar-600" />
+                      <span>
+                        <span class="block text-sm font-semibold uppercase tracking-wide text-acero-600">Horario</span>
+                        {empresa.horario.texto}
+                        <span class="block text-acero-600">{empresa.horario.cerrado}</span>
+                      </span>
+                    </li>
+                  </ul>
+                  <a href={d.url} class="mt-6 inline-flex items-center gap-2 font-titulos text-lg font-bold uppercase tracking-wide text-azul-700 hover:text-azul-500">
+                    Ver {d.nombre}
+                    <Icono nombre="ArrowRight" class="size-5" />
+                  </a>
+                </div>
+                <div class="mt-auto px-6 pb-6 md:px-8 md:pb-8">
+                  <MapaGoogle consulta={consultaMapa(clave)} titulo={d.nombre} direccion={direccionHtml} />
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Envío del formulario de presupuesto:
+  // - Comprueba los campos y explica en castellano qué falta.
+  // - Envía los datos a Netlify Forms sin salir de la página y, si todo va bien, lleva a /presupuesto-enviado.
+  // - En tu ordenador y en la vista previa privada no se envía nada de verdad: se simula el envío.
+  const form = document.querySelector<HTMLFormElement>('#formulario-presupuesto');
+
+  if (form) {
+    const avisoEnvio = form.querySelector<HTMLElement>('[data-aviso-envio]')!;
+    const avisoRevisar = form.querySelector<HTMLElement>('[data-aviso-revisar]')!;
+    const boton = form.querySelector<HTMLButtonElement>('[data-boton-enviar]')!;
+    const textoBoton = form.querySelector<HTMLElement>('[data-texto-boton]')!;
+    const asunto = form.querySelector<HTMLInputElement>('[data-asunto]')!;
+    const radios = [...form.querySelectorAll<HTMLInputElement>('input[name="delegacion"]')];
+
+    // Fecha mínima: hoy
+    const fecha = form.querySelector<HTMLInputElement>('#fecha');
+    if (fecha) {
+      const hoy = new Date();
+      hoy.setMinutes(hoy.getMinutes() - hoy.getTimezoneOffset());
+      fecha.min = hoy.toISOString().slice(0, 10);
+    }
+
+    // Delegación elegida de antemano: por la dirección (?delegacion=valencia) o por la página de la que vienes
+    const pedida =
+      new URLSearchParams(location.search).get('delegacion') ??
+      (/valencia/.test(document.referrer) ? 'valencia' : /zaragoza/.test(document.referrer) ? 'zaragoza' : null);
+    const radioPedido = radios.find((r) => r.dataset.clave === pedida);
+    if (radioPedido) radioPedido.checked = true;
+
+    const actualizarAsunto = () => {
+      const elegida = radios.find((r) => r.checked);
+      asunto.value = elegida
+        ? `Nueva solicitud de presupuesto (${elegida.value}) desde la web`
+        : 'Nueva solicitud de presupuesto desde la web';
+    };
+    radios.forEach((r) => r.addEventListener('change', actualizarAsunto));
+    actualizarAsunto();
+
+    const campos = [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input, select, textarea')].filter(
+      (c) => c.type !== 'hidden' && c.name !== 'campo-trampa',
+    );
+
+    const mostrarError = (nombre: string, visible: boolean) => {
+      const msg = form.querySelector<HTMLElement>(`[data-error-de="${nombre}"]`);
+      if (msg) msg.hidden = !visible;
+      form.querySelectorAll<HTMLElement>(`[name="${nombre}"]`).forEach((c) => {
+        c.toggleAttribute('aria-invalid', visible);
+        if (visible && msg) {
+          msg.id ||= `error-${nombre}`;
+          c.setAttribute('aria-errormessage', msg.id);
+        }
+      });
+      if (nombre === 'delegacion') form.querySelector('fieldset')?.classList.toggle('con-error', visible);
+    };
+
+    const valido = (c: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement) => {
+      if (c instanceof HTMLInputElement && c.type === 'radio') return radios.some((r) => r.checked);
+      return c.checkValidity();
+    };
+
+    // Al salir de un campo con error, se revisa otra vez
+    campos.forEach((c) => {
+      const evento = c instanceof HTMLSelectElement || c.type === 'radio' || c.type === 'checkbox' ? 'change' : 'blur';
+      c.addEventListener(evento, () => {
+        if (c.hasAttribute('aria-invalid') || c.type === 'radio') mostrarError(c.name, !valido(c));
+      });
+    });
+
+    const simulado = ['localhost', '127.0.0.1'].includes(location.hostname) || form.dataset.simular === 'true';
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      avisoEnvio.classList.add('hidden');
+
+      let primero: HTMLElement | null = null;
+      const vistos = new Set<string>();
+      for (const c of campos) {
+        if (vistos.has(c.name)) continue;
+        vistos.add(c.name);
+        const ok = valido(c);
+        mostrarError(c.name, !ok);
+        if (!ok && !primero) primero = c;
+      }
+      if (primero) {
+        avisoRevisar.classList.remove('hidden');
+        primero.focus();
+        return;
+      }
+      avisoRevisar.classList.add('hidden');
+
+      const datos = new FormData(form);
+      const resumen = {
+        nombre: String(datos.get('nombre') ?? '').split(' ')[0],
+        delegacion: String(datos.get('delegacion') ?? ''),
+        maquina: String(datos.get('tipo-maquina') ?? ''),
+        peso: String(datos.get('peso') ?? ''),
+        simulado: simulado ? '1' : '',
+      };
+
+      boton.disabled = true;
+      textoBoton.textContent = 'Enviando…';
+      try {
+        if (!simulado) {
+          const respuesta = await fetch('/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams(datos as unknown as Record<string, string>).toString(),
+          });
+          if (!respuesta.ok) throw new Error(String(respuesta.status));
+        }
+        sessionStorage.setItem('presupuesto-enviado', JSON.stringify(resumen));
+        location.href = form.getAttribute('action')!;
+      } catch {
+        avisoEnvio.classList.remove('hidden');
+        avisoEnvio.focus();
+        boton.disabled = false;
+        textoBoton.textContent = 'Enviar solicitud';
+      }
+    });
+  }
+</script>

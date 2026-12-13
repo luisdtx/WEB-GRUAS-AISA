@@ -47,6 +47,8 @@ Páginas que ya puedes ver:
 | Grúas AISA Valencia | http://localhost:4321/transporte-maquinaria-valencia |
 | Talleres Aisa (historia) | http://localhost:4321/talleres-aisa-historia |
 | Blog | http://localhost:4321/blog |
+| Contacto y formulario de presupuesto | http://localhost:4321/contacto |
+| Mensaje de "solicitud enviada" | http://localhost:4321/presupuesto-enviado |
 | Panel del blog (mira `GUIA.md`) | http://localhost:4321/admin |
 | No contar mis visitas en las estadísticas | http://localhost:4321/no-contar-mis-visitas |
 
@@ -59,6 +61,8 @@ Páginas que ya puedes ver:
 | Textos de la página de Valencia | `src/pages/transporte-maquinaria-valencia.astro` |
 | Textos de la historia (línea del tiempo, valores, taller) | `src/pages/talleres-aisa-historia.astro` |
 | Fotos antiguas del álbum | Déjalas en `src/assets/images/historia/album/` |
+| Textos y campos del formulario de presupuesto | `src/pages/contacto.astro` |
+| Mensaje que sale al enviar el formulario | `src/pages/presupuesto-enviado.astro` |
 | Artículos del blog | Desde el panel `/admin` (mira `GUIA.md`) o a mano en `src/content/blog/` |
 | Estadísticas (identificador de Umami) | `src/data/empresa.json` → `estadisticas` |
 | Repositorio de GitHub del panel del blog | `src/data/empresa.json` → `web.repositorioGithub` |
@@ -73,5 +77,5 @@ Páginas que ya puedes ver:
 | `npm run pendientes` | Lista los datos que faltan por rellenar |
 | `npm run panel` | Permite usar el panel del blog en tu ordenador (junto con `npm run dev`) |
 
-El blog y las estadísticas se explican en `GUIA.md`. La publicación en internet y el formulario se explican en
-las siguientes fases.
+El blog, las estadísticas y el formulario de presupuesto se explican en `GUIA.md`. La publicación en internet se
+explicará en la última fase.

@@ -3,16 +3,18 @@
 import Foto from '../Foto.astro';
 import Icono from '../Icono.astro';
 import DiagramaCamion from './DiagramaCamion.astro';
+import { buscarImagen } from '../../lib/imagenes';
 import { resaltarMarcadores, esMarcador } from '../../lib/contacto';
 import empresa from '../../data/empresa.json';
 
 type Vehiculo = (typeof empresa.flota)[number] & { destacado?: boolean };
 interface Props {
   v: Vehiculo;
-  /** Fotos alternativas si la principal todavía no existe */
+  /** Foto provisional si la principal todavía no existe, y su texto alternativo */
   fotoAlternativa?: string;
+  altAlternativa?: string;
 }
-const { v, fotoAlternativa } = Astro.props;
+const { v, fotoAlternativa, altAlternativa } = Astro.props;
 const esTrailer = v.tipo === 'trailer';
 const datos = [
   { icono: 'Truck', etiqueta: 'Tipo', valor: esTrailer ? 'Tráiler (semirremolque)' : 'Camión rígido' },
@@ -22,6 +24,8 @@ const datos = [
   { icono: 'Forklift', etiqueta: 'Pluma', valor: v.pluma ? v.pluma.replace('Pluma de ', '') : '' },
 ].filter((d) => d.valor);
 const fotos = fotoAlternativa ? [v.imagen, fotoAlternativa] : v.imagen;
+// Si se muestra la foto provisional, su texto alternativo describe lo que se ve de verdad
+const alt = fotoAlternativa && altAlternativa && !buscarImagen(v.imagen) ? altAlternativa : v.alt;
 ---
 
 <article
@@ -33,7 +37,7 @@ const fotos = fotoAlternativa ? [v.imagen, fotoAlternativa] : v.imagen;
   <div class="relative aspect-[16/10] overflow-hidden bg-acero-100">
     <Foto
       src={fotos}
-      alt={v.alt}
+      alt={alt}
       proporcion={16 / 10}
       sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
       anchoMax={900}

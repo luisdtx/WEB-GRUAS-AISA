@@ -1,0 +1,92 @@
+---
+// Página a la que llega el visitante después de enviar el formulario de presupuesto.
+// No aparece en Google (noindex) y cuenta el envío en las estadísticas como "Formulario enviado".
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+import empresa from '../data/empresa.json';
+import { telefonoHref, whatsappHref } from '../lib/contacto';
+---
+
+<Base
+  titulo="Solicitud enviada | Grúas AISA"
+  descripcion="Hemos recibido tu solicitud de presupuesto de transporte de maquinaria."
+  noIndex
+>
+  <section data-zona="Solicitud enviada" class="bg-acero-50 py-16 md:py-24">
+    <div class="contenedor max-w-3xl">
+      <div class="rounded-lg bg-white p-6 text-center shadow-[0_1px_2px_rgb(0_0_0/0.05)] ring-1 ring-acero-200 sm:p-10">
+        <span class="mx-auto flex size-16 items-center justify-center rounded-full bg-ambar-500 text-azul-950">
+          <Icono nombre="CircleCheckBig" class="size-9" />
+        </span>
+        <h1 class="mt-6 text-4xl uppercase text-azul-900 sm:text-5xl">
+          <span data-saludo>¡Solicitud enviada!</span>
+        </h1>
+        <p class="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-acero-700">
+          Hemos recibido los datos de tu transporte. Te llamaremos o te escribiremos lo antes posible, de lunes a
+          viernes de 7:00 a 18:00.
+        </p>
+        <p class="mx-auto mt-3 max-w-xl text-acero-600">
+          Si tienes fotos de la máquina o del sitio de entrega, mándanoslas por WhatsApp: nos ayudan a darte un
+          precio más ajustado.
+        </p>
+
+        <div
+          class="mx-auto mt-6 hidden max-w-xl rounded-md bg-ambar-100 p-4 text-left text-sm text-acero-900 ring-1 ring-ambar-300"
+          data-aviso-simulado
+        >
+          <p class="font-semibold">Esto es una prueba: el formulario no se ha enviado de verdad.</p>
+          <p class="mt-1">
+            En tu ordenador y en la vista previa privada el envío solo se simula. Cuando la web esté publicada en
+            Netlify, cada solicitud te llegará al panel de Netlify y a tu email.
+          </p>
+        </div>
+
+        <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+          <a
+            href={whatsappHref('Hola, acabo de pedir presupuesto en la web y os mando fotos de la máquina.')}
+            target="_blank"
+            rel="noopener"
+            class="boton boton-whatsapp"
+          >
+            <Icono nombre="whatsapp" class="size-5" />
+            Enviar fotos por WhatsApp
+          </a>
+          <a href={telefonoHref} class="boton boton-azul">
+            <Icono nombre="Phone" class="size-5" />
+            ¿Es urgente? {empresa.telefono.mostrar}
+          </a>
+        </div>
+        <a href="/" class="mt-8 inline-flex items-center gap-2 font-titulos text-lg font-bold uppercase tracking-wide text-azul-700 hover:text-azul-500">
+          <Icono nombre="House" class="size-5" />
+          Volver al inicio
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Saluda por el nombre, avisa si fue una prueba y cuenta el envío en las estadísticas (sin datos personales).
+  type Umami = { track: (evento: string, datos?: Record<string, string>) => void };
+  const guardado = sessionStorage.getItem('presupuesto-enviado');
+  if (guardado) {
+    sessionStorage.removeItem('presupuesto-enviado');
+    let datos: Record<string, string> = {};
+    try {
+      datos = JSON.parse(guardado);
+    } catch {}
+    const saludo = document.querySelector<HTMLElement>('[data-saludo]');
+    if (saludo && datos.nombre) saludo.textContent = `¡Gracias, ${datos.nombre}!`;
+    if (datos.simulado) document.querySelector('[data-aviso-simulado]')?.classList.remove('hidden');
+
+    const contar = (intentos = 20) => {
+      const umami = (window as unknown as { umami?: Umami }).umami;
+      if (umami) {
+        umami.track('Formulario enviado', { delegacion: datos.delegacion, maquina: datos.maquina, peso: datos.peso });
+      } else if (intentos > 0) {
+        setTimeout(() => contar(intentos - 1), 250);
+      }
+    };
+    if (!datos.simulado) contar();
+  }
+</script>

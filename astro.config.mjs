@@ -28,7 +28,7 @@ export default defineConfig({
   build: { format: 'file', inlineStylesheets: 'always' },
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/admin') && !page.includes('/contacto/gracias') && !page.includes('/no-contar-mis-visitas'),
+      filter: (page) => !page.includes('/admin') && !page.includes('/presupuesto-enviado') && !page.includes('/no-contar-mis-visitas'),
     }),
   ],
   image: {
