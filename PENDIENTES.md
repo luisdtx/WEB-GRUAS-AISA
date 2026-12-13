@@ -53,6 +53,7 @@ npm run pendientes
 
 - **Página de contacto (nuevo en la fase 5):**
   - Junto al peso de la máquina pone "Nuestros camiones llevan hasta 12 t. Si no lo sabes, elige «No lo sé»".
+  - En "Nuestras delegaciones" pone: "Pásate por la que te quede más cerca, pero llámanos antes: muchas horas estamos en ruta".
   - Después de enviar el formulario dice "Te llamaremos o te escribiremos lo antes posible, de lunes a viernes de 7:00 a 18:00", y ofrece llamar si es urgente.
   - Los tipos de máquina para elegir son: excavadora, miniexcavadora, manipulador telescópico, plataforma elevadora, dúmper, rodillo o compactador, carretilla elevadora, tractor, apero o maquinaria agrícola, mercancía o bobinas (tráiler) y "Otra". Dime si quieres añadir o quitar alguno. Se cambian al principio de `src/pages/contacto.astro`.
 
