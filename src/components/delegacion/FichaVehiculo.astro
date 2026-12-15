@@ -23,6 +23,8 @@ const datos = [
   { icono: 'Ruler', etiqueta: esTrailer ? 'Caja' : 'Plataforma', valor: v.plataforma },
   { icono: 'Forklift', etiqueta: 'Pluma', valor: v.pluma ? v.pluma.replace('Pluma de ', '') : '' },
 ].filter((d) => d.valor);
+// Largo de la plataforma para la cota del dibujo ("8 m de largo × 2,5 m de ancho" → "8 m")
+const largoPlataforma = /^([\d.,]+ m) de largo/.exec(v.plataforma)?.[1];
 const fotos = fotoAlternativa ? [v.imagen, fotoAlternativa] : v.imagen;
 // Si se muestra la foto provisional, su texto alternativo describe lo que se ve de verdad
 const alt = fotoAlternativa && altAlternativa && !buscarImagen(v.imagen) ? altAlternativa : v.alt;
@@ -63,7 +65,13 @@ const alt = fotoAlternativa && altAlternativa && !buscarImagen(v.imagen) ? altAl
 
   <div class="flex flex-1 flex-col p-6">
     <h3 class="text-2xl uppercase leading-tight text-azul-900">{v.nombre}</h3>
-    <DiagramaCamion tipo={v.tipo} ejes={v.ejes} pluma={Boolean(v.pluma)} class="mt-4 h-auto w-full max-w-[16rem]" />
+    <DiagramaCamion
+      tipo={v.tipo}
+      ejes={v.ejes}
+      pluma={Boolean(v.pluma)}
+      largo={largoPlataforma}
+      class="mt-4 h-auto w-full max-w-[20rem]"
+    />
 
     <dl class="mt-4 divide-y divide-acero-200 rounded-md bg-acero-50 px-4 ring-1 ring-acero-200">
       {

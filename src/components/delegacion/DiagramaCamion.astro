@@ -1,55 +1,220 @@
 ---
-// Silueta lateral del vehículo: dibuja los ejes, la pluma o el tráiler para que se vea de un vistazo.
+// Dibujo lateral del vehículo, como en una ficha técnica. Escala aproximada: 28 unidades = 1 metro.
+// El tráiler (16,5 m) se dibuja con la misma escala y luego se reduce para que quepa.
 interface Props {
   tipo: string; // 'rigido' | 'trailer'
   ejes: number | null;
   pluma?: boolean;
+  /** Largo de la plataforma, por ejemplo "8 m". Si se indica, se dibuja la cota debajo. */
+  largo?: string;
   class?: string;
 }
-const { tipo, ejes, pluma = false, class: clase = 'w-full' } = Astro.props;
-const esTrailer = tipo === 'trailer';
-const ruedasRigido = ejes === 2 ? [44, 164] : [34, 58, 164];
-const ruedasTrailer = [24, 44, 64, 150, 178];
-const ruedas = esTrailer ? ruedasTrailer : ruedasRigido;
+const { tipo, ejes, pluma = false, largo, class: clase = 'w-full' } = Astro.props;
+const modelo = tipo === 'trailer' ? 'trailer' : pluma ? 'pluma' : ejes === 2 ? 'urbano' : 'deslizante';
+
+const c = (n: string) => `var(--color-${n})`;
+const TRAZO = c('azul-950');
+const SUELO = 108;
+const EJE_Y = 94;
+
+/** Rueda con neumático, llanta y tornillos */
+function rueda(x: number) {
+  const tornillos = Array.from({ length: 6 }, (_, k) => {
+    const a = (k * Math.PI) / 3;
+    return `<circle cx="${(x + 5.8 * Math.cos(a)).toFixed(2)}" cy="${(EJE_Y + 5.8 * Math.sin(a)).toFixed(2)}" r="0.9" fill="${c('acero-500')}"/>`;
+  }).join('');
+  return `<g>
+    <circle cx="${x}" cy="${EJE_Y}" r="14" fill="${c('azul-950')}"/>
+    <circle cx="${x}" cy="${EJE_Y}" r="12.2" fill="none" stroke="${c('azul-800')}" stroke-width="0.8"/>
+    <circle cx="${x}" cy="${EJE_Y}" r="8.5" fill="${c('acero-200')}" stroke="${c('acero-400')}" stroke-width="1"/>
+    ${tornillos}
+    <circle cx="${x}" cy="${EJE_Y}" r="3.2" fill="${c('acero-400')}" stroke="${c('acero-500')}" stroke-width="0.6"/>
+    <circle cx="${x}" cy="${EJE_Y}" r="1.3" fill="${c('azul-950')}"/>
+  </g>`;
+}
+
+/** Guardabarros sobre una o varias ruedas, de x1 a x2 */
+function guardabarros(x1: number, x2: number) {
+  return `<path d="M${x1} 86 V81 Q${x1} 74 ${x1 + 7} 74 H${x2 - 7} Q${x2} 74 ${x2} 81 V86 H${x2 - 3} V81 Q${x2 - 3} 77 ${x2 - 7} 77 H${x1 + 7} Q${x1 + 3} 77 ${x1 + 3} 81 V86 Z" fill="${c('azul-900')}"/>`;
+}
+
+/** Cabina vista de lado, con el frontal en x = 304 (se desplaza con dx). Con litera (alta) o corta. */
+function cabina(dx: number, conLitera: boolean) {
+  const cuerpo = conLitera
+    ? 'M240 94 V26 Q240 16 250 16 H290 Q296 16 297.5 22 L302 52 Q304 57 304 63 V94 H283 A18 18 0 0 0 247 94 Z'
+    : 'M248 94 V36 Q248 26 258 26 H291 Q296 26 297.5 31 L302 54 Q304 58 304 64 V94 H286 A18 18 0 0 0 250 94 H248 Z';
+  const ventana = conLitera ? 'M262 23 H290.5 L294.5 46 H262 Z' : 'M263 32 H291 L294.6 48 H263 Z';
+  const reflejo = conLitera ? 'M267 44 L277 25' : 'M268 46 L277 34';
+  const puerta = conLitera ? 'M258 20 V76' : 'M259 30 V76';
+  const manilla = conLitera ? 'M263 52 H270' : 'M264 54 H271';
+  const brillo = conLitera ? 'M250 18.5 H289' : 'M258 28.5 H290';
+  const xIzq = conLitera ? 240.5 : 248.5;
+  const espejoY = conLitera ? 22 : 28;
+  return `<g transform="translate(${dx} 0)">
+    ${conLitera ? `<path d="M248 16 L254 7 H287 Q292 7 293 12 L294 16 Z" fill="${c('azul-800')}" stroke="${TRAZO}" stroke-width="0.8" stroke-linejoin="round"/>` : ''}
+    <path d="${cuerpo}" fill="${c('azul-700')}" stroke="${TRAZO}" stroke-width="1" stroke-linejoin="round"/>
+    <path d="${brillo}" stroke="${c('azul-500')}" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="${ventana}" fill="${c('azul-100')}" stroke="${TRAZO}" stroke-width="0.8" stroke-linejoin="round"/>
+    <path d="${reflejo}" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+    <path d="${puerta}" stroke="${TRAZO}" stroke-width="0.8" opacity="0.6"/>
+    <path d="${manilla}" stroke="${TRAZO}" stroke-width="1.5" stroke-linecap="round"/>
+    <rect x="${xIzq}" y="${conLitera ? 62 : 63}" width="${303.5 - xIzq}" height="3" fill="${c('ambar-500')}"/>
+    <rect x="${xIzq}" y="${conLitera ? 65.6 : 66.6}" width="${303.5 - xIzq}" height="1.2" fill="${c('rojo-600')}"/>
+    <path d="M297 ${espejoY + 6} H306" stroke="${TRAZO}" stroke-width="1.5"/>
+    <rect x="305" y="${espejoY}" width="4.5" height="17" rx="1.5" fill="${c('azul-950')}"/>
+    <rect x="292" y="86" width="15" height="10" rx="1.5" fill="${c('azul-950')}"/>
+    <rect x="301" y="88" width="5" height="3" rx="1" fill="${c('ambar-300')}"/>
+  </g>`;
+}
+
+/** Plataforma de chapa con cajetines laterales, de x1 a x2 */
+function plataforma(x1: number, x2: number) {
+  const cajetines = [];
+  for (let x = x1 + 14; x < x2 - 6; x += 21) cajetines.push(`M${x} 65.5 V69`);
+  return `<rect x="${x1 + 4}" y="70" width="${x2 - x1 - 6}" height="8" fill="${c('azul-900')}"/>
+    <rect x="${x1}" y="62" width="${x2 - x1}" height="8" fill="${c('acero-400')}" stroke="${TRAZO}" stroke-width="0.8"/>
+    <rect x="${x1 + 0.4}" y="62.4" width="${x2 - x1 - 0.8}" height="1.8" fill="${c('acero-200')}"/>
+    <path d="${cajetines.join(' ')}" stroke="${c('acero-500')}" stroke-width="1"/>`;
+}
+
+/** Rampas de carga plegadas en vertical al final de la plataforma */
+function rampas(x: number) {
+  return `<path d="M${x} 62 H${x + 7} L${x + 11} 31 H${x + 4} Z" fill="${c('acero-400')}" stroke="${TRAZO}" stroke-width="0.8" stroke-linejoin="round"/>
+    <path d="M${x + 2.2} 54 H${x + 8} M${x + 3.2} 46 H${x + 9} M${x + 4.2} 38 H${x + 10}" stroke="${c('acero-500')}" stroke-width="1"/>`;
+}
+
+/** Cabecera de protección detrás de la cabina */
+function cabecera(x: number, arriba: number) {
+  const barras = [];
+  for (let y = arriba + 8; y < 60; y += 8) barras.push(`M${x + 1} ${y} H${x + 7}`);
+  return `<rect x="${x}" y="${arriba}" width="8" height="${62 - arriba}" fill="none" stroke="${c('azul-900')}" stroke-width="2"/>
+    <path d="${barras.join(' ')}" stroke="${c('azul-900')}" stroke-width="1.5"/>`;
+}
+
+/** Piloto trasero, parachoques trasero y rampa de la plataforma deslizante (línea discontinua) */
+function trasera(x: number, deslizante: boolean) {
+  return `<rect x="${x + 1}" y="71" width="5" height="3" fill="${c('rojo-600')}"/>
+    <rect x="${x + 8}" y="78" width="3" height="10" fill="${c('azul-950')}"/>
+    <rect x="${x + 4}" y="88" width="12" height="4" rx="1" fill="${c('azul-950')}"/>
+    ${deslizante ? `<path d="M${x} 70 L${x - 10} ${SUELO}" stroke="${c('ambar-600')}" stroke-width="1.5" stroke-dasharray="3 3"/>` : ''}`;
+}
+
+function deposito(x: number, ancho: number) {
+  return `<rect x="${x}" y="86" width="${ancho}" height="13" rx="5" fill="${c('acero-400')}" stroke="${TRAZO}" stroke-width="0.8"/>
+    <path d="M${x + 8} 86 V99 M${x + ancho - 8} 86 V99" stroke="${c('acero-500')}" stroke-width="1"/>`;
+}
+
+function bateria(x: number, ancho: number) {
+  return `<rect x="${x}" y="86" width="${ancho}" height="11" rx="1.5" fill="${c('azul-800')}" stroke="${TRAZO}" stroke-width="0.6"/>`;
+}
+
+/** Pluma articulada plegada en posición de transporte, detrás de la cabina */
+function grua() {
+  const brazo = (d: string, ancho: number) =>
+    `<path d="${d}" stroke="${TRAZO}" stroke-width="${ancho + 1.6}" stroke-linecap="round"/><path d="${d}" stroke="${c('ambar-500')}" stroke-width="${ancho}" stroke-linecap="round"/>`;
+  return `<rect x="212" y="66" width="24" height="14" rx="1" fill="${c('ambar-600')}" stroke="${TRAZO}" stroke-width="0.8"/>
+    <rect x="230" y="80" width="5" height="15" fill="${c('ambar-600')}" stroke="${TRAZO}" stroke-width="0.6"/>
+    <rect x="227" y="95" width="11" height="3" rx="1" fill="${c('azul-950')}"/>
+    <path d="M216 66 L219 28 H229 L232 66 Z" fill="${c('ambar-500')}" stroke="${TRAZO}" stroke-width="0.8" stroke-linejoin="round"/>
+    ${brazo('M224 30 L190 18', 8)}
+    ${brazo('M190 18 L198 57', 5.6)}
+    <path d="M220 56 L205 26" stroke="${c('azul-900')}" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M216 48 L207 30" stroke="${c('acero-200')}" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M198 57 V63 M195.5 63 H200.5 V66 Q200.5 69 197.5 69" stroke="${TRAZO}" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    <circle cx="224" cy="30" r="2.2" fill="${TRAZO}"/>
+    <circle cx="190" cy="18" r="2.2" fill="${TRAZO}"/>
+    <circle cx="198" cy="57" r="1.8" fill="${TRAZO}"/>`;
+}
+
+/** Semirremolque de caja abierta con portabobinas y cabeza tractora (coordenadas sin reducir) */
+function trailer() {
+  const teleros = [];
+  for (let x = 40; x < 376; x += 34) teleros.push(`M${x} 50 V66`);
+  const bobina = (x: number) => `<g>
+      <circle cx="${x}" cy="64" r="15" fill="${c('acero-200')}" stroke="${TRAZO}" stroke-width="1.2"/>
+      <circle cx="${x}" cy="64" r="10" fill="none" stroke="${c('acero-400')}" stroke-width="1"/>
+      <circle cx="${x}" cy="64" r="4.5" fill="#fff" stroke="${TRAZO}" stroke-width="0.8"/>
+    </g>`;
+  return `<path d="M14 74 H300 L290 84 H14 Z" fill="${c('azul-900')}"/>
+    <rect x="4" y="66" width="381" height="8" fill="${c('acero-400')}" stroke="${TRAZO}" stroke-width="0.8"/>
+    <rect x="6" y="50" width="372" height="16" fill="${c('azul-50')}" stroke="${c('azul-700')}" stroke-width="1.5"/>
+    <path d="${teleros.join(' ')}" stroke="${c('azul-700')}" stroke-width="2"/>
+    <rect x="378" y="34" width="7" height="32" fill="${c('azul-700')}" stroke="${TRAZO}" stroke-width="0.8"/>
+    <path d="M118 74 L134 88 H254 L270 74" fill="none" stroke="${c('ambar-500')}" stroke-width="1.6" stroke-dasharray="4 3"/>
+    ${bobina(160)}
+    ${bobina(228)}
+    <rect x="290" y="84" width="6" height="16" fill="${c('acero-500')}" stroke="${TRAZO}" stroke-width="0.6"/>
+    <rect x="286" y="99" width="14" height="3" rx="1" fill="${c('azul-950')}"/>
+    <rect x="2" y="68" width="4" height="4" fill="${c('rojo-600')}"/>
+    ${guardabarros(70, 180)}
+    <rect x="310" y="78" width="162" height="8" fill="${c('azul-950')}"/>
+    ${guardabarros(315, 351)}
+    <rect x="328" y="74" width="34" height="5" rx="1" fill="${c('azul-950')}"/>
+    ${deposito(358, 44)}
+    ${cabina(172, true)}
+    ${[88, 125, 162, 333, 437].map(rueda).join('')}`;
+}
+
+let dibujo = '';
+let sombra: [number, number] = [8, 310];
+let cota: [number, number] | null = null;
+
+if (modelo === 'deslizante') {
+  dibujo = `<rect x="14" y="78" width="286" height="8" fill="${c('azul-950')}"/>
+    ${plataforma(10, 234)}
+    ${rampas(10)}
+    ${cabecera(226, 30)}
+    ${trasera(10, true)}
+    ${guardabarros(69, 143)}
+    ${bateria(158, 26)}
+    ${deposito(196, 34)}
+    ${cabina(0, true)}
+    ${[87, 125, 265].map(rueda).join('')}`;
+  cota = [10, 234];
+} else if (modelo === 'pluma') {
+  dibujo = `<rect x="14" y="78" width="286" height="8" fill="${c('azul-950')}"/>
+    ${plataforma(10, 210)}
+    ${rampas(10)}
+    ${trasera(10, false)}
+    ${guardabarros(69, 143)}
+    ${deposito(150, 34)}
+    ${bateria(190, 24)}
+    ${grua()}
+    ${cabina(0, true)}
+    ${[87, 125, 265].map(rueda).join('')}`;
+  cota = [10, 210];
+} else if (modelo === 'urbano') {
+  dibujo = `<rect x="76" y="78" width="224" height="8" fill="${c('azul-950')}"/>
+    ${plataforma(72, 244)}
+    ${rampas(72)}
+    ${cabecera(236, 36)}
+    ${trasera(72, true)}
+    ${guardabarros(139, 179)}
+    ${deposito(196, 34)}
+    ${cabina(0, false)}
+    ${[159, 268].map(rueda).join('')}`;
+  sombra = [62, 310];
+  cota = [72, 244];
+} else {
+  dibujo = `<g transform="translate(10 40.5) scale(0.625)">${trailer()}</g>`;
+  sombra = [10, 310];
+}
+
+const sombraSvg = `<ellipse cx="${(sombra[0] + sombra[1]) / 2}" cy="${SUELO + 0.5}" rx="${(sombra[1] - sombra[0]) / 2}" ry="3.5" fill="${c('acero-200')}" opacity="0.8"/>`;
+const sueloSvg = `<path d="M0 ${SUELO} H320" stroke="${c('acero-200')}" stroke-width="1"/>`;
+const cotaSvg =
+  largo && cota
+    ? `<path d="M${cota[0]} 114 V122 M${cota[1]} 114 V122 M${cota[0]} 118 H${cota[1]}" stroke="${c('acero-400')}" stroke-width="1"/>
+       <path d="M${cota[0]} 118 l5 -2.5 v5 Z M${cota[1]} 118 l-5 -2.5 v5 Z" fill="${c('acero-400')}"/>
+       <text x="${(cota[0] + cota[1]) / 2}" y="121.5" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="0.3" fill="${c('acero-600')}" stroke="#fff" stroke-width="5" paint-order="stroke">Plataforma de ${largo}</text>`
+    : '';
 ---
 
-<svg viewBox="0 0 210 74" class={clase} aria-hidden="true" focusable="false">
-  <line x1="0" y1="66" x2="210" y2="66" stroke="var(--color-acero-200)" stroke-width="2"></line>
-  {
-    esTrailer ? (
-      <g>
-        <rect x="6" y="34" width="150" height="9" rx="1.5" fill="var(--color-acero-400)" />
-        <rect x="6" y="26" width="3" height="8" fill="var(--color-acero-400)" />
-        <rect x="153" y="26" width="3" height="8" fill="var(--color-acero-400)" />
-        <circle cx="70" cy="25" r="9" fill="none" stroke="var(--color-ambar-600)" stroke-width="4" />
-        <circle cx="96" cy="25" r="9" fill="none" stroke="var(--color-ambar-600)" stroke-width="4" />
-        <rect x="140" y="43" width="56" height="6" fill="var(--color-azul-900)" />
-        <path d="M168 12h26a6 6 0 0 1 6 6v31h-32z" fill="var(--color-azul-700)" />
-        <rect x="183" y="18" width="12" height="11" rx="1.5" fill="var(--color-azul-100)" />
-      </g>
-    ) : (
-      <g>
-        <path d="M8 46 0 64" stroke="var(--color-ambar-600)" stroke-width="2" stroke-dasharray="3 3" />
-        <rect x="8" y="38" width="138" height="8" rx="1.5" fill="var(--color-acero-400)" />
-        <rect x="8" y="46" width="186" height="5" fill="var(--color-azul-900)" />
-        {pluma && (
-          <g>
-            <rect x="132" y="14" width="10" height="24" fill="var(--color-ambar-500)" />
-            <path d="M137 16 60 10" stroke="var(--color-ambar-500)" stroke-width="5" stroke-linecap="round" />
-            <path d="M60 10v12" stroke="var(--color-azul-950)" stroke-width="1.5" />
-          </g>
-        )}
-        <path d="M150 14h36a8 8 0 0 1 8 8v24h-44z" fill="var(--color-azul-700)" />
-        <rect x="176" y="20" width="14" height="12" rx="1.5" fill="var(--color-azul-100)" />
-      </g>
-    )
-  }
-  {
-    ruedas.map((x) => (
-      <g>
-        <circle cx={x} cy="57" r="9" fill="var(--color-azul-950)" />
-        <circle cx={x} cy="57" r="3.5" fill="var(--color-ambar-500)" />
-      </g>
-    ))
-  }
-</svg>
+<svg
+  viewBox="0 0 320 126"
+  class={clase}
+  aria-hidden="true"
+  focusable="false"
+  fill="none"
+  set:html={sueloSvg + sombraSvg + dibujo + cotaSvg}
+/>
