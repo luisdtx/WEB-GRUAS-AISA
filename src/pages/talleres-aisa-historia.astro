@@ -82,12 +82,12 @@ const hitos: Hito[] = [
     ano: String(vlc.desde),
     icono: 'MapPin',
     titulo: `Abrimos ${vlc.nombre}`,
-    texto: `Abrimos delegación en ${vlc.localidad}, junto a la A-23 que une Valencia con Aragón, con un camión portamaquinaria y un tráiler.`,
+    texto: `Abrimos delegación en ${vlc.zonaBase}, junto a la A-23 que une Valencia con Aragón, con un camión portamaquinaria y un tráiler.`,
     enlace: { texto: 'Transporte de maquinaria en Valencia', href: vlc.url },
     foto: {
       src: ['valencia/delegacion-puerto-de-sagunto', 'valencia/camion-daf-plataforma-deslizante-valencia'],
       alt: buscarImagen('valencia/delegacion-puerto-de-sagunto')
-        ? `Delegación de ${vlc.nombre} en ${vlc.localidad}`
+        ? `Delegación de ${vlc.nombre} en ${vlc.zonaBase}`
         : `Camión portamaquinaria de ${vlc.nombre}`,
     },
   },
@@ -95,7 +95,7 @@ const hitos: Hito[] = [
     ano: 'Hoy',
     icono: 'Flag',
     titulo: `Más de ${Math.floor(anosDeHistoria / 10) * 10} años después`,
-    texto: `${totalCamiones} camiones portamaquinaria y ${totalTrailers} tráileres entre ${zgz.localidad} y ${vlc.localidad}, con plataformas deslizantes, pluma de 3.000 kg y un camión de 2 ejes para el centro de Zaragoza. Y el taller sigue con nosotros, cuidando de todos ellos.`,
+    texto: `${totalCamiones} camiones portamaquinaria y ${totalTrailers} tráileres entre ${zgz.zonaBase} y ${vlc.zonaBase}, con plataformas deslizantes, pluma de 3.000 kg y un camión de 2 ejes para el centro de Zaragoza. Y el taller sigue con nosotros, cuidando de todos ellos.`,
     enlace: { texto: 'Ver la flota de Zaragoza', href: `${zgz.url}#flota` },
     foto: {
       src: 'zaragoza/camion-portamaquinaria-hoces-rio-mesa-jaraba',

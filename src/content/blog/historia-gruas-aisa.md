@@ -35,7 +35,7 @@ En **Zaragoza** trabajamos con cuatro camiones portamaquinaria y un tráiler:
 - Un camión de 2 ejes con plataforma deslizante, más corto, para las entregas en el centro de la ciudad.
 - Un tráiler con caja abierta y portabobinas para mercancías.
 
-En 2026 abrimos la delegación de **Valencia**, en Canet d'en Berenguer, junto a Puerto de Sagunto, con un camión de 3 ejes con plataforma deslizante y un tráiler, para dar servicio a toda la Comunidad Valenciana.
+En 2026 abrimos la delegación de **Valencia**, en Puerto de Sagunto, con un camión de 3 ejes con plataforma deslizante y un tráiler, para dar servicio a toda la Comunidad Valenciana.
 
 Trabajamos para empresas de alquiler de maquinaria, concesionarios, constructoras, ayuntamientos, agricultores y particulares.
 

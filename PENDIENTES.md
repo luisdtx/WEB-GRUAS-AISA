@@ -30,7 +30,7 @@ npm run pendientes
 - **Códigos postales:** 50100 para La Almunia de Doña Godina y 46529 para Canet d'en Berenguer.
 - **Nombre en Google:** la web usa "Grúas AISA". Tiene que escribirse exactamente igual que en vuestra ficha de Google Business (con tilde o sin ella). Si allí pone "Gruas Aisa", lo cambio.
 - **Clientes:** confirma cómo se escriben exactamente Kyorent, Alayan, Unamsa y Maxber. Para poner sus logotipos, consigue el logo de cada uno (mejor en PNG con fondo transparente o en SVG) y déjalo en `src/assets/images/clientes/` con el nombre indicado en `empresa.json` (por ejemplo `clientes/valquisa.png`). Aparecerá solo.
-- **Distancias:** La Almunia "a unos 50 km de Zaragoza por la A-2"; Canet d'en Berenguer "a unos 30 km de Valencia y a unos 45 km de Castellón".
+- **Distancias:** La Almunia "a unos 50 km de Zaragoza por la A-2"; Puerto de Sagunto "a unos 30 km de Valencia y a unos 45 km de Castellón".
 - **Fotos de la flota:** he supuesto que el camión DAF blanco cargado con plataformas elevadoras es uno de los de 12 t de Zaragoza.
 - **Valencia con apoyo de Zaragoza (nuevo en la fase 2):** en la página de Valencia digo que, si un transporte necesita pluma o el camión urbano de 2 ejes, "lo organizamos con la flota de Zaragoza". ¿Es así, o prefieres que no lo diga?
 - **Zonas de cobertura (nuevo en la fase 2):** he puesto pueblos y comarcas de ejemplo en cada delegación (Utebo, Cuarte, Calatayud, Ejea, Huesca, Teruel…; Sagunto, Puçol, Paterna, Castellón, Vila-real…). Para Valencia incluyo también la provincia de Alicante. Dime si quitas o añades alguno. Se cambian en `src/pages/transporte-maquinaria-zaragoza.astro` y `src/pages/transporte-maquinaria-valencia.astro`, en el bloque `ZonaCobertura`.
@@ -40,7 +40,7 @@ npm run pendientes
 
 - **Artículos del blog (nuevo en la fase 4):** revisa los tres artículos de ejemplo, sobre todo lo que dicen de vosotros:
   - *Cómo transportar una excavadora:* que movéis máquinas de hasta 12 t y que, si pesan más, "te diremos qué opciones tienes".
-  - *Centro de Zaragoza:* que empezáis a trabajar a las 7:00 y que hacéis también la recogida de la máquina cuando termina la obra.
+  - *Centro de Zaragoza:* que hacéis también la recogida de la máquina cuando termina la obra. (Lo del horario ya está corregido: empezáis a las 7:30 y solo el camión de 2 ejes entra al centro antes de las 9:00, con su permiso especial).
   - *Historia:* no lleva el nombre del fundador ni el año del paso al transporte. Cuando me los digas, los añado también aquí.
   - Las fechas de publicación (18 de noviembre, 2 y 10 de diciembre de 2026) son de ejemplo. Puedes cambiarlas desde el panel.
 
@@ -77,9 +77,11 @@ Cuando esté toda la web creada, repasaremos juntos los textos y las fotos. Apun
   cambia en `src/data/empresa.json`.
 - **Dirección de La Almunia:** Avenida de Zaragoza, 15, 50100 La Almunia de Doña Godina (Zaragoza). Escríbela igual
   en tu ficha de Google Business, para que Google vea los mismos datos en los dos sitios.
-- **Dirección de Valencia:** Carrer del Montgó, 3, 46529 Canet d'en Berenguer (Valencia). En los textos pongo "Canet d'en
-  Berenguer, junto a Puerto de Sagunto", porque Sagunto es más conocido y la gente lo busca más. Igual que con La Almunia,
-  escríbela exactamente así en la ficha de Google Business de Valencia.
+- **Dirección de Valencia:** Carrer del Montgó, 3, 46529 Canet d'en Berenguer (Valencia). Como pediste, en los textos,
+  el mapa de rutas y la portada digo que la base está en Puerto de Sagunto, que es más conocido y tiene más industria.
+  La dirección completa (en el pie de página, Contacto, el aviso legal y los datos para Google) sigue siendo la de Canet,
+  porque tiene que coincidir letra por letra con la ficha de Google Business de Valencia. Escríbela allí exactamente así.
+  El nombre que se enseña como base se cambia en `src/data/empresa.json`, en `zonaBase`.
 - **Historia:** fundador José Luis Aisa (1970) y paso al transporte de maquinaria en 2017.
 - **Razón social:** Talleres Aisa, S.L.
 - **Alojamiento y dominio:** comprados en Hostinger para 4 años. La web se publicará ahí (fase de publicación).
@@ -94,6 +96,6 @@ Cuando esté toda la web creada, repasaremos juntos los textos y las fotos. Apun
 
 - **Teléfono:** el 609 905 047 (también WhatsApp) en toda la web, para las dos delegaciones.
 - **Auxilio en carretera:** no se hace. No aparece en la web.
-- **Horario:** lunes a viernes, de 7:00 a 18:00. Sábados y domingos, cerrado.
+- **Horario:** lunes a viernes, de 7:00 a 18:00. Sábados y domingos, cerrado. Dijiste que empezáis a trabajar a las 7:30: ¿cambio el horario de toda la web a "de 7:30 a 18:00"?
 - **Fotos de los camiones:** colocadas las que mandaste. He supuesto que el DAF blanco nuevo de plataforma verde es el camión de Valencia: si no es así, dímelo. Falta una foto del **camión de la pluma entero** (el Mercedes blanco); mientras tanto, su ficha enseña la pluma de cerca.
 - **Cuenta de GitHub:** ya la tienes. La usaremos en la fase 4 (panel del blog) y al publicar.

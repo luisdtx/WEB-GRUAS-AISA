@@ -30,7 +30,7 @@ const opcionesDelegacion = listaDelegaciones.map((d) => ({
   clave: d.id as ClaveDelegacion,
   nombre: d.nombre,
   corto: d.nombreCorto,
-  zona: `${d.localidad} · ${d.comunidad === 'Aragón' ? 'Zaragoza y Aragón' : 'Comunidad Valenciana'}`,
+  zona: `${d.zonaBase} · ${d.comunidad === 'Aragón' ? 'Zaragoza y Aragón' : 'Comunidad Valenciana'}`,
 }));
 
 const necesitamos = [

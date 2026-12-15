@@ -43,7 +43,7 @@ Cuando la carga no se mueve sola, o hay que dejarla al otro lado de una valla, u
 
 ## Mejor a primera hora
 
-Empezamos a trabajar a las 7:00. A primera hora hay menos tráfico, más sitio para parar y menos gente en la calle, y la descarga es más rápida y más segura. Si la obra lo permite, es la mejor hora para una entrega en el centro.
+Empezamos a trabajar a las 7:30, pero al centro de la ciudad solo podemos entrar antes de las 9:00 con nuestro camión de 2 ejes, que tiene un permiso especial. Con él entregamos desde las 7:30, cuando hay menos tráfico, más sitio para parar y menos gente en la calle, y la descarga es más rápida y más segura. Si la obra lo permite, es la mejor hora para una entrega en el centro. Con el resto de camiones, la entrega en el centro empieza a partir de las 9:00.
 
 ## Qué necesitamos saber para preparar la entrega
 

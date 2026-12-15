@@ -89,7 +89,7 @@ const servicios = [
     icono: 'Route',
     titulo: 'Viajes a todo Aragón',
     texto:
-      "Zaragoza, Huesca y Teruel, y rutas entre Aragón y la Comunidad Valenciana con nuestra delegación de Canet d'en Berenguer, junto a Sagunto.",
+      "Zaragoza, Huesca y Teruel, y rutas entre Aragón y la Comunidad Valenciana con nuestra delegación de Puerto de Sagunto.",
     enlace: { texto: 'Grúas AISA Valencia', href: empresa.delegaciones.valencia.url },
     imagen: 'zaragoza/carretera-campos-aragon',
     alt: 'Autovía entre campos de secano, como las rutas por Zaragoza, Huesca y Teruel',
@@ -115,7 +115,7 @@ const preguntas = [
   },
   {
     p: '¿Hacéis viajes fuera de la provincia de Zaragoza?',
-    r: `<p>Sí, hacemos viajes a todo Aragón (Huesca y Teruel incluidas) y a la Comunidad Valenciana, donde tenemos delegación en Canet d'en Berenguer, junto a Sagunto. Puedes ver más en <a href="${empresa.delegaciones.valencia.url}">Grúas AISA Valencia</a>. Para otros destinos, pregúntanos.</p>`,
+    r: `<p>Sí, hacemos viajes a todo Aragón (Huesca y Teruel incluidas) y a la Comunidad Valenciana, donde tenemos delegación en Puerto de Sagunto. Puedes ver más en <a href="${empresa.delegaciones.valencia.url}">Grúas AISA Valencia</a>. Para otros destinos, pregúntanos.</p>`,
   },
   {
     p: '¿Cuál es vuestro horario?',
@@ -136,7 +136,7 @@ const preguntas = [
   schema={schema}
 >
   <Portada
-    antetitulo={`${d.nombre} · ${d.localidad}`}
+    antetitulo={`${d.nombre} · ${d.zonaBase}`}
     titulo="Transporte de maquinaria en Zaragoza"
     texto="Desde nuestra base en La Almunia de Doña Godina llevamos excavadoras, tractores, plataformas elevadoras y todo tipo de maquinaria a Zaragoza capital, a la provincia y a todo Aragón. Y entramos en el centro de la ciudad con nuestro camión de 2 ejes."
     imagen={fotoPrincipal}
@@ -284,7 +284,7 @@ const preguntas = [
       {
         titulo: 'Fuera de Aragón',
         lugares: ['Comunidad Valenciana', 'Ruta Zaragoza – Teruel – Sagunto (A-23)'],
-        nota: "Con nuestra delegación de Canet d'en Berenguer. Para otros destinos, consúltanos.",
+        nota: 'Con nuestra delegación de Puerto de Sagunto. Para otros destinos, consúltanos.',
       },
     ]}
   >
@@ -315,7 +315,7 @@ const preguntas = [
             ¿Tu obra está en la Comunidad Valenciana?
           </span>
           <span class="mt-1 block text-acero-600">
-            Grúas AISA Valencia, en {empresa.delegaciones.valencia.localidad}: mismo equipo y mismo teléfono.
+            Grúas AISA Valencia, en {empresa.delegaciones.valencia.zonaBase}: mismo equipo y mismo teléfono.
           </span>
         </span>
         <span class="inline-flex items-center gap-2 font-titulos text-xl font-bold uppercase text-azul-700 group-hover:text-azul-500">

@@ -89,10 +89,10 @@ solo cambia en su sitio. Las únicas excepciones son:
 | `tractor-campo-valencia` | 🔄 | Valencia: servicio "Maquinaria agrícola" | Un tractor o un atomizador cargado, mejor entre naranjos. |
 | `puerto-contenedores-mercancias` | 🔄 | Valencia: servicio "Mercancías y bobinas" | El tráiler en el puerto o el polígono de Sagunto. |
 | `cosechadora-aerogeneradores-ruta-aragon` | 🔄 | Valencia: servicio "Rutas entre Valencia y Aragón" | Un camión vuestro en la A-23. |
-| `calle-centro-valencia-miguelete` | 🔄 | Valencia: apartado "Una delegación nueva" | El camión de Valencia en Canet d'en Berenguer o en Valencia, con algo que se reconozca. |
+| `calle-centro-valencia-miguelete` | 🔄 | Valencia: apartado "Una delegación nueva" | El camión de Valencia en Puerto de Sagunto o en Valencia, con algo que se reconozca. |
 | `ciudad-artes-ciencias-valencia` | 🔄 | Portada: tarjeta de la delegación de Valencia | La delegación o el camión en Valencia. |
 | `ayuntamiento-valencia-torre-reloj` | 🔄 | Talleres Aisa: tarjeta de la delegación de Valencia | Otra foto de Valencia distinta de la anterior. |
-| `delegacion-puerto-de-sagunto` | ⏳ | Talleres Aisa: línea del tiempo (2026) | Exterior de la delegación de Canet d'en Berenguer. Sirve también para Google Business. Mientras falte, sale el camión de Valencia. |
+| `delegacion-puerto-de-sagunto` | ⏳ | Talleres Aisa: línea del tiempo (2026) | Exterior de la delegación de Puerto de Sagunto (la nave de Canet d'en Berenguer). Sirve también para Google Business. Mientras falte, sale el camión de Valencia. |
 
 ### Historia: Talleres Aisa (`historia/`)
 Estas fotos van en la página **Talleres Aisa** (`/talleres-aisa-historia`).
