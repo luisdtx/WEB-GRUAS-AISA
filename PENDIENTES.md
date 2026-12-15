@@ -15,12 +15,9 @@ npm run pendientes
 
 | Marcador | Qué hay que poner | Dónde se cambia (`src/data/empresa.json`) |
 |---|---|---|
-| `[CALLE Y NÚMERO PUERTO DE SAGUNTO]` | Calle y número de la delegación de Valencia | `delegaciones.valencia.direccion` |
 | `[CIF]` | CIF o NIF. Sale en el aviso legal y la privacidad | `cif` |
 | `[DOMICILIO SOCIAL]` | Domicilio fiscal que figura en el registro. Sale en el aviso legal y la privacidad (es la dirección para ejercer los derechos de protección de datos) | `domicilioSocial` |
 | `[DATOS REGISTRO MERCANTIL]` | Si sois sociedad (S.L.): "Registro Mercantil de Zaragoza, tomo …, folio …, hoja …". Si sois autónomos, déjalo vacío (`""`) y esa línea desaparece del aviso legal | `registroMercantil` |
-| `[FUNDADOR DEL TALLER]` | Nombre de quien abrió Talleres Aisa en 1970. Sale en la línea del tiempo y se envía a Google como fundador | `historia.fundador` |
-| `[AÑO PASO A TRANSPORTE]` | Año en que empezasteis a transportar maquinaria. Sale en la línea del tiempo | `historia.anoPasoATransporte` |
 | `[DOMINIO]` | El dominio que has comprado en Hostinger (por ejemplo gruasaisa.es): dime cuál es | `web.dominio` y `web.url` (ahora pone `https://www.dominio-pendiente.es`) |
 | `[MEDIDAS PLATAFORMA CAMIÓN CON PLUMA]` | Largo × ancho de la caja del camión con pluma | `flota` → `zgz-pluma` → `plataforma` |
 | `[MEDIDAS PLATAFORMA CAMIÓN 2 EJES]` | Largo × ancho de la plataforma del camión urbano | `flota` → `zgz-ciudad-2-ejes` → `plataforma` |
@@ -30,10 +27,10 @@ npm run pendientes
 
 ## 2. Datos que he supuesto: confírmalos
 
-- **Códigos postales:** 50100 para La Almunia de Doña Godina y 46520 para Puerto de Sagunto.
+- **Códigos postales:** 50100 para La Almunia de Doña Godina y 46529 para Canet d'en Berenguer.
 - **Nombre en Google:** la web usa "Grúas AISA". Tiene que escribirse exactamente igual que en vuestra ficha de Google Business (con tilde o sin ella). Si allí pone "Gruas Aisa", lo cambio.
 - **Clientes:** confirma cómo se escriben exactamente Kyorent, Alayan, Unamsa y Maxber. Para poner sus logotipos, consigue el logo de cada uno (mejor en PNG con fondo transparente o en SVG) y déjalo en `src/assets/images/clientes/` con el nombre indicado en `empresa.json` (por ejemplo `clientes/valquisa.png`). Aparecerá solo.
-- **Distancias:** La Almunia "a unos 50 km de Zaragoza por la A-2"; Puerto de Sagunto "a unos 30 km de Valencia y a unos 45 km de Castellón".
+- **Distancias:** La Almunia "a unos 50 km de Zaragoza por la A-2"; Canet d'en Berenguer "a unos 30 km de Valencia y a unos 45 km de Castellón".
 - **Fotos de la flota:** he supuesto que el camión DAF blanco cargado con plataformas elevadoras es uno de los de 12 t de Zaragoza.
 - **Valencia con apoyo de Zaragoza (nuevo en la fase 2):** en la página de Valencia digo que, si un transporte necesita pluma o el camión urbano de 2 ejes, "lo organizamos con la flota de Zaragoza". ¿Es así, o prefieres que no lo diga?
 - **Zonas de cobertura (nuevo en la fase 2):** he puesto pueblos y comarcas de ejemplo en cada delegación (Utebo, Cuarte, Calatayud, Ejea, Huesca, Teruel…; Sagunto, Puçol, Paterna, Castellón, Vila-real…). Para Valencia incluyo también la provincia de Alicante. Dime si quitas o añades alguno. Se cambian en `src/pages/transporte-maquinaria-zaragoza.astro` y `src/pages/transporte-maquinaria-valencia.astro`, en el bloque `ZonaCobertura`.
@@ -80,6 +77,11 @@ Cuando esté toda la web creada, repasaremos juntos los textos y las fotos. Apun
   cambia en `src/data/empresa.json`.
 - **Dirección de La Almunia:** Avenida de Zaragoza, 15, 50100 La Almunia de Doña Godina (Zaragoza). Escríbela igual
   en tu ficha de Google Business, para que Google vea los mismos datos en los dos sitios.
+- **Dirección de Valencia:** Carrer del Montgó, 3, 46529 Canet d'en Berenguer (Valencia). En los textos pongo "Canet d'en
+  Berenguer, junto a Puerto de Sagunto", porque Sagunto es más conocido y la gente lo busca más. Igual que con La Almunia,
+  escríbela exactamente así en la ficha de Google Business de Valencia.
+- **Historia:** fundador Jose Li (1970) y paso al transporte de maquinaria en 2017.
+- **Razón social:** Talleres Aisa, S.L.
 - **Alojamiento y dominio:** comprados en Hostinger para 4 años. La web se publicará ahí (fase de publicación).
 - **GitHub:** la web está guardada en tu repositorio `luisdtx/web-gruas-aisa`. El panel del blog ya apunta ahí.
 - **Portada (tus comentarios en la vista previa):** reescritas la frase de debajo del titular y las de las tarjetas de

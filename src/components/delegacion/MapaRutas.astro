@@ -24,7 +24,7 @@ const puntos: Punto[] = [
   { n: 'Alcañiz', lat: 41.051, lon: -0.133, zona: 'zaragoza' },
   { n: 'Teruel', lat: 40.344, lon: -1.106, zona: 'zaragoza' },
   { n: 'Castellón', lat: 39.986, lon: -0.051, zona: 'valencia' },
-  { n: 'Puerto de Sagunto', lat: 39.662, lon: -0.226, zona: 'valencia', base: true },
+  { n: 'Canet d’en Berenguer', lat: 39.68, lon: -0.221, zona: 'valencia', base: true },
   { n: 'Valencia', lat: 39.47, lon: -0.376, zona: 'valencia' },
 ].map((p) => ({ ...p, ...pos(p.lat, p.lon) }));
 
@@ -32,7 +32,7 @@ const baseActiva = puntos.find((p) => p.base && p.zona === base)!;
 const otraBase = puntos.find((p) => p.base && p.zona !== base)!;
 const destinos = puntos.filter((p) => p.zona === base && !p.base);
 // A-23 (Zaragoza – Teruel – Sagunto) y A-2 (La Almunia – Zaragoza), trazado aproximado
-const a23 = [pos(41.649, -0.889), pos(41.338, -1.225), pos(40.909, -1.298), pos(40.344, -1.106), pos(39.86, -0.49), pos(39.662, -0.226)];
+const a23 = [pos(41.649, -0.889), pos(41.338, -1.225), pos(40.909, -1.298), pos(40.344, -1.106), pos(39.86, -0.49), pos(39.68, -0.221)];
 const a2 = [pos(41.478, -1.376), pos(41.58, -1.1), pos(41.649, -0.889)];
 const linea = (ps: { x: number; y: number }[]) => ps.map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
 const ancho = 24 + 2.0 * COS * K + 130;

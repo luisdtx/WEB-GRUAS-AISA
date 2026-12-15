@@ -25,12 +25,12 @@ const zgz = empresa.delegaciones.zaragoza;
 const flota = empresa.flota.filter((v) => v.delegacion === 'valencia');
 
 // Mientras no haya foto del camión de Valencia, se usa una foto real de la flota.
-const fotoPortada = ['valencia/camion-3-ejes-plataforma-deslizante-valencia', 'valencia/transporte-maquinaria-pesada-valencia'];
+const fotoPortada = ['valencia/camion-3-ejes-plataforma-deslizante-valencia', 'valencia/excavadora-obra-comunidad-valenciana'];
 // Mientras no esté la foto del camión de Valencia, la cabecera usa una foto provisional y su texto alternativo
 const hayFotoCamionValencia = Boolean(buscarImagen(fotoPortada[0]));
 const altPortada = hayFotoCamionValencia
   ? 'Camión portamaquinaria de 3 ejes de Grúas AISA en Valencia y la Comunidad Valenciana'
-  : 'Transporte de maquinaria pesada en camión, un servicio de Grúas AISA en Valencia y la Comunidad Valenciana';
+  : 'Excavadora de cadenas en una obra entre palmeras: transporte de maquinaria de Grúas AISA en Valencia y la Comunidad Valenciana';
 const fotosAlternativas: Record<string, { src: string; alt: string }> = {
   'vlc-deslizante-12t': {
     src: 'portada/camion-3-ejes-plataformas-elevadoras-aragon',
@@ -89,7 +89,7 @@ const preguntas = [
     r: '<p>Nuestro camión de Valencia lleva hasta <strong>12 toneladas de carga útil</strong> en una plataforma deslizante de 8 × 2,5 m. Para bobinas y carga general tenemos el tráiler de caja abierta.</p>',
   },
   {
-    p: '¿Hasta dónde llegáis desde Puerto de Sagunto?',
+    p: "¿Hasta dónde llegáis desde Canet d'en Berenguer?",
     r: '<p>A Valencia capital y su área metropolitana, al Camp de Morvedre, a Castellón y al resto de la Comunidad Valenciana. Y también hacemos rutas entre la Comunidad Valenciana y Aragón por la A-23.</p>',
   },
   {
@@ -117,7 +117,7 @@ const preguntas = [
 
 <Base
   titulo="Transporte de maquinaria en Valencia | Grúas AISA"
-  descripcion="Transporte de maquinaria y mercancías en Valencia, Castellón y toda la Comunidad Valenciana desde Puerto de Sagunto. Hasta 12 t. Pide presupuesto."
+  descripcion="Transporte de maquinaria y mercancías en Valencia, Castellón y toda la Comunidad Valenciana desde Canet d'en Berenguer (Sagunto). Hasta 12 t. Pide presupuesto."
   imagen={fotoPortada}
   imagenAlt={altPortada}
   schema={schema}
@@ -125,7 +125,7 @@ const preguntas = [
   <Portada
     antetitulo={`${d.nombre} · ${d.localidad}`}
     titulo="Transporte de maquinaria en Valencia"
-    texto="Desde Puerto de Sagunto llevamos excavadoras, plataformas elevadoras, tractores y mercancías a Valencia, Castellón y toda la Comunidad Valenciana. Una delegación nueva con la experiencia de una empresa familiar con más de 50 años."
+    texto="Desde Canet d'en Berenguer, junto a Puerto de Sagunto, llevamos excavadoras, plataformas elevadoras, tractores y mercancías a Valencia, Castellón y toda la Comunidad Valenciana. Una delegación nueva con la experiencia de una empresa familiar con más de 50 años."
     imagen={fotoPortada}
     alt={altPortada}
     mensajeWhatsapp={mensajeWhatsapp}
@@ -144,7 +144,7 @@ const preguntas = [
     <div class="contenedor grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
       <div>
         <Encabezado antetitulo={`Abierta en ${d.desde}`} titulo="Una delegación nueva, con oficio de sobra" id="titulo-nueva-vlc">
-          Abrimos en Puerto de Sagunto para estar más cerca de nuestros clientes de la Comunidad Valenciana. Empezamos con
+          Abrimos en Canet d'en Berenguer, junto a Puerto de Sagunto, para estar más cerca de nuestros clientes de la Comunidad Valenciana. Empezamos con
           un camión portamaquinaria y un tráiler, y vamos a seguir creciendo.
         </Encabezado>
         <ul class="mt-6 space-y-3">
@@ -167,8 +167,8 @@ const preguntas = [
         </div>
       </div>
       <Foto
-        src="valencia/comunidad-valenciana-costa"
-        alt="Costa de la Comunidad Valenciana, zona de trabajo de Grúas AISA Valencia"
+        src="valencia/calle-centro-valencia-miguelete"
+        alt="Calle del centro de Valencia con palmeras y el Miguelete al fondo, zona de trabajo de Grúas AISA Valencia"
         proporcion={4 / 3}
         sizes="(min-width: 1024px) 560px, 100vw"
         anchoMax={1100}
@@ -194,7 +194,7 @@ const preguntas = [
   <section class="py-16 md:py-24" aria-labelledby="titulo-flota-vlc" id="flota">
     <div class="contenedor">
       <Encabezado antetitulo="Flota de Valencia" titulo="1 camión portamaquinaria y 1 tráiler" id="titulo-flota-vlc">
-        Con base en Puerto de Sagunto. Y si tu transporte necesita otro tipo de camión, tiramos de la flota de
+        Con base en Canet d'en Berenguer. Y si tu transporte necesita otro tipo de camión, tiramos de la flota de
         Zaragoza.
       </Encabezado>
       <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -239,7 +239,7 @@ const preguntas = [
     grupos={[
       {
         titulo: 'Camp de Morvedre',
-        lugares: ['Puerto de Sagunto', 'Sagunto', 'Canet d’En Berenguer', 'Faura', 'Benifairó de les Valls', 'Quartell', 'Estivella'],
+        lugares: ['Canet d’en Berenguer', 'Puerto de Sagunto', 'Sagunto', 'Faura', 'Benifairó de les Valls', 'Quartell', 'Estivella'],
       },
       {
         titulo: 'Valencia y área metropolitana',
@@ -256,7 +256,7 @@ const preguntas = [
       },
     ]}
   >
-    Puerto de Sagunto está a unos 30 km de Valencia y a unos 45 km de Castellón, junto a la A-23 y la A-7. Desde aquí
+    Canet d'en Berenguer está a unos 30 km de Valencia y a unos 45 km de Castellón, junto a la A-23 y la A-7. Desde aquí
     salimos a toda la Comunidad Valenciana y hacia Aragón.
   </ZonaCobertura>
 

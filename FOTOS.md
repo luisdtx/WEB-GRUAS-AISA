@@ -78,15 +78,15 @@ solo cambia en su sitio. Las únicas que salen en varias páginas son:
 ### Valencia (`valencia/`)
 | Archivo | Estado | Dónde sale | Qué foto hacer |
 |---|---|---|---|
-| `camion-3-ejes-plataforma-deslizante-valencia` | ⏳ | Cabecera y ficha del camión de Valencia | El camión de 12 t de Valencia, de lado y cargado. Es la foto que más falta. Mientras tanto, la cabecera usa `transporte-maquinaria-pesada-valencia` y la ficha usa la foto del DAF. |
-| `transporte-maquinaria-pesada-valencia` | 🔄 | Cabecera de Valencia (provisional) | Deja de verse sola cuando subas la foto del camión de Valencia. |
+| `camion-3-ejes-plataforma-deslizante-valencia` | ⏳ | Cabecera y ficha del camión de Valencia | El camión de 12 t de Valencia, de lado y cargado. Es la foto que más falta. Mientras tanto, la cabecera usa `excavadora-obra-comunidad-valenciana` y la ficha usa la foto del DAF. |
+| `excavadora-obra-comunidad-valenciana` | 🔄 | Cabecera de Valencia (provisional) | Deja de verse sola cuando subas la foto del camión de Valencia. |
 | `trailer-portabobinas-valencia` | ⏳ | Ficha del tráiler de Valencia | El tráiler de Valencia, de lado y a ser posible con bobinas. Mientras tanto se ve `trailer-carretera-valencia`. |
 | `trailer-carretera-valencia` | 🔄 | Ficha del tráiler de Valencia (provisional) | Deja de verse sola cuando subas la del tráiler. |
 | `obra-urbana-excavadora-valencia` | 🔄 | Valencia: servicio "Maquinaria de construcción" | Una máquina cargada en el camión de Valencia. |
 | `tractor-campo-valencia` | 🔄 | Valencia: servicio "Maquinaria agrícola" | Un tractor o un atomizador cargado, mejor entre naranjos. |
 | `puerto-contenedores-mercancias` | 🔄 | Valencia: servicio "Mercancías y bobinas" | El tráiler en el puerto o el polígono de Sagunto. |
 | `cosechadora-aerogeneradores-ruta-aragon` | 🔄 | Valencia: servicio "Rutas entre Valencia y Aragón" | Un camión vuestro en la A-23. |
-| `comunidad-valenciana-costa` | 🔄 | Valencia: apartado "Una delegación nueva" | El camión de Valencia en Puerto de Sagunto: en el puerto, el polígono o la carretera. |
+| `calle-centro-valencia-miguelete` | 🔄 | Valencia: apartado "Una delegación nueva" | El camión de Valencia en Canet d'en Berenguer o en Valencia, con algo que se reconozca. |
 | `ciudad-artes-ciencias-valencia` | 🔄 | Portada: tarjeta de la delegación de Valencia | La delegación o el camión en Valencia. |
 | `naranjo-calle-valencia` | 🔄 | Talleres Aisa: tarjeta de la delegación de Valencia | Otra foto de Valencia distinta de la anterior. |
 | `delegacion-puerto-de-sagunto` | ⏳ | Talleres Aisa: línea del tiempo (2026) | Exterior de la delegación. Sirve también para Google Business. |
@@ -161,7 +161,7 @@ cambiarlas por fotos vuestras: es lo que más confianza da al cliente.
 - Excavadora en obra: https://www.pexels.com/photo/excavator-at-construction-site-20296265/
 - Mecánico en taller de camiones: https://www.pexels.com/photo/mechanic-standing-and-looking-at-a-truck-in-the-garage-7564857/
 - Plaza del Pilar, Zaragoza: https://www.pexels.com/photo/historic-public-square-in-zaragoza-spain-34271804/
-- Costa de la Comunidad Valenciana: https://www.pexels.com/photo/cityscape-of-valencia-in-spain-17709372/
+- Calle del centro de Valencia con el Miguelete: https://www.pexels.com/photo/valencia-city-street-with-cathedral-bell-tower-34618871/
 - Retrocargadora en obra: https://www.pexels.com/photo/yellow-backhoe-loader-at-construction-site-40530437/
 - Camión con pluma articulada: https://www.pexels.com/photo/articulated-boom-truck-with-ace-loader-crane-29480553/
 - Camión en autovía: https://www.pexels.com/photo/a-truck-on-an-expressway-15595843/
@@ -178,7 +178,7 @@ cambiarlas por fotos vuestras: es lo que más confianza da al cliente.
 - Tractor en el campo: https://www.pexels.com/photo/agricultural-tractor-plowing-green-field-6020273/
 - Puerto con contenedores: https://www.pexels.com/photo/a-port-with-shipping-containers-and-cranes-13025947/
 - Cosechadora y aerogeneradores: https://www.pexels.com/photo/machine-harvesting-and-wind-turbine-under-white-clouds-and-blue-sky-6117551/
-- Transporte de maquinaria pesada: https://www.pexels.com/photo/cargo-truck-transporting-a-heavy-machinery-5961982/
+- Excavadora en obra entre palmeras: https://www.pexels.com/photo/yellow-excavator-on-construction-site-in-countryside-36102634/
 - Ciudad de las Artes y las Ciencias: https://www.pexels.com/photo/city-of-arts-and-sciences-in-valencia-14836668/
 - Tráiler al atardecer: https://www.pexels.com/photo/a-trailer-truck-on-the-road-5410923/
 - Naranjo en Valencia: https://www.pexels.com/photo/orange-fruit-2683370/
