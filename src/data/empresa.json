@@ -114,7 +114,7 @@
       "ejes": 3,
       "cargaUtil": "9 t",
       "pluma": "Pluma de 3.000 kg",
-      "plataforma": "[MEDIDAS PLATAFORMA CAMIÓN CON PLUMA]",
+      "plataforma": "6,5 m de largo × 2,5 m de ancho",
       "uso": "Carga y descarga sin rampas ni muelle: la pluma eleva la máquina o el material y lo deja donde lo necesitas.",
       "ideal": ["Obras sin espacio para rampas", "Casetas, contenedores y material paletizado", "Maquinaria y equipos ligeros"],
       "imagen": "flota/camion-3-ejes-pluma-3000-kg-zaragoza",

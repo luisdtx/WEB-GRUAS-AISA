@@ -16,7 +16,6 @@ npm run pendientes
 | Marcador | Qué hay que poner | Dónde se cambia (`src/data/empresa.json`) |
 |---|---|---|
 | `[DATOS REGISTRO MERCANTIL]` | Si sois sociedad (S.L.): "Registro Mercantil de Zaragoza, tomo …, folio …, hoja …". Si sois autónomos, déjalo vacío (`""`) y esa línea desaparece del aviso legal | `registroMercantil` |
-| `[MEDIDAS PLATAFORMA CAMIÓN CON PLUMA]` | Largo × ancho de la caja del camión con pluma | `flota` → `zgz-pluma` → `plataforma` |
 | Redes sociales | Enlaces de Facebook, Instagram, LinkedIn, etc. Si se dejan vacíos, no aparecen | `redes` |
 | Identificador de Umami (vacío) | El "Website ID" de tus estadísticas. Mientras esté vacío, no se cuentan visitas. Pasos en `GUIA.md` | `estadisticas.umamiId` |
 
@@ -82,6 +81,7 @@ Cuando esté toda la web creada, repasaremos juntos los textos y las fotos. Apun
   El nombre que se enseña como base se cambia en `src/data/empresa.json`, en `zonaBase`.
 - **Historia:** fundador José Luis Aisa (1970) y paso al transporte de maquinaria en 2017.
 - **Razón social:** Talleres Aisa, S.L.
+- **Plataforma del camión con pluma:** 6,5 m de largo × 2,5 m de ancho.
 - **Plataforma del camión de 2 ejes:** 7,30 m de largo × 2,5 m de ancho.
 - **Carga útil de los tráileres:** 30 t, con semirremolque de 3 ejes (Zaragoza y Valencia).
 - **Alojamiento y dominio:** comprados en Hostinger para 4 años. La web se publicará ahí (fase de publicación).
