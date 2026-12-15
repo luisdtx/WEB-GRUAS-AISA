@@ -95,5 +95,5 @@ Cuando esté toda la web creada, repasaremos juntos los textos y las fotos. Apun
 - **Teléfono:** el 609 905 047 (también WhatsApp) en toda la web, para las dos delegaciones.
 - **Auxilio en carretera:** no se hace. No aparece en la web.
 - **Horario:** lunes a viernes, de 7:00 a 18:00. Sábados y domingos, cerrado.
-- **Foto del camión de Valencia:** pendiente de que me la mandes. Mientras, la página de Valencia usa una foto del camión DAF de 12 t, que es del mismo tipo. Cuando la tengas, guárdala como `src/assets/images/valencia/camion-3-ejes-plataforma-deslizante-valencia.jpg` y sustituirá a la provisional sin tocar nada más.
+- **Fotos de los camiones:** colocadas las que mandaste. He supuesto que el DAF blanco nuevo de plataforma verde es el camión de Valencia: si no es así, dímelo. Falta una foto del **camión de la pluma entero** (el Mercedes blanco); mientras tanto, su ficha enseña la pluma de cerca.
 - **Cuenta de GitHub:** ya la tienes. La usaremos en la fase 4 (panel del blog) y al publicar.

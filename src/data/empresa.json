@@ -131,7 +131,7 @@
       "uso": "La plataforma se desliza hacia atrás y baja hasta el suelo, así la máquina sube con poca pendiente y sin rampas largas.",
       "ideal": ["Miniexcavadoras y excavadoras de hasta 12 t", "Manipuladores telescópicos y plataformas elevadoras", "Tractores y maquinaria agrícola"],
       "imagen": "flota/camion-3-ejes-plataforma-deslizante-12-t",
-      "alt": "Camión portamaquinaria de 3 ejes de Grúas AISA con plataforma deslizante de 12 t de carga útil"
+      "alt": "Camión portamaquinaria de 3 ejes de Grúas AISA con plataforma deslizante de 12 t, cargado con una minicargadora de cadenas"
     },
     {
       "id": "zgz-ciudad-2-ejes",
@@ -145,8 +145,8 @@
       "plataforma": "[MEDIDAS PLATAFORMA CAMIÓN 2 EJES]",
       "uso": "Más corto y manejable: entra en el centro de Zaragoza, en calles estrechas y en zonas donde un camión grande no puede maniobrar.",
       "ideal": ["Entregas en el centro de la ciudad", "Obras en calles estrechas y cascos históricos", "Miniexcavadoras, dúmperes y rodillos"],
-      "imagen": "flota/camion-2-ejes-miniexcavadora-zaragoza",
-      "alt": "Camión de 2 ejes de Grúas AISA con plataforma deslizante transportando una miniexcavadora, ideal para el centro de Zaragoza",
+      "imagen": "flota/camion-2-ejes-carretilla-elevadora-zaragoza",
+      "alt": "Camión urbano de 2 ejes de Grúas AISA con plataforma deslizante transportando una carretilla elevadora, ideal para el centro de Zaragoza",
       "destacado": true
     },
     {
@@ -176,7 +176,7 @@
       "plataforma": "8 m de largo × 2,5 m de ancho",
       "uso": "La plataforma se desliza hacia atrás y baja hasta el suelo, así la máquina sube con poca pendiente y sin rampas largas.",
       "ideal": ["Miniexcavadoras y excavadoras de hasta 12 t", "Plataformas elevadoras y manipuladores", "Maquinaria agrícola"],
-      "imagen": "valencia/camion-3-ejes-plataforma-deslizante-valencia",
+      "imagen": "valencia/camion-daf-plataforma-deslizante-valencia",
       "alt": "Camión portamaquinaria de 3 ejes con plataforma deslizante de Grúas AISA en Valencia"
     },
     {

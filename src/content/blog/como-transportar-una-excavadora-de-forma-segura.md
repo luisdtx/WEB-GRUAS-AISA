@@ -3,8 +3,8 @@ titulo: Cómo transportar una excavadora de forma segura
 descripcion: "Peso, medidas, camión adecuado, carga y amarre: guía práctica para transportar una excavadora o miniexcavadora de forma segura y legal en España."
 fecha: 2026-11-18
 categoria: Consejos
-imagen: ../../assets/images/blog/excavadora-transporte-seguro.jpg
-imagenAlt: Excavadora de cadenas en una obra vallada, antes de cargarla en un camión portamaquinaria
+imagen: ../../assets/images/blog/excavadora-junto-camion-portamaquinaria.jpg
+imagenAlt: Excavadora de cadenas junto a un camión portamaquinaria de Grúas AISA, en un camino entre fincas, antes de cargarla
 borrador: false
 ---
 

@@ -20,9 +20,10 @@ Leyenda: ✅ foto real vuestra · 🔄 provisional de Pexels (licencia libre), h
 ## Estado actual y fotos que hay que hacer
 
 **Ninguna foto se repite dentro de una misma página.** Cada hueco tiene su propio archivo. Si cambias una foto,
-solo cambia en su sitio. Las únicas que salen en varias páginas son:
+solo cambia en su sitio. Las únicas excepciones son:
 - las fotos principales de los artículos del blog, que acompañan al artículo allí donde se enlaza;
-- la foto del DAF, que sale en la cabecera de la portada y, de forma provisional, en la ficha del camión de Valencia hasta que tengas su foto.
+- la foto del camión de Valencia, que sale en su ficha y en la línea del tiempo de Talleres Aisa (2026) hasta que tengas la de la delegación;
+- la fachada del taller, que sale dos veces en Talleres Aisa (cabecera y 1970), con dos encuadres distintos, como pediste.
 
 ### Portada (`portada/`)
 | Archivo | Estado | Qué foto hacer |
@@ -32,12 +33,13 @@ solo cambia en su sitio. Las únicas que salen en varias páginas son:
 ### Flota (`flota/`)
 | Archivo | Estado | Dónde sale | Qué foto hacer |
 |---|---|---|---|
-| `camion-3-ejes-pluma-3000-kg-zaragoza` | ✅ | Ficha del camión con pluma (Zaragoza) | Ya vale. Además, una con **la pluma desplegada levantando una carga**. |
-| `pluma-3000-kg-detalle` | ✅ | Ahora no sale en la web (la portada usa una foto genérica de una pluma desplegada) | Un primer plano de la pluma trabajando. |
-| `camion-2-ejes-miniexcavadora-zaragoza` | ✅ | Ficha del camión de 2 ejes (Zaragoza) | Ya vale. |
+| `camion-3-ejes-pluma-3000-kg-zaragoza` | ⏳ | Ficha del camión con pluma (Zaragoza) | El camión de la pluma (el Mercedes blanco) **entero, de lado**, mejor con la pluma desplegada levantando una carga. La foto de la puerta de la cabina que no te gustaba ya está quitada. |
+| `pluma-3000-kg-detalle` | ✅ | Ficha del camión con pluma (Zaragoza), mientras falte la anterior | Deja de verse sola cuando subas la del camión entero. |
+| `camion-2-ejes-carretilla-elevadora-zaragoza` | ✅ | Ficha del camión de 2 ejes (Zaragoza) | Ya vale. |
+| `camion-2-ejes-miniexcavadora-zaragoza` | ✅ | Cabecera de la página del blog | Ya vale. |
 | `camion-2-ejes-plataforma-deslizante-ciudad` | ✅ | Portada: apartado del camión urbano | Ya vale. |
 | `camion-2-ejes-frontal-zaragoza` | ✅ | Zaragoza: apartado del camión urbano | Mejor aún: el camión de 2 ejes **en una calle estrecha del centro de Zaragoza**. |
-| `camion-3-ejes-plataforma-deslizante-12-t` | ✅ | Ficha de los camiones de 12 t (Zaragoza) | Camión de 12 t con la **plataforma deslizada hasta el suelo** y una máquina subiendo. |
+| `camion-3-ejes-plataforma-deslizante-12-t` | ✅ | Ficha de los camiones de 12 t (Zaragoza) | Ya vale (el MAN verde con la minicargadora). |
 | `flota-camiones-gruas-aisa` | ✅ | Portada: apartado de la flota | Mejor aún: todos los camiones de Zaragoza juntos, en fila, delante de la nave. |
 | `cabina-man-gruas-aisa` | ✅ | Foto principal del artículo de historia | Ya vale. |
 | `trailer-portabobinas-zaragoza` | ⏳ | Ficha del tráiler (Zaragoza) | Tráiler de caja abierta con bobinas cargadas, de lado. Mientras tanto sale `servicios/trailer-transporte-mercancias`. |
@@ -46,12 +48,12 @@ solo cambia en su sitio. Las únicas que salen en varias páginas son:
 | Archivo | Estado | Dónde sale |
 |---|---|---|
 | `logo-gruas-aisa`, `logo-gruas-aisa-blanco` | ✅ | Cabecera, pie de página y datos para Google |
-| `rotulo-gruas-aisa-camion` | ✅ | Cabecera de la página Talleres Aisa |
+| `rotulo-gruas-aisa-camion` | ✅ | De reserva: solo sale en la cabecera de Talleres Aisa si falta `historia/cabecera-historia` |
 
 ### Servicios de la portada (`servicios/`)
 | Archivo | Estado | Dónde sale | Qué foto hacer |
 |---|---|---|---|
-| `camion-cargando-maquinaria-obra` | 🔄 | Portada: "Maquinaria de construcción" | Uno de vuestros camiones cargando una máquina de obra. |
+| `camion-cargando-manipulador-telescopico` | ✅ | Portada: "Maquinaria de construcción" | Ya vale (el MAN verde cargando un manipulador telescópico). |
 | `transporte-tractor-maquinaria-agricola` | 🔄 | Portada: "Maquinaria agrícola" | Un **tractor cargado** en uno de vuestros camiones, mejor en el campo. |
 | `miniexcavadora-obra-centro-ciudad` | 🔄 | Portada: "Entregas en el centro urbano" | Descarga de una máquina en una **calle del centro**, con edificios alrededor. |
 | `camion-pluma-carga-descarga` | 🔄 | Portada: "Carga y descarga con pluma" | Vuestro camión con la **pluma desplegada** levantando una carga (palés, una caseta…), con el camión entero en la foto. |
@@ -63,7 +65,7 @@ solo cambia en su sitio. Las únicas que salen en varias páginas son:
 |---|---|---|---|
 | `camion-portamaquinaria-hoces-rio-mesa-jaraba-horizontal` | ✅ | Cabecera de la página de Zaragoza | Ya vale, es una foto muy buena. |
 | `camion-portamaquinaria-hoces-rio-mesa-jaraba` | ✅ | Talleres Aisa: línea del tiempo, "Hoy" | Ya vale. |
-| `miniexcavadora-obra-zaragoza` | 🔄 | Zaragoza: servicio "Maquinaria de construcción" | Una máquina de obra cargada o descargando. |
+| `plataformas-elevadoras-camion-remolque-aragon` | ✅ | Zaragoza: servicio "Maquinaria de construcción" | Ya vale (el DAF azul con plataformas elevadoras). |
 | `tractor-sembradora-campo-aragon` | 🔄 | Zaragoza: servicio "Maquinaria agrícola" | Un tractor o un apero en vuestro camión, en el campo. |
 | `calle-estrecha-entregas-centro` | 🔄 | Zaragoza: servicio "Entregas en el centro" | El camión de 2 ejes en una calle del centro de Zaragoza. |
 | `bobina-izada-con-grua` | 🔄 | Zaragoza: servicio "Carga y descarga con pluma" | La pluma levantando una carga. |
@@ -78,18 +80,19 @@ solo cambia en su sitio. Las únicas que salen en varias páginas son:
 ### Valencia (`valencia/`)
 | Archivo | Estado | Dónde sale | Qué foto hacer |
 |---|---|---|---|
-| `camion-3-ejes-plataforma-deslizante-valencia` | ⏳ | Cabecera y ficha del camión de Valencia | El camión de 12 t de Valencia, de lado y cargado. Es la foto que más falta. Mientras tanto, la cabecera usa `excavadora-obra-comunidad-valenciana` y la ficha usa la foto del DAF. |
+| `camion-3-ejes-plataforma-deslizante-valencia` | ⏳ | Cabecera de Valencia | El camión de Valencia cargado, de lado o de tres cuartos, **en horizontal y a buena resolución** (2.400 px de ancho o más). Mientras tanto, la cabecera usa `excavadora-obra-comunidad-valenciana`. |
+| `camion-daf-plataforma-deslizante-valencia` | ✅ | Ficha del camión de Valencia y Talleres Aisa: línea del tiempo (2026) | Ya vale. He supuesto que el DAF blanco nuevo de plataforma verde es el de Valencia. |
 | `excavadora-obra-comunidad-valenciana` | 🔄 | Cabecera de Valencia (provisional) | Deja de verse sola cuando subas la foto del camión de Valencia. |
 | `trailer-portabobinas-valencia` | ⏳ | Ficha del tráiler de Valencia | El tráiler de Valencia, de lado y a ser posible con bobinas. Mientras tanto se ve `trailer-carretera-valencia`. |
 | `trailer-carretera-valencia` | 🔄 | Ficha del tráiler de Valencia (provisional) | Deja de verse sola cuando subas la del tráiler. |
-| `obra-urbana-excavadora-valencia` | 🔄 | Valencia: servicio "Maquinaria de construcción" | Una máquina cargada en el camión de Valencia. |
+| `camion-rodillos-plataforma-valencia` | ✅ | Valencia: servicio "Maquinaria de construcción" | Ya vale (el DAF blanco con dos rodillos). He difuminado el logotipo de la cisterna de otra empresa que salía al fondo. |
 | `tractor-campo-valencia` | 🔄 | Valencia: servicio "Maquinaria agrícola" | Un tractor o un atomizador cargado, mejor entre naranjos. |
 | `puerto-contenedores-mercancias` | 🔄 | Valencia: servicio "Mercancías y bobinas" | El tráiler en el puerto o el polígono de Sagunto. |
 | `cosechadora-aerogeneradores-ruta-aragon` | 🔄 | Valencia: servicio "Rutas entre Valencia y Aragón" | Un camión vuestro en la A-23. |
 | `calle-centro-valencia-miguelete` | 🔄 | Valencia: apartado "Una delegación nueva" | El camión de Valencia en Canet d'en Berenguer o en Valencia, con algo que se reconozca. |
 | `ciudad-artes-ciencias-valencia` | 🔄 | Portada: tarjeta de la delegación de Valencia | La delegación o el camión en Valencia. |
 | `ayuntamiento-valencia-torre-reloj` | 🔄 | Talleres Aisa: tarjeta de la delegación de Valencia | Otra foto de Valencia distinta de la anterior. |
-| `delegacion-puerto-de-sagunto` | ⏳ | Talleres Aisa: línea del tiempo (2026) | Exterior de la delegación. Sirve también para Google Business. |
+| `delegacion-puerto-de-sagunto` | ⏳ | Talleres Aisa: línea del tiempo (2026) | Exterior de la delegación de Canet d'en Berenguer. Sirve también para Google Business. Mientras falte, sale el camión de Valencia. |
 
 ### Historia: Talleres Aisa (`historia/`)
 Estas fotos van en la página **Talleres Aisa** (`/talleres-aisa-historia`).
@@ -97,10 +100,11 @@ Estas fotos van en la página **Talleres Aisa** (`/talleres-aisa-historia`).
 | Archivo | Estado | Qué foto hacer | Dónde sale |
 |---|---|---|---|
 | `rotulando-camion-gruas-aisa` | ✅ | Ya vale. | Portada: apartado de la historia |
-| `cabecera-historia` | opcional | Si prefieres otra foto para la cabecera (por ejemplo una antigua del taller), guárdala con este nombre y sustituirá a `marca/rotulo-gruas-aisa-camion`. | Cabecera de la página |
-| `talleres-aisa-1970` | ⏳ | **Foto antigua** del taller. Escanéala a 600 ppp o hazle una foto de frente, con buena luz y sin reflejos. | Línea del tiempo: 1970. Hasta que la tengas se ve el recuadro "Foto pendiente". |
+| `cabecera-historia` | ✅ | Ya vale: la fachada del taller con el rótulo. | Cabecera de la página |
+| `talleres-aisa-1970` | ✅ | Ahora es la puerta del taller, foto actual. Si encuentras una **foto antigua** del taller, guárdala con este nombre y la sustituirá. Escanéala a 600 ppp o hazle una foto de frente, con buena luz y sin reflejos. | Línea del tiempo: 1970 |
 | `venta-coches-talleres-aisa` | opcional | Cualquier foto antigua de la época de chapa, pintura y venta de coches. | Línea del tiempo: "Con los años". Si no está, ese punto sale sin foto. |
-| `primer-camion-gruas-aisa` | opcional | El primer camión portamaquinaria que tuvisteis. | Línea del tiempo: "Nace Grúas AISA". Si no está, sale sin foto. |
+| `primer-camion-gruas-aisa` | opcional | El primer camión portamaquinaria que tuvisteis. | Línea del tiempo: "Nace Grúas AISA". Mientras falte, sale `camion-portamaquinaria-plataforma-vacia`. |
+| `camion-portamaquinaria-plataforma-vacia` | ✅ | Ya vale (el DAF azul con la plataforma vacía). | Línea del tiempo: "Nace Grúas AISA" (2017) |
 | `equipo-gruas-aisa` | ⏳ | Foto del equipo actual delante de los camiones. | Se usará más adelante (portada o contacto). |
 
 **Álbum de fotos antiguas (`historia/album/`).** Deja en esa carpeta todas las fotos antiguas que quieras
@@ -117,13 +121,13 @@ Mientras la carpeta esté vacía, la galería no se muestra. Dentro tienes un `L
 ### Blog (`blog/`)
 | Archivo | Estado | Dónde sale | Qué foto hacer |
 |---|---|---|---|
-| `excavadora-transporte-seguro` | 🔄 | Foto principal: "Cómo transportar una excavadora" | Una excavadora **bien sujeta** en la plataforma: cadenas, tensores y calzos a la vista. |
+| `excavadora-junto-camion-portamaquinaria` | ✅ | Foto principal: "Cómo transportar una excavadora" | Ya vale (la excavadora LiuGong junto a vuestro camión). |
 | `maquina-subiendo-camion-rampas` | 🔄 | Dentro del mismo artículo | Una máquina subiendo a vuestra plataforma deslizante. |
 | `obras-calle-maquinaria-ciudad` | 🔄 | Foto principal: "Transporte de maquinaria en el centro de Zaragoza" | Una descarga real en una calle del centro. |
 | `calle-estrecha-casco-antiguo` | 🔄 | Dentro del mismo artículo | Una calle estrecha de Zaragoza donde hayáis entregado. |
 | `camion-taller-herramientas` | 🔄 | Dentro del artículo de historia | Uno de vuestros camiones en el taller de La Almunia. |
 
-La foto principal del artículo de historia ya es vuestra (`flota/cabina-man-gruas-aisa`). Las fotos de los
+Las fotos principales de los artículos de historia y de la excavadora ya son vuestras. Las fotos de los
 artículos se pueden cambiar también desde el panel del blog.
 
 **Fotos para artículos nuevos:** se suben desde el panel del blog (mira `GUIA.md`) y se guardan solas en esta
@@ -134,7 +138,7 @@ Esta foto va en la página **Contacto** (`/contacto`), junto al formulario.
 
 | Archivo | Estado | Qué foto hacer |
 |---|---|---|
-| `casco-obra-presupuesto-transporte` | 🔄 | Alguien de vuestro equipo hablando por teléfono junto a un camión, en vertical o en horizontal. Es la foto de "¿Lo hablamos por teléfono?". |
+| `persona-hablando-telefono-presupuesto` | 🔄 | Alguien de vuestro equipo hablando por teléfono, en la oficina o junto a un camión. Es la foto de "¿Lo hablamos por teléfono?". |
 
 Si más adelante quieres una foto de la **nave de La Almunia por fuera** (`contacto/nave-la-almunia-exterior`), sirve
 para que el cliente reconozca el sitio al llegar. Dímelo y la colocamos junto al mapa.
@@ -158,14 +162,11 @@ cambiarlas por fotos vuestras: es lo que más confianza da al cliente.
 - Tractor en viñedo: https://www.pexels.com/photo/landscape-photography-of-a-tractor-in-an-agricultural-field-2988355/
 - Tráiler en carretera: https://www.pexels.com/photo/truck-traveling-through-desert-in-saudi-arabia-30484147/
 - Miniexcavadora en obra urbana: https://www.pexels.com/photo/compact-excavator-at-urban-construction-site-38245846/
-- Excavadora en obra: https://www.pexels.com/photo/excavator-at-construction-site-20296265/
 - Mecánico en taller de camiones: https://www.pexels.com/photo/mechanic-standing-and-looking-at-a-truck-in-the-garage-7564857/
 - Plaza del Pilar, Zaragoza: https://www.pexels.com/photo/historic-public-square-in-zaragoza-spain-34271804/
 - Calle del centro de Valencia con el Miguelete: https://www.pexels.com/photo/valencia-city-street-with-cathedral-bell-tower-34618871/
-- Retrocargadora en obra: https://www.pexels.com/photo/yellow-backhoe-loader-at-construction-site-40530437/
 - Camión con pluma articulada: https://www.pexels.com/photo/articulated-boom-truck-with-ace-loader-crane-29480553/
 - Camión en autovía: https://www.pexels.com/photo/a-truck-on-an-expressway-15595843/
-- Miniexcavadora: https://www.pexels.com/photo/a-person-using-a-mini-excavator-14846286/
 - Tractor con sembradora: https://www.pexels.com/photo/tractor-plowing-field-on-a-sunny-day-40610762/
 - Calle estrecha (Madrid): https://www.pexels.com/photo/charming-old-town-street-in-madrid-spain-30875644/
 - Bobina izada con grúa: https://www.pexels.com/photo/close-up-of-a-roll-of-aluminum-in-a-factory-8940223/
@@ -174,7 +175,6 @@ cambiarlas por fotos vuestras: es lo que más confianza da al cliente.
 - Calle estrecha (Sevilla): https://www.pexels.com/photo/charming-narrow-street-in-seville-spain-41309906/
 - Cúpula de iglesia en Zaragoza: https://www.pexels.com/photo/dome-of-church-in-saragossa-in-spain-18183311/
 - Basílica del Pilar de noche: https://www.pexels.com/photo/cathedral-basilica-of-our-lady-of-the-pillar-in-zaragoza-20709233/
-- Obra urbana con excavadora: https://www.pexels.com/photo/construction-site-with-excavators-and-workers-32858871/
 - Tractor en el campo: https://www.pexels.com/photo/agricultural-tractor-plowing-green-field-6020273/
 - Puerto con contenedores: https://www.pexels.com/photo/a-port-with-shipping-containers-and-cranes-13025947/
 - Cosechadora y aerogeneradores: https://www.pexels.com/photo/machine-harvesting-and-wind-turbine-under-white-clouds-and-blue-sky-6117551/
@@ -187,4 +187,4 @@ cambiarlas por fotos vuestras: es lo que más confianza da al cliente.
 - Máquina subida a un camión: https://www.pexels.com/photo/excavator-loaded-on-truck-10893500/
 - Camión en un taller: https://www.pexels.com/photo/mechanical-hand-tools-in-a-garage-7019368/
 - Herramientas de taller: https://www.pexels.com/photo/mechanic-organizing-engine-components-in-workshop-29181493/
-- Casco de obra sobre una mesa: https://www.pexels.com/photo/orange-hardhat-on-the-table-5583614/
+- Persona hablando por teléfono en su oficina: https://www.pexels.com/photo/businessman-on-phone-in-modern-office-setting-39219387/

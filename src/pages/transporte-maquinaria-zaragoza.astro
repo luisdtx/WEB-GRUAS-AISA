@@ -29,6 +29,10 @@ const trailers = flota.filter((v) => v.tipo === 'trailer').reduce((n, v) => n + 
 const fotoPrincipal = 'zaragoza/camion-portamaquinaria-hoces-rio-mesa-jaraba-horizontal';
 // Fotos provisionales mientras falte la foto propia de un vehículo
 const fotosAlternativas: Record<string, { src: string; alt: string }> = {
+  'zgz-pluma': {
+    src: 'flota/pluma-3000-kg-detalle',
+    alt: 'Pluma de 3.000 kg plegada tras la cabina del camión portamaquinaria de 3 ejes de Grúas AISA en Zaragoza',
+  },
   'zgz-trailer': {
     src: 'servicios/trailer-transporte-mercancias',
     alt: 'Tráiler para transporte de mercancías en carretera',
@@ -45,8 +49,8 @@ const servicios = [
     titulo: 'Maquinaria de construcción',
     texto:
       'Excavadoras y miniexcavadoras, manipuladores telescópicos, plataformas elevadoras, dúmperes, rodillos y carretillas. Para alquiladores, concesionarios y constructoras.',
-    imagen: 'zaragoza/miniexcavadora-obra-zaragoza',
-    alt: 'Miniexcavadora trabajando en una obra, uno de los tipos de maquinaria de construcción que transportamos en Zaragoza',
+    imagen: 'zaragoza/plataformas-elevadoras-camion-remolque-aragon',
+    alt: 'Camión de Grúas AISA con remolque cargado de plataformas elevadoras, junto a una subestación eléctrica en Aragón',
   },
   {
     icono: 'Tractor',

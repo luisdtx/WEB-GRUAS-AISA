@@ -51,7 +51,7 @@ const hitos: Hito[] = [
     texto: `${h.fundador} abre en ${zgz.localidad} un taller de chapa y pintura. Golpes, arañazos y coches que salían como nuevos, para los vecinos de La Almunia y de toda la comarca de Valdejalón.`,
     foto: {
       src: 'historia/talleres-aisa-1970',
-      alt: `${h.nombreOriginal} en sus primeros años, en ${zgz.localidad} (Zaragoza)`,
+      alt: `Puerta de ${h.nombreOriginal} en ${zgz.localidad} (Zaragoza), el taller que abrió en ${h.anoFundacion}`,
       obligatoria: true,
     },
   },
@@ -72,8 +72,10 @@ const hitos: Hito[] = [
     texto:
       'Damos el salto al transporte de maquinaria con nuestros propios camiones portamaquinaria. El taller cambia de papel: deja de trabajar para fuera y se dedica a cuidar de nuestra flota.',
     foto: {
-      src: 'historia/primer-camion-gruas-aisa',
-      alt: `Primer camión portamaquinaria de ${empresa.nombre}`,
+      src: ['historia/primer-camion-gruas-aisa', 'historia/camion-portamaquinaria-plataforma-vacia'],
+      alt: buscarImagen('historia/primer-camion-gruas-aisa')
+        ? `Primer camión portamaquinaria de ${empresa.nombre}`
+        : `Camión portamaquinaria de 3 ejes de ${empresa.nombre} con la plataforma deslizante vacía`,
     },
   },
   {
@@ -83,8 +85,10 @@ const hitos: Hito[] = [
     texto: `Abrimos delegación en ${vlc.localidad}, junto a la A-23 que une Valencia con Aragón, con un camión portamaquinaria y un tráiler.`,
     enlace: { texto: 'Transporte de maquinaria en Valencia', href: vlc.url },
     foto: {
-      src: ['valencia/delegacion-puerto-de-sagunto', 'valencia/camion-3-ejes-plataforma-deslizante-valencia'],
-      alt: `Delegación de ${vlc.nombre} en ${vlc.localidad}`,
+      src: ['valencia/delegacion-puerto-de-sagunto', 'valencia/camion-daf-plataforma-deslizante-valencia'],
+      alt: buscarImagen('valencia/delegacion-puerto-de-sagunto')
+        ? `Delegación de ${vlc.nombre} en ${vlc.localidad}`
+        : `Camión portamaquinaria de ${vlc.nombre}`,
     },
   },
   {
@@ -165,7 +169,7 @@ const preguntas = [
   titulo={titulo}
   descripcion={`De taller de chapa y pintura en La Almunia de Doña Godina (${h.anoFundacion}) a transporte de maquinaria en Zaragoza y Valencia. Empresa familiar con taller propio.`}
   imagen={['historia/cabecera-historia', 'marca/rotulo-gruas-aisa-camion']}
-  imagenAlt={`Logotipo de ${empresa.nombre} en la cabina de uno de nuestros camiones`}
+  imagenAlt={`Fachada de ${h.nombreOriginal} en ${zgz.localidad}, con el rótulo del taller sobre la puerta`}
   schema={schema}
 >
   <Portada
@@ -173,8 +177,8 @@ const preguntas = [
     titulo={`${h.nombreOriginal}: más de 50 años en La Almunia`}
     texto={`Empezamos en ${h.anoFundacion} como taller de chapa y pintura en La Almunia de Doña Godina. Hoy transportamos maquinaria en Aragón y la Comunidad Valenciana, y el taller sigue con nosotros, cuidando de nuestros camiones.`}
     imagen={['historia/cabecera-historia', 'marca/rotulo-gruas-aisa-camion']}
-    alt={`Logotipo de ${empresa.nombre} en la cabina amarilla de uno de los camiones de la flota`}
-    posicion="center 55%"
+    alt={`Fachada de ${h.nombreOriginal} en ${zgz.localidad}, con el rótulo del taller sobre la puerta`}
+    posicion="center 35%"
     datos={[
       { icono: 'History', texto: `Desde ${h.anoFundacion}` },
       { icono: 'Users', texto: 'Empresa familiar' },
