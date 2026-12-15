@@ -306,7 +306,7 @@ añadirlo al aviso de cookies y a la política de cookies, y volver a preguntar 
 
 Así queda montado:
 
-- **GitHub** (`luisdtx/web-gruas-aisa`) guarda la web. Cada vez que cambia algo (un artículo nuevo desde el panel, un
+- **GitHub** (`luisdtx/WEB-GRUAS-AISA`) guarda la web. Cada vez que cambia algo (un artículo nuevo desde el panel, un
   dato en `empresa.json`…), GitHub construye la web y la sube sola a Hostinger por FTP en unos 2 minutos.
 - **Hostinger** sirve la web en **https://gruasaisa.es** y envía los emails del formulario.
 - Las **contraseñas y claves** van en dos archivos que solo existen en Hostinger, en la carpeta de encima de
@@ -376,7 +376,7 @@ gruasaisa.es/              ← carpeta de encima
 
 ### Paso 5. Darle a GitHub los datos del FTP
 
-1. Entra en **https://github.com/luisdtx/web-gruas-aisa** → **Settings** → **Secrets and variables** → **Actions**.
+1. Entra en **https://github.com/luisdtx/WEB-GRUAS-AISA** → **Settings** → **Secrets and variables** → **Actions**.
 2. En la pestaña **Secrets**, pulsa **"New repository secret"** tres veces:
 
    | Name | Secret |

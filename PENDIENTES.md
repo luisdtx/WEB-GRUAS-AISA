@@ -85,7 +85,7 @@ Cuando esté toda la web creada, repasaremos juntos los textos y las fotos. Apun
 - **Plataforma del camión de 2 ejes:** 7,30 m de largo × 2,5 m de ancho.
 - **Carga útil de los tráileres:** 30 t, con semirremolque de 3 ejes (Zaragoza y Valencia).
 - **Alojamiento y dominio:** comprados en Hostinger para 4 años. La web se publicará ahí (fase de publicación).
-- **GitHub:** la web está guardada en tu repositorio `luisdtx/web-gruas-aisa`. El panel del blog ya apunta ahí.
+- **GitHub:** la web está guardada en tu repositorio `luisdtx/WEB-GRUAS-AISA`. El panel del blog ya apunta ahí.
 - **Portada (tus comentarios en la vista previa):** reescritas la frase de debajo del titular y las de las tarjetas de
   Zaragoza y Valencia (sin la A-23). El dato "Viajes a todo Aragón" ahora dice "Viajes a todo Aragón y Comunidad
   Valenciana". En "Maquinaria de construcción" he quitado las miniexcavadoras y la frase de alquiladores,
