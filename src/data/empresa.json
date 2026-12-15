@@ -33,10 +33,10 @@
   },
   "email": "luis.angel.aisa.ordonez@gmail.com",
   "horario": {
-    "texto": "Lunes a viernes, de 7:00 a 18:00",
+    "texto": "Lunes a viernes, de 7:30 a 18:00",
     "cerrado": "Sábados y domingos cerrado",
     "dias": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-    "abre": "07:00",
+    "abre": "07:30",
     "cierra": "18:00"
   },
   "redes": {

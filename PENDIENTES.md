@@ -44,7 +44,7 @@ npm run pendientes
 
 - **Página de contacto (nuevo en la fase 5):**
   - Junto al peso de la máquina pone "Nuestros camiones llevan hasta 12 t. Si no lo sabes, elige «No lo sé»".
-  - Después de enviar el formulario dice "Te llamaremos o te escribiremos lo antes posible, de lunes a viernes de 7:00 a 18:00", y ofrece llamar si es urgente.
+  - Después de enviar el formulario dice "Te llamaremos o te escribiremos lo antes posible, de lunes a viernes de 7:30 a 18:00", y ofrece llamar si es urgente.
 
 - **Páginas legales (nuevo en la fase 6):** el aviso legal, la política de privacidad y la de cookies son plantillas
   con tus datos. Conviene que tu gestoría o asesor les eche un vistazo antes de publicar la web. He supuesto:
@@ -99,6 +99,6 @@ Cuando esté toda la web creada, repasaremos juntos los textos y las fotos. Apun
 
 - **Teléfono:** el 609 905 047 (también WhatsApp) en toda la web, para las dos delegaciones.
 - **Auxilio en carretera:** no se hace. No aparece en la web.
-- **Horario:** lunes a viernes, de 7:00 a 18:00. Sábados y domingos, cerrado. Dijiste que empezáis a trabajar a las 7:30: ¿cambio el horario de toda la web a "de 7:30 a 18:00"?
+- **Horario:** lunes a viernes, de 7:30 a 18:00. Sábados y domingos, cerrado. Ponlo igual en las fichas de Google Business.
 - **Fotos de los camiones:** colocadas las que mandaste. He supuesto que el DAF blanco nuevo de plataforma verde es el camión de Valencia: si no es así, dímelo. Falta una foto del **camión de la pluma entero** (el Mercedes blanco); mientras tanto, su ficha enseña la pluma de cerca.
 - **Cuenta de GitHub:** ya la tienes. La usaremos en la fase 4 (panel del blog) y al publicar.
