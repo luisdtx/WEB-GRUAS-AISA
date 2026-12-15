@@ -20,7 +20,7 @@ npm run pendientes
 | `[DATOS REGISTRO MERCANTIL]` | Si sois sociedad (S.L.): "Registro Mercantil de Zaragoza, tomo …, folio …, hoja …". Si sois autónomos, déjalo vacío (`""`) y esa línea desaparece del aviso legal | `registroMercantil` |
 | `[DOMINIO]` | El dominio que has comprado en Hostinger (por ejemplo gruasaisa.es): dime cuál es | `web.dominio` y `web.url` (ahora pone `https://www.dominio-pendiente.es`) |
 | `[MEDIDAS PLATAFORMA CAMIÓN CON PLUMA]` | Largo × ancho de la caja del camión con pluma | `flota` → `zgz-pluma` → `plataforma` |
-| `[MEDIDAS PLATAFORMA CAMIÓN 2 EJES]` | Largo × ancho de la plataforma del camión urbano | `flota` → `zgz-ciudad-2-ejes` → `plataforma` |
+| `[ANCHO]` | Ancho de la plataforma del camión urbano (el largo ya está: 7,30 m) | `flota` → `zgz-ciudad-2-ejes` → `plataforma` |
 | `[CARGA ÚTIL TRÁILER]` | Carga útil de los tráileres de Zaragoza y Valencia | `flota` → `zgz-trailer` y `vlc-trailer` → `cargaUtil` |
 | Redes sociales | Enlaces de Facebook, Instagram, LinkedIn, etc. Si se dejan vacíos, no aparecen | `redes` |
 | Identificador de Umami (vacío) | El "Website ID" de tus estadísticas. Mientras esté vacío, no se cuentan visitas. Pasos en `GUIA.md` | `estadisticas.umamiId` |
