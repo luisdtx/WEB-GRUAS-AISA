@@ -15,9 +15,7 @@ npm run pendientes
 
 | Marcador | Qué hay que poner | Dónde se cambia (`src/data/empresa.json`) |
 |---|---|---|
-| `[CALLE Y NÚMERO LA ALMUNIA]` | Calle y número de la nave/taller de La Almunia | `delegaciones.zaragoza.direccion` |
 | `[CALLE Y NÚMERO PUERTO DE SAGUNTO]` | Calle y número de la delegación de Valencia | `delegaciones.valencia.direccion` |
-| `[RAZÓN SOCIAL]` | Nombre legal de la empresa (por ejemplo "Grúas Aisa, S.L."). Sale en el pie, el aviso legal, la privacidad y el formulario | `razonSocial` |
 | `[CIF]` | CIF o NIF. Sale en el aviso legal y la privacidad | `cif` |
 | `[DOMICILIO SOCIAL]` | Domicilio fiscal que figura en el registro. Sale en el aviso legal y la privacidad (es la dirección para ejercer los derechos de protección de datos) | `domicilioSocial` |
 | `[DATOS REGISTRO MERCANTIL]` | Si sois sociedad (S.L.): "Registro Mercantil de Zaragoza, tomo …, folio …, hoja …". Si sois autónomos, déjalo vacío (`""`) y esa línea desaparece del aviso legal | `registroMercantil` |
@@ -80,6 +78,8 @@ Cuando esté toda la web creada, repasaremos juntos los textos y las fotos. Apun
 - **Email:** luis.angel.aisa.ordonez@gmail.com, para las dos delegaciones. Es también donde llegan los presupuestos
   del formulario. Si más adelante creas un email de tu dominio en Hostinger (por ejemplo info@tudominio.es), se
   cambia en `src/data/empresa.json`.
+- **Dirección de La Almunia:** Avenida de Zaragoza, 15, 50100 La Almunia de Doña Godina (Zaragoza). Escríbela igual
+  en tu ficha de Google Business, para que Google vea los mismos datos en los dos sitios.
 - **Alojamiento y dominio:** comprados en Hostinger para 4 años. La web se publicará ahí (fase de publicación).
 - **GitHub:** la web está guardada en tu repositorio `luisdtx/web-gruas-aisa`. El panel del blog ya apunta ahí.
 - **Portada (tus comentarios en la vista previa):** reescritas la frase de debajo del titular y las de las tarjetas de
