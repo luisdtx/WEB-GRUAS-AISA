@@ -24,7 +24,7 @@ El oficio de taller sigue presente en cada camión. Saber cómo está hecho un v
 
 ![Camión en un taller mecánico junto a la caja de herramientas](../../assets/images/blog/camion-taller-herramientas.jpg)
 
-## Hoy: transporte de maquinaria en Zaragoza, Aragón y Valencia
+## Hoy: transporte de maquinaria en Zaragoza y Valencia
 
 Hoy nos dedicamos a transportar **todo tipo de maquinaria**: excavadoras, miniexcavadoras, plataformas elevadoras, manipuladores telescópicos, dúmperes, tractores y aperos. También hacemos **transporte de mercancías con tráiler**.
 

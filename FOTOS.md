@@ -88,7 +88,7 @@ solo cambia en su sitio. Las únicas que salen en varias páginas son:
 | `cosechadora-aerogeneradores-ruta-aragon` | 🔄 | Valencia: servicio "Rutas entre Valencia y Aragón" | Un camión vuestro en la A-23. |
 | `calle-centro-valencia-miguelete` | 🔄 | Valencia: apartado "Una delegación nueva" | El camión de Valencia en Canet d'en Berenguer o en Valencia, con algo que se reconozca. |
 | `ciudad-artes-ciencias-valencia` | 🔄 | Portada: tarjeta de la delegación de Valencia | La delegación o el camión en Valencia. |
-| `naranjo-calle-valencia` | 🔄 | Talleres Aisa: tarjeta de la delegación de Valencia | Otra foto de Valencia distinta de la anterior. |
+| `ayuntamiento-valencia-torre-reloj` | 🔄 | Talleres Aisa: tarjeta de la delegación de Valencia | Otra foto de Valencia distinta de la anterior. |
 | `delegacion-puerto-de-sagunto` | ⏳ | Talleres Aisa: línea del tiempo (2026) | Exterior de la delegación. Sirve también para Google Business. |
 
 ### Historia: Talleres Aisa (`historia/`)
@@ -134,7 +134,7 @@ Esta foto va en la página **Contacto** (`/contacto`), junto al formulario.
 
 | Archivo | Estado | Qué foto hacer |
 |---|---|---|
-| `encargado-obra-llamando-telefono` | 🔄 | Alguien de vuestro equipo hablando por teléfono junto a un camión, en vertical o en horizontal. Es la foto de "¿Lo hablamos por teléfono?". |
+| `casco-obra-presupuesto-transporte` | 🔄 | Alguien de vuestro equipo hablando por teléfono junto a un camión, en vertical o en horizontal. Es la foto de "¿Lo hablamos por teléfono?". |
 
 Si más adelante quieres una foto de la **nave de La Almunia por fuera** (`contacto/nave-la-almunia-exterior`), sirve
 para que el cliente reconozca el sitio al llegar. Dímelo y la colocamos junto al mapa.
@@ -181,10 +181,10 @@ cambiarlas por fotos vuestras: es lo que más confianza da al cliente.
 - Excavadora en obra entre palmeras: https://www.pexels.com/photo/yellow-excavator-on-construction-site-in-countryside-36102634/
 - Ciudad de las Artes y las Ciencias: https://www.pexels.com/photo/city-of-arts-and-sciences-in-valencia-14836668/
 - Tráiler al atardecer: https://www.pexels.com/photo/a-trailer-truck-on-the-road-5410923/
-- Naranjo en Valencia: https://www.pexels.com/photo/orange-fruit-2683370/
+- Torre del reloj del Ayuntamiento de Valencia: https://www.pexels.com/photo/neoclassical-town-hall-of-valencia-18235758/
 - Obras en una calle: https://www.pexels.com/photo/road-construction-machinery-in-urban-setting-34338597/
 - Calle estrecha (Toledo): https://www.pexels.com/photo/charming-narrow-street-in-toledo-spain-29433899/
 - Máquina subida a un camión: https://www.pexels.com/photo/excavator-loaded-on-truck-10893500/
 - Camión en un taller: https://www.pexels.com/photo/mechanical-hand-tools-in-a-garage-7019368/
 - Herramientas de taller: https://www.pexels.com/photo/mechanic-organizing-engine-components-in-workshop-29181493/
-- Encargado de obra al teléfono: https://www.pexels.com/photo/smiling-construction-worker-talking-on-phone-outdoors-34670920/
+- Casco de obra sobre una mesa: https://www.pexels.com/photo/orange-hardhat-on-the-table-5583614/
