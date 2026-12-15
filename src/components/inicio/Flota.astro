@@ -76,7 +76,7 @@ const grupos = (['zaragoza', 'valencia'] as const).map((id) => ({
                     <span>
                       <span class="font-semibold text-white">{v.nombre}</span>
                       <span class="block text-sm text-azul-200">
-                        {[v.ejes ? `${v.ejes} ejes` : null, v.cargaUtil.startsWith('[') ? null : `${v.cargaUtil} de carga útil`, v.pluma || null, v.tipo === 'trailer' ? 'Mercancías' : null]
+                        {[v.ejes ? (v.tipo === 'trailer' ? `Semirremolque de ${v.ejes} ejes` : `${v.ejes} ejes`) : null, v.cargaUtil.startsWith('[') ? null : `${v.cargaUtil} de carga útil`, v.pluma || null, v.tipo === 'trailer' ? 'Mercancías' : null]
                           .filter(Boolean)
                           .join(' · ')}
                       </span>

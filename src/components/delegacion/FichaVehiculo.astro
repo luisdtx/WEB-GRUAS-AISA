@@ -18,7 +18,7 @@ const { v, fotoAlternativa, altAlternativa } = Astro.props;
 const esTrailer = v.tipo === 'trailer';
 const datos = [
   { icono: 'Truck', etiqueta: 'Tipo', valor: esTrailer ? 'Tráiler (semirremolque)' : 'Camión rígido' },
-  { icono: 'CircleDot', etiqueta: 'Ejes', valor: v.ejes ? `${v.ejes} ejes` : '' },
+  { icono: 'CircleDot', etiqueta: 'Ejes', valor: v.ejes ? (esTrailer ? `${v.ejes} en el semirremolque` : `${v.ejes} ejes`) : '' },
   { icono: 'Weight', etiqueta: 'Carga útil', valor: v.cargaUtil },
   { icono: 'Ruler', etiqueta: esTrailer ? 'Caja' : 'Plataforma', valor: v.plataforma },
   { icono: 'Forklift', etiqueta: 'Pluma', valor: v.pluma ? v.pluma.replace('Pluma de ', '') : '' },

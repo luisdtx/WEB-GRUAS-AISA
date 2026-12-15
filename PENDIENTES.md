@@ -20,7 +20,6 @@ npm run pendientes
 | `[DATOS REGISTRO MERCANTIL]` | Si sois sociedad (S.L.): "Registro Mercantil de Zaragoza, tomo …, folio …, hoja …". Si sois autónomos, déjalo vacío (`""`) y esa línea desaparece del aviso legal | `registroMercantil` |
 | `[DOMINIO]` | El dominio que has comprado en Hostinger (por ejemplo gruasaisa.es): dime cuál es | `web.dominio` y `web.url` (ahora pone `https://www.dominio-pendiente.es`) |
 | `[MEDIDAS PLATAFORMA CAMIÓN CON PLUMA]` | Largo × ancho de la caja del camión con pluma | `flota` → `zgz-pluma` → `plataforma` |
-| `[CARGA ÚTIL TRÁILER]` | Carga útil de los tráileres de Zaragoza y Valencia | `flota` → `zgz-trailer` y `vlc-trailer` → `cargaUtil` |
 | Redes sociales | Enlaces de Facebook, Instagram, LinkedIn, etc. Si se dejan vacíos, no aparecen | `redes` |
 | Identificador de Umami (vacío) | El "Website ID" de tus estadísticas. Mientras esté vacío, no se cuentan visitas. Pasos en `GUIA.md` | `estadisticas.umamiId` |
 
@@ -84,6 +83,10 @@ Cuando esté toda la web creada, repasaremos juntos los textos y las fotos. Apun
 - **Historia:** fundador José Luis Aisa (1970) y paso al transporte de maquinaria en 2017.
 - **Razón social:** Talleres Aisa, S.L.
 - **Plataforma del camión de 2 ejes:** 7,30 m de largo × 2,5 m de ancho.
+- **Carga útil de los tráileres:** pongo 25 t, semirremolque de 3 ejes. Es lo que cabe con seguridad en un conjunto
+  de 40 t (cabeza tractora de unas 8 t + semirremolque de unas 7 t). Desde julio de 2025 en España se permiten 44 t
+  en conjuntos de 5 ejes, si la tarjeta ITV de la cabeza y del semirremolque lo admite (masa máxima técnica de 44 t).
+  En ese caso la carga útil sube a unas 28–29 t. Mira las tarjetas ITV y dime si lo subo.
 - **Alojamiento y dominio:** comprados en Hostinger para 4 años. La web se publicará ahí (fase de publicación).
 - **GitHub:** la web está guardada en tu repositorio `luisdtx/web-gruas-aisa`. El panel del blog ya apunta ahí.
 - **Portada (tus comentarios en la vista previa):** reescritas la frase de debajo del titular y las de las tarjetas de
