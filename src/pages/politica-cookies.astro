@@ -1,0 +1,158 @@
+---
+// Política de cookies (art. 22.2 de la LSSI-CE y guía de cookies de la AEPD).
+// Si añades a la web algo que use cookies (un vídeo de YouTube, un píxel de publicidad…), hay que añadirlo aquí,
+// en el aviso de cookies (src/components/AvisoCookies.astro) y subir la versión en src/lib/consentimiento.ts.
+import PaginaLegal from '../components/legal/PaginaLegal.astro';
+import Icono from '../components/Icono.astro';
+import EstadoEstadisticas from '../components/EstadoEstadisticas.astro';
+import empresa from '../data/empresa.json';
+import { diasConsentimientoCookies } from '../data/legal';
+
+const mesesConsentimiento = Math.round(diasConsentimientoCookies / 30.4);
+
+const apartados = [
+  { id: 'que-son', titulo: 'Qué son las cookies' },
+  { id: 'tu-eleccion', titulo: 'Tu elección' },
+  { id: 'cuales', titulo: 'Qué usa esta web' },
+  { id: 'mapas', titulo: 'Mapas de Google' },
+  { id: 'estadisticas', titulo: 'Estadísticas sin cookies' },
+  { id: 'navegador', titulo: 'Borrarlas en tu navegador' },
+];
+---
+
+<PaginaLegal
+  titulo="Política de cookies | Grúas AISA"
+  descripcion="Qué cookies usa la web de Grúas AISA: solo las de los mapas de Google, con tu permiso. Las estadísticas de visitas no usan cookies."
+  h1="Política de cookies"
+  migas="Política de cookies"
+  entradilla="Esta web casi no usa cookies: solo las de los mapas de Google, y únicamente si das permiso."
+  apartados={apartados}
+>
+  <p class="resumen-legal">
+    <strong>En resumen:</strong> no usamos cookies de publicidad ni de seguimiento. Solo te pedimos permiso para los
+    mapas de Google, que instalan cookies de Google. Las estadísticas de visitas no usan cookies y son anónimas.
+  </p>
+
+  <h2 id="que-son">Qué son las cookies</h2>
+  <p>
+    Son pequeños archivos que una web guarda en tu navegador para recordar algo, por ejemplo tus preferencias. Hay otras
+    formas parecidas de guardar información en el navegador (el «almacenamiento local»); en esta página las tratamos
+    igual que las cookies.
+  </p>
+
+  <h2 id="tu-eleccion">Tu elección</h2>
+  <p>
+    La primera vez que entras te preguntamos si aceptas las cookies de los mapas. Recordamos tu respuesta durante{' '}
+    {mesesConsentimiento} meses y después volvemos a preguntarte. Puedes cambiarla cuando quieras desde aquí o con el
+    enlace «Configurar cookies» del pie de cada página.
+  </p>
+  <div class="no-prosa mb-6 rounded-lg bg-acero-50 p-5 ring-1 ring-acero-200">
+    <p class="flex items-start gap-3 font-semibold text-acero-900" aria-live="polite">
+      <Icono nombre="Cookie" class="mt-0.5 size-6 shrink-0 text-ambar-600" />
+      <span data-eleccion-actual>Tu elección en este navegador: todavía no has elegido.</span>
+    </p>
+    <button type="button" data-abrir-cookies class="boton boton-azul mt-4 !min-h-11 !text-base">
+      <Icono nombre="SlidersHorizontal" class="size-5" />
+      Cambiar mi elección
+    </button>
+  </div>
+
+  <h2 id="cuales">Qué cookies y datos guarda esta web</h2>
+  <div class="tabla-legal">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Nombre</th>
+          <th scope="col">De quién</th>
+          <th scope="col">Para qué</th>
+          <th scope="col">Duración</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-etiqueta="Nombre"><code>gruas-aisa-cookies</code></td>
+          <td data-etiqueta="De quién">{empresa.nombre}</td>
+          <td data-etiqueta="Para qué">Recordar si aceptas o rechazas las cookies de los mapas. Es necesaria y no necesita permiso.</td>
+          <td data-etiqueta="Duración">{mesesConsentimiento} meses</td>
+        </tr>
+        <tr>
+          <td data-etiqueta="Nombre"><code>presupuesto-enviado</code></td>
+          <td data-etiqueta="De quién">{empresa.nombre}</td>
+          <td data-etiqueta="Para qué">
+            Mostrarte tu nombre y el resumen de tu solicitud en la página de confirmación, justo después de enviar el
+            formulario. Es necesaria y no necesita permiso.
+          </td>
+          <td data-etiqueta="Duración">Hasta que cierras la pestaña</td>
+        </tr>
+        <tr>
+          <td data-etiqueta="Nombre"><code>umami.disabled</code></td>
+          <td data-etiqueta="De quién">{empresa.nombre}</td>
+          <td data-etiqueta="Para qué">Solo si pides que no se cuente tu visita en las estadísticas: recordarlo.</td>
+          <td data-etiqueta="Duración">Hasta que lo borres</td>
+        </tr>
+        <tr>
+          <td data-etiqueta="Nombre">Cookies de Google</td>
+          <td data-etiqueta="De quién">Google</td>
+          <td data-etiqueta="Para qué">Mostrar el mapa. Google puede usarlas también para su seguridad, sus estadísticas y su publicidad.</td>
+          <td data-etiqueta="Duración">Las decide Google</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    El panel privado desde el que publicamos el blog guarda la sesión de la persona que lo administra. No afecta a quien
+    visita la web.
+  </p>
+
+  <h2 id="mapas">Mapas de Google</h2>
+  <p>
+    En las páginas de las delegaciones y de contacto mostramos dónde estamos con Google Maps. Al cargar un mapa, tu
+    navegador se conecta con Google, que puede instalar sus propias cookies. Por eso los mapas no se cargan hasta que
+    aceptas las cookies de mapas o pulsas «Ver mapa».
+  </p>
+  <p>
+    Si no quieres cookies de Google, puedes rechazarlas y usar el enlace «Abrir en Google Maps», que te lleva a Google
+    Maps sin cargar nada en nuestra web. Más información en la{' '}
+    <a href="https://policies.google.com/technologies/cookies?hl=es" target="_blank" rel="noopener">política de cookies de Google</a>.
+  </p>
+
+  <h2 id="estadisticas">Estadísticas sin cookies</h2>
+  <p>
+    Para saber qué páginas interesan más y si la web funciona bien, contamos las visitas con <strong>Umami</strong>.
+    Umami no usa cookies ni guarda datos que permitan identificarte: solo vemos cifras de conjunto, como el número de
+    visitas o cuántas veces se pulsa «Llamar».
+  </p>
+  <p>Aun así, si prefieres que tu visita no cuente ni de forma anónima, pulsa el botón amarillo:</p>
+  <div class="no-prosa mb-6">
+    <EstadoEstadisticas />
+  </div>
+
+  <h2 id="navegador">Cómo borrar las cookies en tu navegador</h2>
+  <p>
+    Puedes ver y borrar las cookies, también las de Google, desde los ajustes de tu navegador. Suelen estar en el
+    apartado <strong>Privacidad</strong> o <strong>Privacidad y seguridad</strong>, con nombres como «Cookies y datos de
+    sitios» o «Borrar datos de navegación». Si bloqueas todas las cookies, los mapas de Google pueden no funcionar, pero
+    el resto de la web sí.
+  </p>
+  <p>
+    Si tienes dudas, escríbenos a <a href={`mailto:${empresa.email}`}>{empresa.email}</a>.
+  </p>
+</PaginaLegal>
+
+<script>
+  import { EVENTO_CONSENTIMIENTO, leerConsentimiento } from '../lib/consentimiento';
+
+  const texto = document.querySelector<HTMLElement>('[data-eleccion-actual]');
+  function pintar() {
+    if (!texto) return;
+    const eleccion = leerConsentimiento();
+    if (!eleccion) {
+      texto.textContent = 'Tu elección en este navegador: todavía no has elegido.';
+      return;
+    }
+    const fecha = new Date(eleccion.fecha).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+    texto.textContent = `Tu elección en este navegador: cookies de mapas ${eleccion.mapas ? 'aceptadas' : 'rechazadas'} (el ${fecha}).`;
+  }
+  pintar();
+  window.addEventListener(EVENTO_CONSENTIMIENTO, pintar);
+</script>

@@ -1,0 +1,190 @@
+---
+// Política de privacidad (Reglamento General de Protección de Datos, RGPD, y Ley Orgánica 3/2018, LOPDGDD).
+// Es una plantilla: los datos que faltan salen resaltados y están en PENDIENTES.md.
+// Conviene que tu gestoría o asesor le eche un vistazo antes de publicar.
+import PaginaLegal from '../components/legal/PaginaLegal.astro';
+import Dato from '../components/legal/Dato.astro';
+import empresa from '../data/empresa.json';
+import { telefonoHref } from '../lib/contacto';
+
+const apartados = [
+  { id: 'responsable', titulo: 'Quién trata tus datos' },
+  { id: 'que-datos', titulo: 'Qué datos tratamos' },
+  { id: 'para-que', titulo: 'Para qué y con qué base legal' },
+  { id: 'cuanto-tiempo', titulo: 'Cuánto tiempo los guardamos' },
+  { id: 'quien-los-ve', titulo: 'Quién más puede verlos' },
+  { id: 'derechos', titulo: 'Tus derechos' },
+  { id: 'seguridad', titulo: 'Seguridad' },
+  { id: 'cambios', titulo: 'Cambios en esta política' },
+];
+---
+
+<PaginaLegal
+  titulo="Política de privacidad | Grúas AISA"
+  descripcion="Cómo trata Grúas AISA los datos que nos envías al pedir presupuesto: para qué los usamos, cuánto tiempo los guardamos y cómo ejercer tus derechos."
+  h1="Política de privacidad"
+  migas="Política de privacidad"
+  entradilla="Qué hacemos con los datos que nos das al pedir presupuesto, explicado sin letra pequeña. Solo los usamos para atenderte."
+  apartados={apartados}
+>
+  <p class="resumen-legal">
+    <strong>En resumen:</strong> usamos tus datos solo para responderte y, si nos encargas el transporte, para hacerlo y
+    facturarlo. No los vendemos ni los usamos para enviarte publicidad. Puedes pedirnos que los borremos cuando quieras.
+  </p>
+
+  <h2 id="responsable">Quién trata tus datos</h2>
+  <dl class="ficha-legal">
+    <dt>Responsable</dt>
+    <dd><Dato valor={empresa.razonSocial} /> ({empresa.nombre})</dd>
+    <dt>CIF / NIF</dt>
+    <dd><Dato valor={empresa.cif} /></dd>
+    <dt>Domicilio</dt>
+    <dd><Dato valor={empresa.domicilioSocial} /></dd>
+    <dt>Email</dt>
+    <dd><a href={`mailto:${empresa.email}`}>{empresa.email}</a></dd>
+    <dt>Teléfono</dt>
+    <dd><a href={telefonoHref}>{empresa.telefono.mostrar}</a></dd>
+  </dl>
+
+  <h2 id="que-datos">Qué datos tratamos</h2>
+  <h3>Cuando nos pides presupuesto por el formulario</h3>
+  <ul>
+    <li><strong>Tus datos de contacto:</strong> nombre, empresa (si la indicas), teléfono y email (si lo indicas).</li>
+    <li>
+      <strong>Los datos del transporte:</strong> delegación, tipo de máquina, peso, origen, destino, fecha y los
+      comentarios que escribas.
+    </li>
+  </ul>
+  <p>
+    Los campos marcados con un asterisco (*) son necesarios para poder prepararte el presupuesto. Si en los comentarios
+    nos das datos de otra persona, como el encargado de la obra, asegúrate de que está de acuerdo.
+  </p>
+  <p>
+    Para evitar envíos masivos de robots, el formulario guarda durante unos minutos una huella cifrada de tu conexión. Esa
+    huella no permite saber cuál es tu dirección IP y se borra automáticamente.
+  </p>
+
+  <h3>Cuando nos llamas, nos escribes por WhatsApp o por email</h3>
+  <p>
+    Tratamos los datos que nos des en la conversación (nombre, teléfono, fotos de la máquina o del sitio de entrega…)
+    para atenderte, igual que si usaras el formulario.
+  </p>
+
+  <h3>Cuando navegas por la web</h3>
+  <p>
+    Contamos las visitas con <strong>Umami</strong>, un servicio de estadísticas que no usa cookies ni guarda datos que
+    permitan identificarte. Solo vemos cifras de conjunto: páginas más visitadas, desde qué tipo de dispositivo, desde qué
+    país o región aproximada, cómo llegaste a la web y cuántas veces se pulsan botones como «Llamar» o «WhatsApp». Lo
+    explicamos en la <a href="/politica-cookies#estadisticas">política de cookies</a>, donde también puedes pedir que no
+    se cuente tu visita.
+  </p>
+  <p>
+    Como cualquier web, nuestro alojamiento guarda durante un tiempo limitado registros técnicos de las conexiones
+    (dirección IP, fecha y página pedida) para mantener la web segura y resolver fallos.
+  </p>
+
+  <h2 id="para-que">Para qué usamos tus datos y con qué base legal</h2>
+  <div class="tabla-legal">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Para qué</th>
+          <th scope="col">Base legal (RGPD)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-etiqueta="Para qué">Responder a tu solicitud y prepararte el presupuesto</td>
+          <td data-etiqueta="Base legal">Atender tu petición antes de un posible contrato (art. 6.1.b)</td>
+        </tr>
+        <tr>
+          <td data-etiqueta="Para qué">Hacer el transporte que nos encargues, facturarlo y cumplir nuestras obligaciones legales</td>
+          <td data-etiqueta="Base legal">Ejecución del contrato (art. 6.1.b) y obligación legal (art. 6.1.c)</td>
+        </tr>
+        <tr>
+          <td data-etiqueta="Para qué">Proteger el formulario y la web frente a robots y abusos</td>
+          <td data-etiqueta="Base legal">Interés legítimo en mantener la web segura (art. 6.1.f)</td>
+        </tr>
+        <tr>
+          <td data-etiqueta="Para qué">Mostrarte los mapas de Google</td>
+          <td data-etiqueta="Base legal">Tu consentimiento, que das en el aviso de cookies o al pulsar «Ver mapa» (art. 6.1.a)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    No usamos tus datos para enviarte publicidad ni para tomar decisiones automáticas sobre ti, y no hacemos perfiles.
+  </p>
+
+  <h2 id="cuanto-tiempo">Cuánto tiempo guardamos tus datos</h2>
+  <ul>
+    <li>
+      <strong>Si pides presupuesto y no llegamos a hacer el trabajo:</strong> hasta un año desde nuestra última
+      comunicación, por si vuelves a escribirnos sobre el mismo transporte. Después los borramos.
+    </li>
+    <li>
+      <strong>Si eres cliente:</strong> mientras trabajemos juntos y, después, durante los plazos que marca la ley (por
+      ejemplo, seis años para la documentación contable, según el Código de Comercio).
+    </li>
+    <li><strong>Estadísticas de visitas:</strong> son anónimas, así que no contienen datos tuyos.</li>
+  </ul>
+
+  <h2 id="quien-los-ve">Quién más puede ver tus datos</h2>
+  <p>
+    No vendemos ni cedemos tus datos a otras empresas. Solo los conocen las personas de {empresa.nombre} que preparan tu
+    presupuesto o hacen el transporte, y estos proveedores, que nos dan servicios técnicos y solo pueden usarlos para
+    eso:
+  </p>
+  <ul>
+    <li>
+      <strong>Hostinger International Ltd.</strong>, con sede en la Unión Europea: alojamiento de la web y envío por email
+      de las solicitudes del formulario.
+    </li>
+    <li><strong>Google Ireland Limited:</strong> Gmail, el correo donde recibimos las solicitudes y los emails.</li>
+    <li><strong>WhatsApp Ireland Limited:</strong> solo si nos escribes por WhatsApp.</li>
+    <li>
+      <strong>Nuestra asesoría o gestoría:</strong> solo si nos encargas un transporte y hay que facturarlo.
+    </li>
+  </ul>
+  <p>
+    También tendremos que darlos a las administraciones públicas cuando la ley nos obligue, por ejemplo a la Agencia
+    Tributaria.
+  </p>
+  <p>
+    Google y WhatsApp pueden tratar datos fuera de la Unión Europea, en Estados Unidos. Ambas empresas están adheridas al
+    Marco de Privacidad de Datos UE-EE. UU., que la Comisión Europea reconoce como garantía suficiente.
+  </p>
+
+  <h2 id="derechos">Tus derechos</h2>
+  <p>Puedes pedirnos en cualquier momento, sin coste:</p>
+  <ul>
+    <li><strong>Acceso:</strong> saber qué datos tuyos tenemos.</li>
+    <li><strong>Rectificación:</strong> corregir los que estén mal.</li>
+    <li><strong>Supresión:</strong> que los borremos.</li>
+    <li><strong>Oposición y limitación:</strong> que dejemos de usarlos o los usemos solo para algo concreto.</li>
+    <li><strong>Portabilidad:</strong> recibirlos en un formato que puedas llevar a otra empresa.</li>
+    <li><strong>Retirar tu consentimiento</strong> cuando lo hayas dado, por ejemplo para los mapas.</li>
+  </ul>
+  <p>
+    Escríbenos a <a href={`mailto:${empresa.email}`}>{empresa.email}</a> o por carta a{' '}
+    <Dato valor={empresa.domicilioSocial} />, diciendo qué derecho quieres ejercer. Si tenemos dudas sobre tu identidad, podremos pedirte que la acredites. Te
+    contestaremos en un plazo máximo de un mes.
+  </p>
+  <p>
+    Si crees que no hemos tratado bien tus datos, puedes reclamar ante la Agencia Española de Protección de Datos
+    (<a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a>). Te agradeceremos que antes nos lo cuentes para intentar arreglarlo.
+  </p>
+
+  <h2 id="seguridad">Seguridad</h2>
+  <p>
+    La web funciona con conexión cifrada (https). El formulario no guarda tus datos en la web: los envía directamente a
+    nuestro correo. Aplicamos medidas razonables para que nadie sin permiso pueda acceder a ellos.
+  </p>
+  <p>Esta web no está pensada para menores de 14 años. Si tienes menos de esa edad, pide a un adulto que nos contacte.</p>
+
+  <h2 id="cambios">Cambios en esta política</h2>
+  <p>
+    Si cambiamos algo importante de esta política, lo publicaremos aquí y cambiaremos la fecha de «última
+    actualización» del principio.
+  </p>
+</PaginaLegal>

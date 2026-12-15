@@ -110,6 +110,12 @@ if (is_string($inicio) && ctype_digit($inicio) && (microtime(true) * 1000 - (flo
 $huella = hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '') . '|' . date('Y-m-d') . '|' . __DIR__);
 $archivoLimite = rtrim(sys_get_temp_dir(), '/') . '/gruas-aisa-presupuesto-' . substr($huella, 0, 32);
 $ahora = time();
+// Borra las huellas de más de un día (no se guardan más de lo necesario)
+foreach (glob(rtrim(sys_get_temp_dir(), '/') . '/gruas-aisa-presupuesto-*') ?: [] as $huellaVieja) {
+    if ((int) @filemtime($huellaVieja) < $ahora - 86400) {
+        @unlink($huellaVieja);
+    }
+}
 $envios = [];
 if (is_readable($archivoLimite)) {
     $envios = array_filter(

@@ -1,6 +1,7 @@
 ---
-// Mapa de Google que solo se carga cuando el visitante lo pide (así no instala cookies sin permiso
-// y la página carga más rápido). En la fase de cookies se conectará con el banner.
+// Mapa de Google que solo se carga con permiso, porque Google instala cookies (y así la página carga más rápido):
+// - si el visitante aceptó las cookies de mapas en el aviso de cookies, se carga solo;
+// - si no, se muestra un recuadro con el botón "Ver mapa" y el enlace "Abrir en Google Maps".
 import Icono from '../Icono.astro';
 
 interface Props {
@@ -27,25 +28,41 @@ const enlace = `https://www.google.com/maps/search/?api=1&query=${encodeURICompo
       Ver mapa
     </button>
     <p class="max-w-xs text-xs text-acero-600">
-      Al ver el mapa se conecta con Google Maps, que puede usar cookies.
+      Al ver el mapa, Google puede instalar sus <a href="/politica-cookies#mapas" class="underline">cookies</a>.{' '}
       <a href={enlace} target="_blank" rel="noopener" class="font-semibold text-azul-700 underline">Abrir en Google Maps</a>
     </p>
   </div>
 </div>
 
 <script>
-  document.querySelectorAll<HTMLButtonElement>('.mapa-cargar').forEach((boton) => {
-    boton.addEventListener('click', () => {
-      const caja = boton.closest<HTMLElement>('.mapa-google');
-      if (!caja?.dataset.src) return;
-      const marco = document.createElement('iframe');
-      marco.src = caja.dataset.src;
-      marco.title = caja.dataset.titulo ?? 'Mapa';
-      marco.loading = 'lazy';
-      marco.referrerPolicy = 'no-referrer-when-downgrade';
-      marco.className = 'absolute inset-0 h-full w-full border-0';
-      caja.append(marco);
-      caja.querySelector('.mapa-aviso')?.remove();
-    });
+  import { EVENTO_CONSENTIMIENTO, leerConsentimiento, type Consentimiento } from '../../lib/consentimiento';
+
+  const cajas = [...document.querySelectorAll<HTMLElement>('.mapa-google')];
+
+  function cargar(caja: HTMLElement) {
+    if (!caja.dataset.src || caja.querySelector('iframe')) return;
+    const marco = document.createElement('iframe');
+    marco.src = caja.dataset.src;
+    marco.title = caja.dataset.titulo ?? 'Mapa';
+    marco.loading = 'lazy';
+    marco.referrerPolicy = 'no-referrer-when-downgrade';
+    marco.className = 'absolute inset-0 h-full w-full border-0';
+    caja.append(marco);
+    caja.querySelector<HTMLElement>('.mapa-aviso')!.hidden = true;
+  }
+
+  function quitar(caja: HTMLElement) {
+    caja.querySelector('iframe')?.remove();
+    caja.querySelector<HTMLElement>('.mapa-aviso')!.hidden = false;
+  }
+
+  // "Ver mapa": carga solo ese mapa, sin cambiar la elección guardada
+  cajas.forEach((caja) => caja.querySelector('.mapa-cargar')?.addEventListener('click', () => cargar(caja)));
+
+  // Si ya aceptó las cookies de mapas, se cargan solos; si las retira, se quitan
+  if (leerConsentimiento()?.mapas) cajas.forEach(cargar);
+  window.addEventListener(EVENTO_CONSENTIMIENTO, (e) => {
+    const { mapas } = (e as CustomEvent<Consentimiento>).detail;
+    cajas.forEach(mapas ? cargar : quitar);
   });
 </script>

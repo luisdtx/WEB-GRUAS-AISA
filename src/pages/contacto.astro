@@ -250,19 +250,36 @@ const schema = [paginaContacto(Astro.site!)];
               <label class="flex items-start gap-3 text-acero-700">
                 <input type="checkbox" name="privacidad" value="Acepta la política de privacidad" required class="casilla mt-1" />
                 <span>
-                  He leído la <a href="/politica-privacidad" class="font-semibold text-azul-700 underline underline-offset-2" target="_blank">política de privacidad</a>
+                  He leído la <a href="/politica-privacidad" class="font-semibold text-azul-700 underline underline-offset-2" target="_blank">política de privacidad</a>{' '}
                   y acepto que {empresa.nombre} use mis datos para responder a mi solicitud.
                   <span class="obligatorio" aria-hidden="true">*</span>
                 </span>
               </label>
               <p class="mensaje-error" data-error-de="privacidad" hidden>Para enviarte el presupuesto necesitamos que aceptes la política de privacidad.</p>
+              <details class="mt-3 rounded-md bg-acero-50 text-sm text-acero-700 ring-1 ring-acero-200">
+                <summary class="cursor-pointer px-4 py-3 font-semibold text-azul-800">Información básica sobre protección de datos</summary>
+                <dl class="grid gap-x-4 gap-y-1 px-4 pb-4 sm:grid-cols-[8.5rem_minmax(0,1fr)]">
+                  <dt class="font-semibold text-acero-900">Responsable</dt>
+                  <dd><span set:html={resaltarMarcadores(empresa.razonSocial)} /> ({empresa.nombre})</dd>
+                  <dt class="mt-2 font-semibold text-acero-900 sm:mt-0">Para qué</dt>
+                  <dd>Responder a tu solicitud y prepararte el presupuesto.</dd>
+                  <dt class="mt-2 font-semibold text-acero-900 sm:mt-0">Base legal</dt>
+                  <dd>Tu petición de presupuesto.</dd>
+                  <dt class="mt-2 font-semibold text-acero-900 sm:mt-0">Quién los ve</dt>
+                  <dd>Nadie más, salvo obligación legal. Nuestro alojamiento y nuestro correo los tratan por encargo nuestro.</dd>
+                  <dt class="mt-2 font-semibold text-acero-900 sm:mt-0">Tus derechos</dt>
+                  <dd>Ver, corregir o borrar tus datos, y los demás que explica la política, escribiendo a <a href={`mailto:${empresa.email}`} class="font-semibold text-azul-700 underline">{empresa.email}</a>.</dd>
+                  <dt class="mt-2 font-semibold text-acero-900 sm:mt-0">Más información</dt>
+                  <dd><a href="/politica-privacidad" class="font-semibold text-azul-700 underline" target="_blank">Política de privacidad</a></dd>
+                </dl>
+              </details>
             </div>
 
             <div role="alert" class="aviso-formulario hidden rounded-md bg-rojo-50 p-4 text-rojo-800 ring-1 ring-rojo-200" data-aviso-envio>
               <p class="font-semibold">No hemos podido enviar tu solicitud.</p>
               <p class="mt-1">
-                Inténtalo de nuevo en un momento o, si prefieres, llámanos al
-                <a href={telefonoHref} class="font-bold underline">{empresa.telefono.mostrar}</a>
+                Inténtalo de nuevo en un momento o, si prefieres, llámanos al{' '}
+                <a href={telefonoHref} class="font-bold underline">{empresa.telefono.mostrar}</a>{' '}
                 o escríbenos por <a href={whatsappHref(mensajeWhatsapp)} target="_blank" rel="noopener" class="font-bold underline">WhatsApp</a>.
               </p>
             </div>

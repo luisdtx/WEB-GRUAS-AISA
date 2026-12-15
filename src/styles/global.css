@@ -250,6 +250,147 @@
   .prosa strong {
     color: var(--color-acero-900);
   }
+  /* Cajas con botones dentro de un texto (no heredan márgenes ni enlaces del texto) */
+  .prosa .no-prosa p {
+    margin: 0;
+  }
+
+  /* Páginas legales: se suma a .prosa */
+  .legal h2 {
+    font-size: clamp(1.6rem, 1.35rem + 1vw, 2rem);
+    text-transform: uppercase;
+    scroll-margin-top: 6rem;
+  }
+  .legal h2:first-child {
+    margin-top: 0;
+  }
+  .legal h3 {
+    font-size: 1.3rem;
+  }
+  .legal code {
+    font-size: 0.9em;
+    padding: 0.1em 0.35em;
+    border-radius: 0.25rem;
+    background: var(--color-acero-100);
+    color: var(--color-acero-900);
+    overflow-wrap: anywhere;
+  }
+  .resumen-legal {
+    padding: 1rem 1.25rem;
+    border-left: 4px solid var(--color-ambar-500);
+    border-radius: 0 0.375rem 0.375rem 0;
+    background: #fffaeb;
+    color: var(--color-acero-900);
+  }
+  .ficha-legal {
+    display: grid;
+    margin: 0 0 1.5rem;
+    border: 1px solid var(--color-acero-200);
+    border-radius: 0.5rem;
+    overflow: hidden;
+  }
+  .ficha-legal dt {
+    padding: 0.75rem 1rem 0;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-acero-600);
+  }
+  .ficha-legal dd {
+    padding: 0.15rem 1rem 0.75rem;
+    border-bottom: 1px solid var(--color-acero-200);
+    color: var(--color-acero-900);
+    overflow-wrap: anywhere;
+  }
+  .ficha-legal dd:last-child {
+    border-bottom: 0;
+  }
+  @media (min-width: 40rem) {
+    .ficha-legal {
+      grid-template-columns: 11rem minmax(0, 1fr);
+    }
+    .ficha-legal dt {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--color-acero-200);
+      background: var(--color-acero-50);
+    }
+    .ficha-legal dd {
+      padding: 0.75rem 1rem;
+    }
+    .ficha-legal dt:nth-last-child(2) {
+      border-bottom: 0;
+    }
+  }
+  .tabla-legal {
+    margin: 0 0 1.5rem;
+    overflow-x: auto;
+    border: 1px solid var(--color-acero-200);
+    border-radius: 0.5rem;
+  }
+  .tabla-legal table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.975rem;
+    line-height: 1.5;
+  }
+  .tabla-legal th {
+    padding: 0.7rem 1rem;
+    background: var(--color-azul-900);
+    color: #fff;
+    text-align: left;
+    font-family: var(--font-titulos);
+    font-size: 1.05rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+  .tabla-legal td {
+    padding: 0.7rem 1rem;
+    border-top: 1px solid var(--color-acero-200);
+    vertical-align: top;
+  }
+  .tabla-legal tbody tr:nth-child(even) td {
+    background: var(--color-acero-50);
+  }
+  /* En el móvil, cada fila de la tabla se ve como una ficha */
+  @media (max-width: 39.99rem) {
+    .tabla-legal table,
+    .tabla-legal tbody,
+    .tabla-legal tr,
+    .tabla-legal td {
+      display: block;
+    }
+    .tabla-legal thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .tabla-legal tr + tr {
+      border-top: 3px solid var(--color-acero-200);
+    }
+    .tabla-legal td {
+      border-top: 0;
+      padding: 0.2rem 1rem;
+    }
+    .tabla-legal td:first-child {
+      padding-top: 0.85rem;
+    }
+    .tabla-legal td:last-child {
+      padding-bottom: 0.85rem;
+    }
+    .tabla-legal td::before {
+      content: attr(data-etiqueta);
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--color-acero-600);
+    }
+  }
+
   /* Artículos del blog: se suma a .prosa (letra un poco mayor, fotos, tablas y avisos) */
   .articulo {
     font-size: 1.125rem;

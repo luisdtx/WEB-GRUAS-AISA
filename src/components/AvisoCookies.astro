@@ -1,0 +1,126 @@
+---
+/**
+ * Aviso de cookies. Sale la primera vez que alguien entra y cada vez que caduca su elección.
+ * - Solo pide permiso para los mapas de Google: es lo único de la web que instala cookies.
+ * - "Aceptar" y "Rechazar" tienen el mismo tamaño y aspecto, como pide la Agencia de Protección de Datos.
+ * - Se puede volver a abrir con cualquier botón que tenga data-abrir-cookies (por ejemplo, "Configurar cookies"
+ *   en el pie de página).
+ */
+import Icono from './Icono.astro';
+---
+
+<div
+  id="aviso-cookies"
+  data-zona="Aviso de cookies"
+  role="dialog"
+  aria-modal="false"
+  aria-labelledby="aviso-cookies-titulo"
+  aria-describedby="aviso-cookies-texto"
+  hidden
+  class="fixed inset-x-2 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-[55] md:inset-x-auto md:bottom-6 md:left-6 md:w-[27rem]"
+>
+  <div class="max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-lg bg-white p-5 shadow-[0_18px_50px_-12px_rgb(10_18_56/0.55)] ring-1 ring-black/10">
+    <p id="aviso-cookies-titulo" class="flex items-center gap-2 font-titulos text-xl font-bold uppercase tracking-wide text-azul-900">
+      <Icono nombre="Cookie" class="size-6 text-ambar-600" />
+      Cookies
+    </p>
+    <p id="aviso-cookies-texto" class="mt-2 text-[0.95rem] leading-relaxed text-acero-700">
+      No usamos cookies de publicidad. Solo te pedimos permiso para mostrar los <strong class="text-acero-900">mapas de Google</strong>,
+      que instalan cookies de Google. Las estadísticas de visitas no usan cookies.{' '}
+      <a href="/politica-cookies" class="font-semibold text-azul-700 underline underline-offset-2">Ver la política de cookies</a>
+    </p>
+
+    <fieldset data-capa-ajustes hidden class="mt-4 grid gap-2">
+      <legend class="sr-only">Elige qué cookies aceptas</legend>
+      <label class="flex items-start gap-3 rounded-md bg-acero-50 p-3 text-[0.95rem]">
+        <input type="checkbox" checked disabled class="mt-0.5 size-5 shrink-0 accent-azul-700" />
+        <span>
+          <strong class="text-acero-900">Necesarias</strong>
+          <span class="block text-sm text-acero-600">Recuerdan tu elección y hacen funcionar el formulario. Siempre activas.</span>
+        </span>
+      </label>
+      <label class="flex cursor-pointer items-start gap-3 rounded-md bg-acero-50 p-3 text-[0.95rem]">
+        <input type="checkbox" data-casilla-mapas class="mt-0.5 size-5 shrink-0 accent-azul-700" />
+        <span>
+          <strong class="text-acero-900">Mapas de Google</strong>
+          <span class="block text-sm text-acero-600">Muestran dónde están nuestras delegaciones. Google instala sus propias cookies.</span>
+        </span>
+      </label>
+    </fieldset>
+
+    <div class="mt-4 grid grid-cols-2 gap-2">
+      <button type="button" data-cookies="rechazar" class="boton boton-azul !min-h-11 !px-3 !text-base">Rechazar</button>
+      <button type="button" data-cookies="aceptar" class="boton boton-azul !min-h-11 !px-3 !text-base">Aceptar</button>
+      <button
+        type="button"
+        data-cookies="ajustes"
+        class="col-span-2 inline-flex min-h-11 items-center justify-center gap-2 rounded-md font-semibold text-azul-700 underline underline-offset-2 hover:bg-acero-50"
+      >
+        <Icono nombre="SlidersHorizontal" class="size-4" />
+        Configurar
+      </button>
+      <button type="button" data-cookies="guardar" hidden class="boton boton-contorno col-span-2 !min-h-11 !text-base">
+        Guardar mi elección
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { guardarConsentimiento, leerConsentimiento } from '../lib/consentimiento';
+
+  const aviso = document.getElementById('aviso-cookies');
+  if (aviso) {
+    const ajustes = aviso.querySelector<HTMLElement>('[data-capa-ajustes]')!;
+    const casillaMapas = aviso.querySelector<HTMLInputElement>('[data-casilla-mapas]')!;
+    const boton = (accion: string) => aviso.querySelector<HTMLButtonElement>(`[data-cookies="${accion}"]`)!;
+    let volverA: HTMLElement | null = null;
+
+    const verAjustes = (si: boolean) => {
+      ajustes.hidden = !si;
+      boton('ajustes').hidden = si;
+      boton('guardar').hidden = !si;
+    };
+
+    const abrir = (conAjustes: boolean) => {
+      casillaMapas.checked = leerConsentimiento()?.mapas ?? false;
+      verAjustes(conAjustes);
+      aviso.hidden = false;
+    };
+
+    const cerrar = () => {
+      aviso.hidden = true;
+      volverA?.focus();
+      volverA = null;
+    };
+
+    const elegir = (mapas: boolean) => {
+      guardarConsentimiento(mapas);
+      cerrar();
+    };
+
+    boton('aceptar').addEventListener('click', () => elegir(true));
+    boton('rechazar').addEventListener('click', () => elegir(false));
+    boton('guardar').addEventListener('click', () => elegir(casillaMapas.checked));
+    boton('ajustes').addEventListener('click', () => {
+      verAjustes(true);
+      casillaMapas.focus();
+    });
+
+    // "Configurar cookies" en el pie y "Cambiar mi elección" en la política de cookies
+    document.addEventListener('click', (e) => {
+      const abridor = (e.target as Element | null)?.closest<HTMLElement>('[data-abrir-cookies]');
+      if (!abridor) return;
+      volverA = abridor;
+      abrir(true);
+      casillaMapas.focus();
+    });
+
+    // Escape cierra el aviso solo si ya habías elegido antes (si no, hay que elegir)
+    aviso.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && leerConsentimiento()) cerrar();
+    });
+
+    if (!leerConsentimiento()) abrir(false);
+  }
+</script>

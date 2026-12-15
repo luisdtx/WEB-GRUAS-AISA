@@ -1,0 +1,11 @@
+---
+// Escribe un dato de la empresa. Si aún falta (por ejemplo [CIF]), sale resaltado en amarillo.
+import { resaltarMarcadores } from '../../lib/contacto';
+
+interface Props {
+  valor: string;
+}
+const { valor } = Astro.props;
+---
+
+<Fragment set:html={resaltarMarcadores(valor)} />

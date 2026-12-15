@@ -1,7 +1,7 @@
-# Guía de uso: blog, estadísticas y formulario
+# Guía de uso: blog, estadísticas, formulario y cookies
 
-Esta guía explica, sin tecnicismos, cómo publicar artículos en el blog, cómo ver las estadísticas de la web y cómo
-te llegan las peticiones de presupuesto del formulario.
+Esta guía explica, sin tecnicismos, cómo publicar artículos en el blog, cómo ver las estadísticas de la web, cómo
+te llegan las peticiones de presupuesto del formulario y cómo funcionan el aviso de cookies y las páginas legales.
 La publicación de la web en internet se explicará en la última fase.
 
 ---
@@ -264,3 +264,47 @@ carpeta de spam de tu correo, márcala como **"No es spam"**.
 - El mensaje de gracias está en `src/pages/presupuesto-enviado.astro`.
 
 Si quieres añadir o quitar un campo, avísame: hay que tocar la página y el archivo que envía el email.
+
+---
+
+## 4. Aviso de cookies y páginas legales
+
+### Qué ve el visitante
+
+La primera vez que alguien entra en la web le sale un aviso pequeño abajo (en el móvil, encima de la barra de Llamar,
+WhatsApp y Presupuesto) con dos botones iguales, **Rechazar** y **Aceptar**, y la opción **Configurar**.
+
+- Solo se pide permiso para los **mapas de Google**: es lo único de la web que pone cookies.
+- Si acepta, los mapas se ven solos. Si rechaza, en lugar del mapa sale un recuadro con el botón «Ver mapa» y el
+  enlace «Abrir en Google Maps».
+- La elección se recuerda un año. Se puede cambiar en cualquier momento con **Configurar cookies**, al final de cada
+  página, o desde la política de cookies.
+- Las estadísticas (Umami) no usan cookies, así que funcionan aunque el visitante rechace.
+
+### Las páginas legales
+
+| Página | Dirección | Archivo |
+|---|---|---|
+| Aviso legal | `/aviso-legal` | `src/pages/aviso-legal.astro` |
+| Política de privacidad | `/politica-privacidad` | `src/pages/politica-privacidad.astro` |
+| Política de cookies | `/politica-cookies` | `src/pages/politica-cookies.astro` |
+
+Los datos de la empresa (razón social, CIF, domicilio…) salen solos de `src/data/empresa.json`. Si cambias algo de
+fondo en estos textos, cambia también la fecha de «última actualización» en `src/data/legal.ts`.
+
+El formulario de presupuesto muestra además, en un desplegable, la **información básica sobre protección de datos**
+(quién es el responsable, para qué se usan los datos, etc.), como recomienda la Agencia Española de Protección de
+Datos.
+
+### Si algún día añades algo que use cookies
+
+Por ejemplo, un vídeo de YouTube, un chat o un píxel de publicidad de Facebook o Google. Avísame antes: hay que
+añadirlo al aviso de cookies y a la política de cookies, y volver a preguntar a todos los visitantes.
+
+### Lo que te toca a ti
+
+- Que tu gestoría o asesor revise los tres textos legales antes de publicar la web.
+- Borrar de vez en cuando de tu Gmail los emails de presupuestos de hace más de un año (la política de privacidad dice
+  que se guardan como mucho un año si no hay trabajo).
+- Si alguien te pide ver, corregir o borrar sus datos, contestarle en menos de un mes.
+

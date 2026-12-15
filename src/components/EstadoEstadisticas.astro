@@ -1,0 +1,69 @@
+---
+// Interruptor para que las visitas de este navegador no cuenten en las estadísticas (Umami).
+// Se usa en /no-contar-mis-visitas (para el equipo) y en la política de cookies (para cualquier visitante).
+// Guarda "umami.disabled" en el navegador: es la señal que el propio Umami respeta.
+import Icono from './Icono.astro';
+---
+
+<div class="estado-estadisticas rounded-lg bg-white p-6 ring-1 ring-acero-200 md:p-8">
+  <p class="flex items-center gap-3 text-lg font-semibold" aria-live="polite">
+    <span data-estado-icono class="flex size-10 shrink-0 items-center justify-center rounded-full bg-acero-100 text-acero-600">
+      <Icono nombre="CircleHelp" class="size-6" />
+    </span>
+    <span data-estado-texto>Comprobando este navegador…</span>
+  </p>
+  <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+    <button type="button" data-no-contar class="boton boton-primario">
+      <Icono nombre="EyeOff" class="size-5" />
+      No contar mis visitas
+    </button>
+    <button type="button" data-contar class="boton boton-contorno">
+      <Icono nombre="Eye" class="size-5" />
+      Volver a contarlas
+    </button>
+  </div>
+</div>
+
+<script>
+  const CLAVE = 'umami.disabled';
+
+  function excluido(): boolean {
+    try {
+      return localStorage.getItem(CLAVE) === '1';
+    } catch {
+      return false;
+    }
+  }
+
+  function cambiar(excluir: boolean) {
+    try {
+      if (excluir) localStorage.setItem(CLAVE, '1');
+      else localStorage.removeItem(CLAVE);
+    } catch {
+      // Navegador sin almacenamiento: no se puede guardar la elección
+    }
+  }
+
+  document.querySelectorAll<HTMLElement>('.estado-estadisticas').forEach((caja) => {
+    const texto = caja.querySelector<HTMLElement>('[data-estado-texto]')!;
+    const icono = caja.querySelector<HTMLElement>('[data-estado-icono]')!;
+    const pintar = () => {
+      const si = excluido();
+      texto.textContent = si
+        ? 'Listo: las visitas desde este navegador NO se cuentan.'
+        : 'Las visitas desde este navegador SÍ se cuentan en las estadísticas (de forma anónima).';
+      icono.className = `flex size-10 shrink-0 items-center justify-center rounded-full ${
+        si ? 'bg-green-100 text-green-700' : 'bg-ambar-100 text-ambar-600'
+      }`;
+    };
+    caja.querySelector('[data-no-contar]')!.addEventListener('click', () => {
+      cambiar(true);
+      pintar();
+    });
+    caja.querySelector('[data-contar]')!.addEventListener('click', () => {
+      cambiar(false);
+      pintar();
+    });
+    pintar();
+  });
+</script>

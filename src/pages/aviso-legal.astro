@@ -1,0 +1,152 @@
+---
+// Aviso legal (Ley 34/2002, de servicios de la sociedad de la información, LSSI-CE).
+// Es una plantilla: los datos que faltan salen resaltados y están en PENDIENTES.md.
+// Conviene que tu gestoría o asesor le eche un vistazo antes de publicar.
+import PaginaLegal from '../components/legal/PaginaLegal.astro';
+import Dato from '../components/legal/Dato.astro';
+import empresa from '../data/empresa.json';
+import { listaDelegaciones, telefonoHref } from '../lib/contacto';
+
+const hayRegistro = empresa.registroMercantil.trim() !== '';
+
+const apartados = [
+  { id: 'titular', titulo: 'Quiénes somos' },
+  { id: 'objeto', titulo: 'Para qué sirve esta web' },
+  { id: 'uso', titulo: 'Uso de la web' },
+  { id: 'informacion', titulo: 'Información y presupuestos' },
+  { id: 'propiedad', titulo: 'Propiedad intelectual' },
+  { id: 'enlaces', titulo: 'Enlaces a otras webs' },
+  { id: 'responsabilidad', titulo: 'Responsabilidad' },
+  { id: 'datos', titulo: 'Datos personales y cookies' },
+  { id: 'ley', titulo: 'Ley aplicable' },
+];
+---
+
+<PaginaLegal
+  titulo="Aviso legal | Grúas AISA"
+  descripcion="Aviso legal de la web de Grúas AISA: datos de la empresa, condiciones de uso, propiedad intelectual y ley aplicable."
+  h1="Aviso legal"
+  migas="Aviso legal"
+  entradilla="Quién está detrás de esta web y en qué condiciones puedes usarla."
+  apartados={apartados}
+>
+  <h2 id="titular">Quiénes somos</h2>
+  <p>
+    En cumplimiento del artículo 10 de la Ley 34/2002, de servicios de la sociedad de la información y de comercio
+    electrónico (LSSI-CE), estos son los datos del titular de esta web:
+  </p>
+  <dl class="ficha-legal">
+    <dt>Titular</dt>
+    <dd><Dato valor={empresa.razonSocial} /></dd>
+    <dt>Nombre comercial</dt>
+    <dd>{empresa.nombre} (antes {empresa.historia.nombreOriginal})</dd>
+    <dt>CIF / NIF</dt>
+    <dd><Dato valor={empresa.cif} /></dd>
+    <dt>Domicilio social</dt>
+    <dd><Dato valor={empresa.domicilioSocial} /></dd>
+    {
+      hayRegistro && (
+        <>
+          <dt>Registro Mercantil</dt>
+          <dd>
+            <Dato valor={empresa.registroMercantil} />
+          </dd>
+        </>
+      )
+    }
+    <dt>Delegaciones</dt>
+    <dd>
+      {
+        listaDelegaciones.map((d) => (
+          <span class="block">
+            {d.nombre}: <Dato valor={d.direccion} />, {d.codigoPostal} {d.localidad} ({d.provincia})
+          </span>
+        ))
+      }
+    </dd>
+    <dt>Teléfono</dt>
+    <dd><a href={telefonoHref}>{empresa.telefono.mostrar}</a></dd>
+    <dt>Email</dt>
+    <dd><a href={`mailto:${empresa.email}`}>{empresa.email}</a></dd>
+    <dt>Web</dt>
+    <dd><Dato valor={empresa.web.dominio} /></dd>
+  </dl>
+
+  <h2 id="objeto">Para qué sirve esta web</h2>
+  <p>
+    Esta web informa de los servicios de {empresa.nombre}: transporte de maquinaria de construcción y agrícola,
+    entregas en zonas urbanas y transporte de mercancías con tráiler, desde nuestras delegaciones de Zaragoza y Valencia.
+    También permite pedirnos presupuesto por formulario, teléfono o WhatsApp.
+  </p>
+  <p>
+    Entrar en la web es gratis y no hace falta registrarse. Al usarla aceptas este aviso legal, así que te recomendamos
+    leerlo con calma.
+  </p>
+
+  <h2 id="uso">Uso de la web</h2>
+  <p>Al usar esta web te comprometes a:</p>
+  <ul>
+    <li>Usarla de forma lícita, de buena fe y sin perjudicar a {empresa.nombre} ni a otras personas.</li>
+    <li>No intentar dañar la web, acceder a partes no públicas ni introducir virus o programas dañinos.</li>
+    <li>
+      No usar el formulario de presupuesto para enviar publicidad, mensajes masivos o datos de otras personas sin su
+      permiso.
+    </li>
+  </ul>
+
+  <h2 id="informacion">Información y presupuestos</h2>
+  <p>
+    Cuidamos que la información de la web sea correcta y esté al día, pero puede contener errores o quedarse
+    desactualizada. Las capacidades de carga, medidas y plazos que aparecen son orientativos: cada transporte depende de
+    la máquina, del recorrido y de los accesos.
+  </p>
+  <p>
+    Pedir presupuesto no te compromete a nada. Un presupuesto solo es firme cuando te lo confirmamos por escrito, con el
+    precio, la fecha y las condiciones del transporte.
+  </p>
+  <p>Podemos cambiar, ampliar o quitar contenidos de la web cuando lo veamos necesario, sin aviso previo.</p>
+
+  <h2 id="propiedad">Propiedad intelectual</h2>
+  <p>
+    Los textos, fotografías, logotipos, diseño y código de esta web pertenecen a {empresa.nombre} o se usan con permiso
+    de sus autores. Las fotografías de bancos de imágenes se usan según su licencia.
+  </p>
+  <p>
+    No puedes copiarlos, reproducirlos, distribuirlos ni modificarlos con fines comerciales sin nuestra autorización por
+    escrito. Sí puedes compartir enlaces a nuestras páginas.
+  </p>
+  <p>
+    Los nombres y logotipos de otras empresas que aparecen en la web, como los de nuestros clientes o los fabricantes de
+    maquinaria, pertenecen a sus titulares.
+  </p>
+
+  <h2 id="enlaces">Enlaces a otras webs</h2>
+  <p>
+    Algunos enlaces llevan a servicios de otras empresas, como Google Maps o WhatsApp. No controlamos esas webs ni
+    respondemos de su contenido ni de cómo tratan tus datos: al usarlas se aplican sus propias condiciones y políticas de
+    privacidad.
+  </p>
+
+  <h2 id="responsabilidad">Responsabilidad</h2>
+  <p>
+    Hacemos lo posible para que la web funcione siempre y sin errores, pero no podemos garantizarlo. No respondemos de
+    los daños que puedan producirse por cortes, fallos técnicos, virus o un uso de la web contrario a este aviso legal,
+    salvo en los casos en que la ley diga lo contrario.
+  </p>
+
+  <h2 id="datos">Datos personales y cookies</h2>
+  <p>
+    Cómo tratamos los datos que nos envías se explica en la <a href="/politica-privacidad">política de privacidad</a>, y
+    las cookies que usa la web, en la <a href="/politica-cookies">política de cookies</a>.
+  </p>
+
+  <h2 id="ley">Ley aplicable</h2>
+  <p>
+    Este aviso legal se rige por la ley española. Para cualquier conflicto serán competentes los juzgados y tribunales
+    que correspondan según la ley; si eres consumidor, los de tu domicilio.
+  </p>
+  <p>
+    Si tienes cualquier duda sobre este aviso legal, escríbenos a <a href={`mailto:${empresa.email}`}>{empresa.email}</a>{' '}
+    o llámanos al <a href={telefonoHref}>{empresa.telefono.mostrar}</a>.
+  </p>
+</PaginaLegal>

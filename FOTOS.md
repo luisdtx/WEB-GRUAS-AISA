@@ -33,7 +33,7 @@ solo cambia en su sitio. Las únicas que salen en varias páginas son:
 | Archivo | Estado | Dónde sale | Qué foto hacer |
 |---|---|---|---|
 | `camion-3-ejes-pluma-3000-kg-zaragoza` | ✅ | Ficha del camión con pluma (Zaragoza) | Ya vale. Además, una con **la pluma desplegada levantando una carga**. |
-| `pluma-3000-kg-detalle` | ✅ (recorte) | Portada: servicio "Carga y descarga con pluma" | Un primer plano de la pluma trabajando. |
+| `pluma-3000-kg-detalle` | ✅ | Ahora no sale en la web (la portada usa una foto genérica de una pluma desplegada) | Un primer plano de la pluma trabajando. |
 | `camion-2-ejes-miniexcavadora-zaragoza` | ✅ | Ficha del camión de 2 ejes (Zaragoza) | Ya vale. |
 | `camion-2-ejes-plataforma-deslizante-ciudad` | ✅ | Portada: apartado del camión urbano | Ya vale. |
 | `camion-2-ejes-frontal-zaragoza` | ✅ | Zaragoza: apartado del camión urbano | Mejor aún: el camión de 2 ejes **en una calle estrecha del centro de Zaragoza**. |
@@ -54,6 +54,7 @@ solo cambia en su sitio. Las únicas que salen en varias páginas son:
 | `camion-cargando-maquinaria-obra` | 🔄 | Portada: "Maquinaria de construcción" | Uno de vuestros camiones cargando una máquina de obra. |
 | `transporte-tractor-maquinaria-agricola` | 🔄 | Portada: "Maquinaria agrícola" | Un **tractor cargado** en uno de vuestros camiones, mejor en el campo. |
 | `miniexcavadora-obra-centro-ciudad` | 🔄 | Portada: "Entregas en el centro urbano" | Descarga de una máquina en una **calle del centro**, con edificios alrededor. |
+| `camion-pluma-carga-descarga` | 🔄 | Portada: "Carga y descarga con pluma" | Vuestro camión con la **pluma desplegada** levantando una carga (palés, una caseta…), con el camión entero en la foto. |
 | `camion-autovia-transporte-mercancias` | 🔄 | Portada: "Transporte de mercancías" | Vuestro tráiler en carretera. |
 | `trailer-transporte-mercancias` | 🔄 | Zaragoza: ficha del tráiler, hasta que esté `flota/trailer-portabobinas-zaragoza` | Vuestro tráiler cargado de bobinas o material. |
 
@@ -161,7 +162,8 @@ cambiarlas por fotos vuestras: es lo que más confianza da al cliente.
 - Mecánico en taller de camiones: https://www.pexels.com/photo/mechanic-standing-and-looking-at-a-truck-in-the-garage-7564857/
 - Plaza del Pilar, Zaragoza: https://www.pexels.com/photo/historic-public-square-in-zaragoza-spain-34271804/
 - Costa de la Comunidad Valenciana: https://www.pexels.com/photo/cityscape-of-valencia-in-spain-17709372/
-- Pala cargadora y camión en obra: https://www.pexels.com/photo/brown-loader-beside-white-cargo-truck-3089685/
+- Retrocargadora en obra: https://www.pexels.com/photo/yellow-backhoe-loader-at-construction-site-40530437/
+- Camión con pluma articulada: https://www.pexels.com/photo/articulated-boom-truck-with-ace-loader-crane-29480553/
 - Camión en autovía: https://www.pexels.com/photo/a-truck-on-an-expressway-15595843/
 - Miniexcavadora: https://www.pexels.com/photo/a-person-using-a-mini-excavator-14846286/
 - Tractor con sembradora: https://www.pexels.com/photo/tractor-plowing-field-on-a-sunny-day-40610762/

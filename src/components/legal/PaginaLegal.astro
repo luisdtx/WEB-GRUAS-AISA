@@ -1,0 +1,79 @@
+---
+// Diseño común de las páginas legales: cabecera, índice de apartados, texto y enlaces a las otras páginas.
+// Los datos de la empresa salen de src/data/empresa.json; la fecha, de src/data/legal.ts.
+import Base from '../../layouts/Base.astro';
+import Migas from '../Migas.astro';
+import Icono from '../Icono.astro';
+import { enlacesLegales } from '../../data/navegacion';
+import { fechaTextosLegales } from '../../data/legal';
+import { rutaLimpia } from '../../lib/rutas';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+  h1: string;
+  migas: string;
+  entradilla: string;
+  /** Apartados de la página, para el índice ("En esta página") */
+  apartados: { id: string; titulo: string }[];
+}
+const { titulo, descripcion, h1, migas, entradilla, apartados } = Astro.props;
+const ruta = rutaLimpia(Astro.url);
+const fecha = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }).format(
+  new Date(`${fechaTextosLegales}T12:00:00`),
+);
+const otras = enlacesLegales.filter((l) => l.href !== ruta);
+---
+
+<Base titulo={titulo} descripcion={descripcion}>
+  <section data-zona="Cabecera legal" class="bg-azul-950 text-white">
+    <div class="contenedor py-10 md:py-14">
+      <Migas items={[{ texto: migas, href: ruta }]} claro />
+      <p class="antetitulo antetitulo-claro">Información legal</p>
+      <h1 class="mt-3 max-w-4xl text-[2.4rem] uppercase leading-[0.98] sm:text-6xl">{h1}</h1>
+      <p class="mt-5 max-w-2xl text-lg leading-relaxed text-azul-100">{entradilla}</p>
+      <p class="mt-4 text-sm text-azul-200">
+        Última actualización: <time datetime={fechaTextosLegales}>{fecha}</time>
+      </p>
+    </div>
+  </section>
+
+  <div class="contenedor grid gap-10 py-12 md:py-16 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-14">
+    <nav aria-label="En esta página" class="lg:sticky lg:top-28 lg:self-start">
+      <p class="font-titulos text-lg font-bold uppercase tracking-wide text-azul-900">En esta página</p>
+      <ol class="mt-3 grid gap-1 border-l-4 border-ambar-500 pl-4 text-[0.95rem]">
+        {
+          apartados.map((a) => (
+            <li>
+              <a href={`#${a.id}`} class="block py-1 text-acero-700 underline-offset-2 hover:text-azul-700 hover:underline">
+                {a.titulo}
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+
+    <div class="min-w-0">
+      <div class="prosa legal max-w-3xl">
+        <slot />
+      </div>
+
+      <aside class="mt-12 max-w-3xl rounded-lg bg-acero-50 p-6 ring-1 ring-acero-200">
+        <p class="font-titulos text-xl font-bold uppercase text-azul-900">Más información legal</p>
+        <ul class="mt-3 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-x-6">
+          {
+            otras.map((l) => (
+              <li>
+                <a href={l.href} class="inline-flex items-center gap-2 font-semibold text-azul-700 underline-offset-2 hover:underline">
+                  <Icono nombre="FileText" class="size-4" />
+                  {l.texto}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </aside>
+    </div>
+  </div>
+</Base>

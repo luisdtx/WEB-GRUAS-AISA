@@ -2,7 +2,7 @@
 // Página privada para que tus propias visitas no cuenten en las estadísticas.
 // Ábrela una vez en cada móvil y ordenador que uses y pulsa el botón. No sale en Google ni en el menú.
 import Base from '../layouts/Base.astro';
-import Icono from '../components/Icono.astro';
+import EstadoEstadisticas from '../components/EstadoEstadisticas.astro';
 ---
 
 <Base
@@ -20,23 +20,8 @@ import Icono from '../components/Icono.astro';
         usas otro, tendrás que volver a hacerlo.
       </p>
 
-      <div class="mt-8 rounded-lg bg-white p-6 ring-1 ring-acero-200 md:p-8">
-        <p class="flex items-center gap-3 text-lg font-semibold" aria-live="polite">
-          <span id="estado-icono" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-acero-100 text-acero-600">
-            <Icono nombre="CircleHelp" class="size-6" />
-          </span>
-          <span id="estado-texto">Comprobando este navegador…</span>
-        </p>
-        <div class="mt-6 flex flex-col gap-3 sm:flex-row">
-          <button type="button" id="no-contar" class="boton boton-primario">
-            <Icono nombre="EyeOff" class="size-5" />
-            No contar mis visitas
-          </button>
-          <button type="button" id="contar" class="boton boton-contorno">
-            <Icono nombre="Eye" class="size-5" />
-            Volver a contarlas
-          </button>
-        </div>
+      <div class="mt-8">
+        <EstadoEstadisticas />
       </div>
       <p class="mt-6 text-sm text-acero-600">
         Esta página no aparece en Google ni en el menú de la web. Guárdala en favoritos si la necesitas más adelante.
@@ -45,28 +30,3 @@ import Icono from '../components/Icono.astro';
   </section>
 </Base>
 
-<script>
-  const CLAVE = 'umami.disabled';
-  const texto = document.getElementById('estado-texto')!;
-  const icono = document.getElementById('estado-icono')!;
-
-  function pintar() {
-    const excluido = localStorage.getItem(CLAVE) === '1';
-    texto.textContent = excluido
-      ? 'Listo: las visitas desde este navegador NO se cuentan.'
-      : 'Las visitas desde este navegador SÍ se cuentan en las estadísticas.';
-    icono.className = `flex size-10 shrink-0 items-center justify-center rounded-full ${
-      excluido ? 'bg-green-100 text-green-700' : 'bg-ambar-100 text-ambar-600'
-    }`;
-  }
-
-  document.getElementById('no-contar')!.addEventListener('click', () => {
-    localStorage.setItem(CLAVE, '1');
-    pintar();
-  });
-  document.getElementById('contar')!.addEventListener('click', () => {
-    localStorage.removeItem(CLAVE);
-    pintar();
-  });
-  pintar();
-</script>

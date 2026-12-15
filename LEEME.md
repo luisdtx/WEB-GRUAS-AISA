@@ -49,6 +49,9 @@ Páginas que ya puedes ver:
 | Blog | http://localhost:4321/blog |
 | Contacto y formulario de presupuesto | http://localhost:4321/contacto |
 | Mensaje de "solicitud enviada" | http://localhost:4321/presupuesto-enviado |
+| Aviso legal | http://localhost:4321/aviso-legal |
+| Política de privacidad | http://localhost:4321/politica-privacidad |
+| Política de cookies | http://localhost:4321/politica-cookies |
 | Panel del blog (mira `GUIA.md`) | http://localhost:4321/admin |
 | No contar mis visitas en las estadísticas | http://localhost:4321/no-contar-mis-visitas |
 
@@ -65,6 +68,8 @@ Páginas que ya puedes ver:
 | Textos del formulario de presupuesto | `src/pages/contacto.astro` |
 | Archivo que envía los presupuestos por email (Hostinger) | `public/enviar-presupuesto.php` (mira `GUIA.md`) |
 | Mensaje que sale al enviar el formulario | `src/pages/presupuesto-enviado.astro` |
+| Aviso legal, política de privacidad y de cookies | `src/pages/aviso-legal.astro`, `politica-privacidad.astro` y `politica-cookies.astro` (fecha en `src/data/legal.ts`) |
+| Aviso de cookies | `src/components/AvisoCookies.astro` (mira `GUIA.md`, apartado 4) |
 | Artículos del blog | Desde el panel `/admin` (mira `GUIA.md`) o a mano en `src/content/blog/` |
 | Estadísticas (identificador de Umami) | `src/data/empresa.json` → `estadisticas` |
 | Repositorio de GitHub del panel del blog | `src/data/empresa.json` → `web.repositorioGithub` |

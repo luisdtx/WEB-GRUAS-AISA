@@ -9,7 +9,7 @@ Para ver en cualquier momento lo que queda por rellenar, ejecuta en la terminal:
 npm run pendientes
 ```
 
-Última revisión: fase 5 (contacto y formulario de presupuesto).
+Última revisión: fase 6 (páginas legales y aviso de cookies).
 
 ## 1. Datos que faltan
 
@@ -17,10 +17,10 @@ npm run pendientes
 |---|---|---|
 | `[CALLE Y NÚMERO LA ALMUNIA]` | Calle y número de la nave/taller de La Almunia | `delegaciones.zaragoza.direccion` |
 | `[CALLE Y NÚMERO PUERTO DE SAGUNTO]` | Calle y número de la delegación de Valencia | `delegaciones.valencia.direccion` |
-| `[RAZÓN SOCIAL]` | Nombre legal de la empresa (por ejemplo "Grúas Aisa, S.L.") | `razonSocial` |
-| `[CIF]` | CIF o NIF | `cif` |
-| `[DOMICILIO SOCIAL]` | Domicilio fiscal que figura en el registro | `domicilioSocial` |
-| `[DATOS REGISTRO MERCANTIL]` | Tomo, folio, hoja e inscripción (si es sociedad) | `registroMercantil` |
+| `[RAZÓN SOCIAL]` | Nombre legal de la empresa (por ejemplo "Grúas Aisa, S.L."). Sale en el pie, el aviso legal, la privacidad y el formulario | `razonSocial` |
+| `[CIF]` | CIF o NIF. Sale en el aviso legal y la privacidad | `cif` |
+| `[DOMICILIO SOCIAL]` | Domicilio fiscal que figura en el registro. Sale en el aviso legal y la privacidad (es la dirección para ejercer los derechos de protección de datos) | `domicilioSocial` |
+| `[DATOS REGISTRO MERCANTIL]` | Si sois sociedad (S.L.): "Registro Mercantil de Zaragoza, tomo …, folio …, hoja …". Si sois autónomos, déjalo vacío (`""`) y esa línea desaparece del aviso legal | `registroMercantil` |
 | `[FUNDADOR DEL TALLER]` | Nombre de quien abrió Talleres Aisa en 1970. Sale en la línea del tiempo y se envía a Google como fundador | `historia.fundador` |
 | `[AÑO PASO A TRANSPORTE]` | Año en que empezasteis a transportar maquinaria. Sale en la línea del tiempo | `historia.anoPasoATransporte` |
 | `[DOMINIO]` | El dominio que has comprado en Hostinger (por ejemplo gruasaisa.es): dime cuál es | `web.dominio` y `web.url` (ahora pone `https://www.dominio-pendiente.es`) |
@@ -53,9 +53,23 @@ npm run pendientes
   - Junto al peso de la máquina pone "Nuestros camiones llevan hasta 12 t. Si no lo sabes, elige «No lo sé»".
   - Después de enviar el formulario dice "Te llamaremos o te escribiremos lo antes posible, de lunes a viernes de 7:00 a 18:00", y ofrece llamar si es urgente.
 
+- **Páginas legales (nuevo en la fase 6):** el aviso legal, la política de privacidad y la de cookies son plantillas
+  con tus datos. Conviene que tu gestoría o asesor les eche un vistazo antes de publicar la web. He supuesto:
+  - Que los presupuestos que no se convierten en trabajo se guardan **como mucho un año**. Como te llegan a Gmail,
+    acuérdate de borrar de vez en cuando los emails de presupuestos de hace más de un año.
+  - Que usáis una **asesoría o gestoría** para facturar. Si no es así, se quita esa línea.
+  - Que el alojamiento de Hostinger está en **Europa**. Lo comprobaremos al publicar (en el panel de Hostinger pone
+    dónde está el servidor).
+- **Aviso de cookies (nuevo en la fase 6):** solo pide permiso para los mapas de Google, porque es lo único que pone
+  cookies. Las estadísticas (Umami) no usan cookies y no lo necesitan; aun así, en la política de cookies cualquiera
+  puede pedir que no se cuente su visita.
+
 ## 3. Textos y fotos que puliremos al final
 
 Cuando esté toda la web creada, repasaremos juntos los textos y las fotos. Apunto aquí lo que ya sabemos:
+
+- **La A-23:** la has quitado de la tarjeta de Valencia de la portada. Sigue en la página de Valencia, en la línea del
+  tiempo de Talleres Aisa y en el mapa de rutas. Dime si la quito también de ahí.
 
 - **Contacto, "Nuestras delegaciones":** la frase "llámanos antes: muchas horas estamos en ruta" no te convencía. De
   momento la he cambiado por una neutra: "Un mismo teléfono, el mismo email y el mismo horario para las dos
@@ -68,6 +82,11 @@ Cuando esté toda la web creada, repasaremos juntos los textos y las fotos. Apun
   cambia en `src/data/empresa.json`.
 - **Alojamiento y dominio:** comprados en Hostinger para 4 años. La web se publicará ahí (fase de publicación).
 - **GitHub:** la web está guardada en tu repositorio `luisdtx/web-gruas-aisa`. El panel del blog ya apunta ahí.
+- **Portada (tus comentarios en la vista previa):** reescritas la frase de debajo del titular y las de las tarjetas de
+  Zaragoza y Valencia (sin la A-23). El dato "Viajes a todo Aragón" ahora dice "Viajes a todo Aragón y Comunidad
+  Valenciana". En "Maquinaria de construcción" he quitado las miniexcavadoras y la frase de alquiladores,
+  concesionarios y constructoras, y he cambiado la foto de la pala cargadora por una retrocargadora. En "Carga y descarga con pluma" sale ahora una foto
+  genérica de un camión con la pluma desplegada.
 - **Tipos de máquina del formulario:** confirmados, con cargadora y plataforma articulada o de brazo añadidas. Si
   eligen "Otra", aparece una casilla para escribir qué hay que llevar. Se cambian en `src/data/formulario.ts`.
 
