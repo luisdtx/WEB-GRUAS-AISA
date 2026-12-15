@@ -16,7 +16,7 @@
   "web": {
     "url": "https://www.dominio-pendiente.es",
     "dominio": "[DOMINIO]",
-    "repositorioGithub": "[USUARIO-GITHUB]/gruas-aisa-web",
+    "repositorioGithub": "luisdtx/web-gruas-aisa",
     "ramaGithub": "main"
   },
   "estadisticas": {

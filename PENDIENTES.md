@@ -28,7 +28,6 @@ npm run pendientes
 | `[MEDIDAS PLATAFORMA CAMIÓN 2 EJES]` | Largo × ancho de la plataforma del camión urbano | `flota` → `zgz-ciudad-2-ejes` → `plataforma` |
 | `[CARGA ÚTIL TRÁILER]` | Carga útil de los tráileres de Zaragoza y Valencia | `flota` → `zgz-trailer` y `vlc-trailer` → `cargaUtil` |
 | Redes sociales | Enlaces de Facebook, Instagram, LinkedIn, etc. Si se dejan vacíos, no aparecen | `redes` |
-| `[USUARIO-GITHUB]` | Tu nombre de usuario de GitHub. El panel del blog guarda los artículos en el repositorio `tu-usuario/gruas-aisa-web`. Lo configuramos juntos al publicar | `web.repositorioGithub` |
 | Identificador de Umami (vacío) | El "Website ID" de tus estadísticas. Mientras esté vacío, no se cuentan visitas. Pasos en `GUIA.md` | `estadisticas.umamiId` |
 
 ## 2. Datos que he supuesto: confírmalos
@@ -68,6 +67,7 @@ Cuando esté toda la web creada, repasaremos juntos los textos y las fotos. Apun
   del formulario. Si más adelante creas un email de tu dominio en Hostinger (por ejemplo info@tudominio.es), se
   cambia en `src/data/empresa.json`.
 - **Alojamiento y dominio:** comprados en Hostinger para 4 años. La web se publicará ahí (fase de publicación).
+- **GitHub:** la web está guardada en tu repositorio `luisdtx/web-gruas-aisa`. El panel del blog ya apunta ahí.
 - **Tipos de máquina del formulario:** confirmados, con cargadora y plataforma articulada o de brazo añadidas. Si
   eligen "Otra", aparece una casilla para escribir qué hay que llevar. Se cambian en `src/data/formulario.ts`.
 

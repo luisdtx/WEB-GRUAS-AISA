@@ -106,8 +106,8 @@ Abre **http://localhost:4321/admin**, pulsa **"Iniciar sesión"** y ya puedes es
 La web irá en tu alojamiento de **Hostinger**. Para que el panel funcione en internet hacen falta tres pasos, que
 haremos juntos en la fase de publicación:
 
-1. Subir la web a un **repositorio de GitHub** en tu cuenta, por ejemplo `tu-usuario/gruas-aisa-web`, y escribir
-   ese nombre en `src/data/empresa.json` → `web.repositorioGithub`.
+1. ~~Subir la web a un **repositorio de GitHub**~~ **Hecho:** la web está en `luisdtx/web-gruas-aisa` y el panel ya
+   apunta ahí (`src/data/empresa.json` → `web.repositorioGithub`).
 2. Preparar la **publicación automática**: cada vez que publicas un artículo, GitHub reconstruye la web y la sube
    sola a Hostinger en un par de minutos. Solo hay que darle a GitHub los datos de acceso FTP de Hostinger, una vez.
 3. Dar permiso al panel para entrar con GitHub: se crea una "OAuth App" en GitHub y un pequeño archivo en Hostinger
