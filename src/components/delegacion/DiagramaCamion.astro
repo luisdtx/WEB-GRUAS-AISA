@@ -206,15 +206,29 @@ const cotaSvg =
   largo && cota
     ? `<path d="M${cota[0]} 114 V122 M${cota[1]} 114 V122 M${cota[0]} 118 H${cota[1]}" stroke="${c('acero-400')}" stroke-width="1"/>
        <path d="M${cota[0]} 118 l5 -2.5 v5 Z M${cota[1]} 118 l-5 -2.5 v5 Z" fill="${c('acero-400')}"/>
-       <text x="${(cota[0] + cota[1]) / 2}" y="121.5" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="0.3" fill="${c('acero-600')}" stroke="#fff" stroke-width="5" paint-order="stroke">Plataforma de ${largo}</text>`
+`
     : '';
+// El texto de la cota va en HTML (no dentro del dibujo) para que se lea al mismo tamaño que el resto de la ficha,
+// aunque el dibujo se vea pequeño en el móvil o en columnas estrechas.
+const centroCota = cota ? (((cota[0] + cota[1]) / 2 / 320) * 100).toFixed(2) : '50';
 ---
 
-<svg
-  viewBox="0 0 320 126"
-  class={clase}
-  aria-hidden="true"
-  focusable="false"
-  fill="none"
-  set:html={sueloSvg + sombraSvg + dibujo + cotaSvg}
-/>
+<div class:list={['relative', clase]} aria-hidden="true">
+  <svg
+    viewBox="0 0 320 126"
+    class="block h-auto w-full"
+    focusable="false"
+    fill="none"
+    set:html={sueloSvg + sombraSvg + dibujo + cotaSvg}
+  />
+  {
+    largo && cota && (
+      <span
+        class="absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-sm bg-white px-1.5 py-0.5 text-xs font-bold leading-none text-acero-700"
+        style={`left: ${centroCota}%; top: ${((118 / 126) * 100).toFixed(2)}%`}
+      >
+        Plataforma de {largo}
+      </span>
+    )
+  }
+</div>
