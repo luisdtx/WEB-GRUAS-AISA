@@ -20,7 +20,6 @@ npm run pendientes
 | `[DATOS REGISTRO MERCANTIL]` | Si sois sociedad (S.L.): "Registro Mercantil de Zaragoza, tomo …, folio …, hoja …". Si sois autónomos, déjalo vacío (`""`) y esa línea desaparece del aviso legal | `registroMercantil` |
 | `[DOMINIO]` | El dominio que has comprado en Hostinger (por ejemplo gruasaisa.es): dime cuál es | `web.dominio` y `web.url` (ahora pone `https://www.dominio-pendiente.es`) |
 | `[MEDIDAS PLATAFORMA CAMIÓN CON PLUMA]` | Largo × ancho de la caja del camión con pluma | `flota` → `zgz-pluma` → `plataforma` |
-| `[ANCHO]` | Ancho de la plataforma del camión urbano (el largo ya está: 7,30 m) | `flota` → `zgz-ciudad-2-ejes` → `plataforma` |
 | `[CARGA ÚTIL TRÁILER]` | Carga útil de los tráileres de Zaragoza y Valencia | `flota` → `zgz-trailer` y `vlc-trailer` → `cargaUtil` |
 | Redes sociales | Enlaces de Facebook, Instagram, LinkedIn, etc. Si se dejan vacíos, no aparecen | `redes` |
 | Identificador de Umami (vacío) | El "Website ID" de tus estadísticas. Mientras esté vacío, no se cuentan visitas. Pasos en `GUIA.md` | `estadisticas.umamiId` |
@@ -84,6 +83,7 @@ Cuando esté toda la web creada, repasaremos juntos los textos y las fotos. Apun
   El nombre que se enseña como base se cambia en `src/data/empresa.json`, en `zonaBase`.
 - **Historia:** fundador José Luis Aisa (1970) y paso al transporte de maquinaria en 2017.
 - **Razón social:** Talleres Aisa, S.L.
+- **Plataforma del camión de 2 ejes:** 7,30 m de largo × 2,5 m de ancho.
 - **Alojamiento y dominio:** comprados en Hostinger para 4 años. La web se publicará ahí (fase de publicación).
 - **GitHub:** la web está guardada en tu repositorio `luisdtx/web-gruas-aisa`. El panel del blog ya apunta ahí.
 - **Portada (tus comentarios en la vista previa):** reescritas la frase de debajo del titular y las de las tarjetas de
