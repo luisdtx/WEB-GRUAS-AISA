@@ -80,7 +80,7 @@ Cuando esté toda la web creada, repasaremos juntos los textos y las fotos. Apun
 - **Dirección de Valencia:** Carrer del Montgó, 3, 46529 Canet d'en Berenguer (Valencia). En los textos pongo "Canet d'en
   Berenguer, junto a Puerto de Sagunto", porque Sagunto es más conocido y la gente lo busca más. Igual que con La Almunia,
   escríbela exactamente así en la ficha de Google Business de Valencia.
-- **Historia:** fundador Jose Li (1970) y paso al transporte de maquinaria en 2017.
+- **Historia:** fundador José Luis Aisa (1970) y paso al transporte de maquinaria en 2017.
 - **Razón social:** Talleres Aisa, S.L.
 - **Alojamiento y dominio:** comprados en Hostinger para 4 años. La web se publicará ahí (fase de publicación).
 - **GitHub:** la web está guardada en tu repositorio `luisdtx/web-gruas-aisa`. El panel del blog ya apunta ahí.
