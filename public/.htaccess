@@ -1,0 +1,102 @@
+# Grúas AISA · Configuración del servidor de Hostinger
+# Este archivo se publica tal cual en public_html. No hace falta tocarlo: sirve para cualquier dominio.
+#
+# 1. Direcciones sin ".html": /contacto abre contacto.html (la web se genera así)
+# 2. Siempre con https y sin "www" (https://gruasaisa.es)
+# 3. Nuestra página de error 404
+# 4. Archivos internos que no se pueden abrir desde el navegador
+# 5. Caché y compresión, para que la web cargue rápido
+# 6. Cabeceras de seguridad
+
+Options -Indexes -MultiViews
+DirectoryIndex index.html index.php
+AddDefaultCharset utf-8
+AddType application/manifest+json .webmanifest
+AddType text/yaml .yml
+
+# Sin esto, /blog (que es a la vez página y carpeta) acabaría en /blog/ y no abriría blog.html
+DirectorySlash Off
+
+ErrorDocument 404 /404.html
+# Lo que está prohibido abrir también enseña nuestra página de "no encontrada"
+ErrorDocument 403 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # --- 2. Una sola dirección: https y sin www --------------------------------------------------------
+  # www.gruasaisa.es (con http o https) → https://gruasaisa.es, en un solo salto
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L,NE]
+
+  # http → https (la segunda condición evita un bucle si Hostinger pone un proxy delante)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L,NE]
+
+  # --- 4. Archivos internos ---------------------------------------------------------------------------
+  # Datos del formulario, PHPMailer y los datos del inicio de sesión del panel: los usa el servidor, no el navegador
+  RewriteRule ^formulario(/|$) - [R=404,L]
+  RewriteRule ^oauth/config\.php$ - [R=404,L]
+  # Archivos ocultos (empiezan por punto), salvo .well-known, que Hostinger usa para el certificado https
+  RewriteRule (^|/)\.(?!well-known(/|$)) - [R=404,L]
+
+  # --- 1. Direcciones limpias -----------------------------------------------------------------------------
+  # El panel del blog vive en la carpeta /admin/
+  RewriteRule ^admin$ https://%{HTTP_HOST}/admin/ [R=301,L]
+
+  # Quien escriba /index.html o /contacto.html va a la dirección limpia (/ o /contacto)
+  RewriteCond %{REQUEST_URI} !^/admin/
+  RewriteCond %{THE_REQUEST} \s/+((?:[^\s?]*/)?)index\.html[\s?]
+  RewriteRule ^ https://%{HTTP_HOST}/%1 [R=301,L,NE]
+  RewriteCond %{REQUEST_URI} !^/admin/
+  RewriteCond %{THE_REQUEST} \s/+([^\s?]+?)\.html[\s?]
+  RewriteRule ^ https://%{HTTP_HOST}/%1 [R=301,L,NE]
+
+  # Sin barra al final: /contacto/ → /contacto (menos /admin/, que es una carpeta de verdad)
+  RewriteCond %{REQUEST_URI} !^/admin/
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^(.+)/$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+  # /contacto → contacto.html (sin cambiar la dirección que ve el visitante)
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^(.+)$ $1.html [L]
+</IfModule>
+
+# --- 5. Caché ---------------------------------------------------------------------------------------------
+# Las páginas se comprueban siempre, para que los cambios se vean al momento. Las fotos, estilos y scripts
+# de /_astro/ llevan su propio archivo .htaccess y se guardan un año, porque su nombre cambia cuando cambian.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 week"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType application/xml "access plus 1 hour"
+  ExpiresByType text/xml "access plus 1 hour"
+  ExpiresByType text/plain "access plus 1 hour"
+  ExpiresByType text/yaml "access plus 0 seconds"
+  ExpiresByType application/json "access plus 0 seconds"
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|php|yml|json|xml|txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+# --- 5. Compresión ----------------------------------------------------------------------------------------
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/css text/plain text/xml text/yaml application/javascript text/javascript application/json application/xml application/manifest+json image/svg+xml
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml text/yaml application/javascript text/javascript application/json application/xml application/manifest+json image/svg+xml
+</IfModule>
+
+# --- 6. Seguridad -----------------------------------------------------------------------------------------
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
+</IfModule>

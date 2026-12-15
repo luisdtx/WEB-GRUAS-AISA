@@ -11,6 +11,11 @@ export const GET: APIRoute = ({ site }) => {
       name: 'github',
       repo: empresa.web.repositorioGithub,
       branch: empresa.web.ramaGithub,
+      // Inicio de sesión con GitHub a través de nuestro propio alojamiento (public/oauth/github.php),
+      // porque la web no está en Netlify. Las claves de GitHub van en config-github.php, fuera de public_html.
+      base_url: web,
+      auth_endpoint: 'oauth/github.php',
+      auth_scope: 'repo',
       commit_messages: {
         create: 'Blog: nuevo artículo «{{slug}}»',
         update: 'Blog: cambios en «{{slug}}»',

@@ -9,16 +9,13 @@ Para ver en cualquier momento lo que queda por rellenar, ejecuta en la terminal:
 npm run pendientes
 ```
 
-Última revisión: fase 6 (páginas legales y aviso de cookies).
+Última revisión: fase 7 (publicación en Hostinger).
 
 ## 1. Datos que faltan
 
 | Marcador | Qué hay que poner | Dónde se cambia (`src/data/empresa.json`) |
 |---|---|---|
-| `[CIF]` | CIF o NIF. Sale en el aviso legal y la privacidad | `cif` |
-| `[DOMICILIO SOCIAL]` | Domicilio fiscal que figura en el registro. Sale en el aviso legal y la privacidad (es la dirección para ejercer los derechos de protección de datos) | `domicilioSocial` |
 | `[DATOS REGISTRO MERCANTIL]` | Si sois sociedad (S.L.): "Registro Mercantil de Zaragoza, tomo …, folio …, hoja …". Si sois autónomos, déjalo vacío (`""`) y esa línea desaparece del aviso legal | `registroMercantil` |
-| `[DOMINIO]` | El dominio que has comprado en Hostinger (por ejemplo gruasaisa.es): dime cuál es | `web.dominio` y `web.url` (ahora pone `https://www.dominio-pendiente.es`) |
 | `[MEDIDAS PLATAFORMA CAMIÓN CON PLUMA]` | Largo × ancho de la caja del camión con pluma | `flota` → `zgz-pluma` → `plataforma` |
 | Redes sociales | Enlaces de Facebook, Instagram, LinkedIn, etc. Si se dejan vacíos, no aparecen | `redes` |
 | Identificador de Umami (vacío) | El "Website ID" de tus estadísticas. Mientras esté vacío, no se cuentan visitas. Pasos en `GUIA.md` | `estadisticas.umamiId` |
@@ -70,9 +67,12 @@ Cuando esté toda la web creada, repasaremos juntos los textos y las fotos. Apun
 
 ## 4. Ya resuelto
 
-- **Email:** luis.angel.aisa.ordonez@gmail.com, para las dos delegaciones. Es también donde llegan los presupuestos
-  del formulario. Si más adelante creas un email de tu dominio en Hostinger (por ejemplo info@tudominio.es), se
-  cambia en `src/data/empresa.json`.
+- **Dominio:** gruasaisa.es. La web usa siempre `https://gruasaisa.es`, sin www (quien escriba www llega igual).
+- **Emails:** `info@gruasaisa.es` es el que sale en la web, para las dos delegaciones, y donde llegan los presupuestos
+  del formulario. `web@gruasaisa.es` es la cuenta que usa el formulario para enviarlos (nadie la lee). Las dos se
+  crean en Hostinger (pasos en `GUIA.md`, apartado 5).
+- **Datos legales:** Talleres Aisa, S.L., CIF B50641463, domicilio social en Avenida de Zaragoza, 15, 50100 La Almunia
+  de Doña Godina (Zaragoza).
 - **Dirección de La Almunia:** Avenida de Zaragoza, 15, 50100 La Almunia de Doña Godina (Zaragoza). Escríbela igual
   en tu ficha de Google Business, para que Google vea los mismos datos en los dos sitios.
 - **Dirección de Valencia:** Carrer del Montgó, 3, 46529 Canet d'en Berenguer (Valencia). Como pediste, en los textos,

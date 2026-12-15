@@ -1,0 +1,8 @@
+# Fotos, estilos y scripts de la web. Su nombre cambia cada vez que cambian, así que el navegador
+# puede guardarlos un año sin volver a pedirlos.
+<IfModule mod_expires.c>
+  ExpiresActive Off
+</IfModule>
+<IfModule mod_headers.c>
+  Header set Cache-Control "public, max-age=31536000, immutable"
+</IfModule>

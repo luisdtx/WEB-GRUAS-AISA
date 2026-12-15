@@ -74,6 +74,10 @@ Páginas que ya puedes ver:
 | Estadísticas (identificador de Umami) | `src/data/empresa.json` → `estadisticas` |
 | Repositorio de GitHub del panel del blog | `src/data/empresa.json` → `web.repositorioGithub` |
 | Una foto | `src/assets/images/` (mira `FOTOS.md`) |
+| Dominio de la web | `src/data/empresa.json` → `web.url` y `web.dominio` |
+| Reglas del servidor (direcciones sin .html, https, sin www, caché) | `public/.htaccess` |
+| Publicación automática en Hostinger | `.github/workflows/publicar.yml` (mira `GUIA.md`, apartado 5) |
+| Inicio de sesión del panel del blog | `public/oauth/github.php` (las claves van en `config-github.php`, en Hostinger) |
 
 ## Otras órdenes útiles
 
@@ -84,5 +88,4 @@ Páginas que ya puedes ver:
 | `npm run pendientes` | Lista los datos que faltan por rellenar |
 | `npm run panel` | Permite usar el panel del blog en tu ordenador (junto con `npm run dev`) |
 
-El blog, las estadísticas y el formulario de presupuesto se explican en `GUIA.md`. La publicación en internet se
-explicará en la última fase.
+El blog, las estadísticas, el formulario de presupuesto y la publicación en Hostinger se explican en `GUIA.md`.

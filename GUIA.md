@@ -1,8 +1,8 @@
-# Guía de uso: blog, estadísticas, formulario y cookies
+# Guía de uso: blog, estadísticas, formulario, cookies y publicación
 
 Esta guía explica, sin tecnicismos, cómo publicar artículos en el blog, cómo ver las estadísticas de la web, cómo
 te llegan las peticiones de presupuesto del formulario y cómo funcionan el aviso de cookies y las páginas legales.
-La publicación de la web en internet se explicará en la última fase.
+Cómo publicar la web en Hostinger está en el **apartado 5**.
 
 ---
 
@@ -101,17 +101,10 @@ npm run panel
 Abre **http://localhost:4321/admin**, pulsa **"Iniciar sesión"** y ya puedes escribir. Los artículos se guardan en
 `src/content/blog/` y sus fotos en `src/assets/images/blog/`. Para parar, pulsa `Ctrl + C` en las dos terminales.
 
-### Lo que haremos al publicar la web (una sola vez)
+### Para que el panel funcione en internet (una sola vez)
 
-La web irá en tu alojamiento de **Hostinger**. Para que el panel funcione en internet hacen falta tres pasos, que
-haremos juntos en la fase de publicación:
-
-1. ~~Subir la web a un **repositorio de GitHub**~~ **Hecho:** la web está en `luisdtx/web-gruas-aisa` y el panel ya
-   apunta ahí (`src/data/empresa.json` → `web.repositorioGithub`).
-2. Preparar la **publicación automática**: cada vez que publicas un artículo, GitHub reconstruye la web y la sube
-   sola a Hostinger en un par de minutos. Solo hay que darle a GitHub los datos de acceso FTP de Hostinger, una vez.
-3. Dar permiso al panel para entrar con GitHub: se crea una "OAuth App" en GitHub y un pequeño archivo en Hostinger
-   que hace de puente. Son unos minutos.
+Son los pasos 4 a 8 del **apartado 5**: la publicación automática desde GitHub y el permiso del panel para entrar
+con tu cuenta de GitHub. Una vez hechos, el panel está en **https://gruasaisa.es/admin/**.
 
 ---
 
@@ -235,15 +228,13 @@ npm run dev
 
 Y abre **http://localhost:4321/contacto**.
 
-### Lo que haremos al publicar la web (una sola vez)
+### Al publicar la web (una sola vez)
 
-1. En Hostinger, crear una **cuenta de correo de tu dominio** para la web, por ejemplo `web@tudominio.es`.
-2. Copiar la plantilla `config-correo.ejemplo.php` como `config-correo.php` **en la carpeta de encima de
-   `public_html`** y poner ahí el usuario y la contraseña de esa cuenta. Así los emails salen firmados por tu dominio,
-   llegan mejor y no caen en spam. Esa contraseña no va nunca a GitHub ni a la web pública.
-3. Hacer una prueba real desde el móvil y comprobar que te llega el email.
+Son los pasos 2, 3 y 7 del **apartado 5**: crear `info@gruasaisa.es` (donde llegan los presupuestos) y
+`web@gruasaisa.es` (la cuenta que los envía), poner la contraseña de `web@` en `config-correo.php`, fuera de
+`public_html`, y hacer una prueba real.
 
-Si no se hace el paso 2, el formulario funciona igual (usa el sistema de correo básico del alojamiento), pero
+Si falta `config-correo.php`, el formulario funciona igual (usa el sistema de correo básico del alojamiento), pero
 Hostinger limita esos envíos a 100 al día y es más fácil que acaben en spam.
 
 ### Spam
@@ -304,7 +295,148 @@ añadirlo al aviso de cookies y a la política de cookies, y volver a preguntar 
 ### Lo que te toca a ti
 
 - Que tu gestoría o asesor revise los tres textos legales antes de publicar la web.
-- Borrar de vez en cuando de tu Gmail los emails de presupuestos de hace más de un año (la política de privacidad dice
+- Borrar de vez en cuando del correo `info@gruasaisa.es` los emails de presupuestos de hace más de un año (la política de privacidad dice
   que se guardan como mucho un año si no hay trabajo).
 - Si alguien te pide ver, corregir o borrar sus datos, contestarle en menos de un mes.
 
+
+---
+
+## 5. Publicar la web en Hostinger (una sola vez)
+
+Así queda montado:
+
+- **GitHub** (`luisdtx/web-gruas-aisa`) guarda la web. Cada vez que cambia algo (un artículo nuevo desde el panel, un
+  dato en `empresa.json`…), GitHub construye la web y la sube sola a Hostinger por FTP en unos 2 minutos.
+- **Hostinger** sirve la web en **https://gruasaisa.es** y envía los emails del formulario.
+- Las **contraseñas y claves** van en dos archivos que solo existen en Hostinger, en la carpeta de encima de
+  `public_html` (nadie puede abrirlos desde el navegador), y en los "secrets" de GitHub (nadie puede leerlos, ni
+  siquiera tú después de guardarlos). **No van nunca en el chat, ni en un email, ni en el código.**
+
+Hazlo en este orden. Los nombres de los menús de Hostinger pueden cambiar un poco con el tiempo: si no encuentras
+uno, busca la palabra en el buscador de arriba del panel (hPanel).
+
+### Paso 1. Dominio y https
+
+1. Entra en **hPanel** (el panel de Hostinger) → **Sitios web** (Websites). Comprueba que `gruasaisa.es` aparece
+   como sitio web de tu plan de alojamiento. Si no, añádelo con **"Añadir sitio web"** → sitio vacío ("Empty
+   website" o similar). No instales WordPress ni ningún creador de webs.
+2. En ese sitio, entra en **Seguridad → SSL**. El certificado de `gruasaisa.es` tiene que estar **activo** (Hostinger
+   lo pone gratis y solo, pero puede tardar unas horas desde que el dominio apunta al alojamiento).
+
+> No publiques la web hasta que el SSL esté activo: la web manda siempre a `https://` y, sin certificado, el
+> navegador avisaría de que no es segura.
+
+### Paso 2. Los dos emails del dominio
+
+1. hPanel → **Correos electrónicos** (Emails) → elige `gruasaisa.es`. Si te lo pide, activa el correo gratuito que
+   incluye tu plan.
+2. **Crear cuenta de correo**:
+   - `info@gruasaisa.es`: el de la web y los clientes. Aquí llegan los presupuestos del formulario.
+   - `web@gruasaisa.es`: la cuenta que usa la web para **enviar** los presupuestos. Nadie tiene que leerla.
+   Pon a cada una una contraseña larga y distinta (Hostinger puede generarla) y guárdalas en un sitio seguro.
+3. En la misma sección de correo, mira si Hostinger avisa de algún registro **DNS de correo** pendiente (SPF, DKIM,
+   DMARC). Si el dominio usa los servidores de Hostinger, se ponen solos; si hay un botón para arreglarlos, púlsalo.
+   Sin ellos, los emails acaban en spam.
+4. Para leer `info@gruasaisa.es`:
+   - En el ordenador: el **webmail** de Hostinger (desde la sección de correo, botón "Webmail").
+   - En el móvil: añade la cuenta en la app de correo con estos datos: entrada **IMAP** `imap.hostinger.com`,
+     puerto **993**, SSL; salida **SMTP** `smtp.hostinger.com`, puerto **465**, SSL; usuario: el email completo.
+
+> Si prefieres reenviar `info@` a tu Gmail, dímelo antes: hay que volver a poner a Google en la política de
+> privacidad, porque los datos de los clientes pasarían también por Gmail.
+
+### Paso 3. La contraseña del formulario (`config-correo.php`)
+
+1. hPanel → **Archivos → Administrador de archivos**.
+2. Busca la carpeta `public_html` de `gruasaisa.es` y **sube un nivel**: la carpeta que la contiene (suele llamarse
+   `gruasaisa.es`, dentro de `domains`). Ahí, **fuera** de `public_html`, crea un archivo nuevo llamado
+   `config-correo.php`.
+3. Copia dentro el contenido de `config-correo.ejemplo.php` (está en la carpeta de la web) y cambia
+   `CONTRASEÑA-DE-ESA-CUENTA` por la contraseña de `web@gruasaisa.es`. Lo demás ya está bien. Guarda.
+
+Tiene que quedar así:
+
+```
+gruasaisa.es/              ← carpeta de encima
+├── config-correo.php      ← aquí (y en el paso 8, config-github.php)
+└── public_html/           ← la web
+```
+
+### Paso 4. Una cuenta FTP solo para GitHub
+
+1. hPanel → **Archivos → Cuentas FTP** (FTP Accounts).
+2. Crea una cuenta nueva:
+   - Usuario: `github`.
+   - Contraseña: una larga, generada.
+   - Carpeta (Directory): **`public_html`** de `gruasaisa.es`, para que la cuenta entre directamente ahí y no pueda
+     tocar nada más (ni los archivos de contraseñas del paso 3).
+3. Apunta los datos que muestra Hostinger: el **servidor FTP** (Hostname, por ejemplo `ftp.gruasaisa.es`, o una IP),
+   el **usuario completo** (Hostinger le añade delante un código, por ejemplo `u123456789.github`) y la contraseña.
+
+### Paso 5. Darle a GitHub los datos del FTP
+
+1. Entra en **https://github.com/luisdtx/web-gruas-aisa** → **Settings** → **Secrets and variables** → **Actions**.
+2. En la pestaña **Secrets**, pulsa **"New repository secret"** tres veces:
+
+   | Name | Secret |
+   |---|---|
+   | `FTP_SERVIDOR` | el servidor FTP del paso 4 (sin `ftp://`) |
+   | `FTP_USUARIO` | el usuario FTP completo |
+   | `FTP_CONTRASENA` | la contraseña de esa cuenta FTP |
+
+Una vez guardados, ni tú ni nadie puede volver a verlos: solo cambiarlos.
+
+### Paso 6. Primera publicación
+
+1. En el repositorio, pestaña **Actions** → **"Publicar la web en Hostinger"** → botón **"Run workflow"** → **Run
+   workflow**.
+2. Espera a que salga el círculo **verde** (unos 2–3 minutos). Si sale rojo, pulsa en él para ver qué paso ha fallado:
+   - Falla **"Subir a Hostinger"** con un error de conexión segura (TLS/SSL): en **Settings → Secrets and variables →
+     Actions → Variables**, crea la variable `FTP_PROTOCOLO` con el valor `ftp` y vuelve a lanzarlo.
+   - Falla con "login" o "530": revisa usuario y contraseña de los secrets.
+3. En el Administrador de archivos de Hostinger, borra de `public_html` el archivo **`default.php`** si está (es la
+   página de "web en construcción" de Hostinger).
+4. Abre **https://gruasaisa.es**. Comprueba también que `http://www.gruasaisa.es` te lleva a `https://gruasaisa.es`
+   y que `https://gruasaisa.es/contacto` se abre.
+
+> Si GitHub dice que ha subido todo pero la web no aparece, los archivos han ido a otra carpeta. Mira en el
+> Administrador de archivos dónde han quedado y dímelo: se ajusta con la variable `FTP_CARPETA`.
+
+### Paso 7. Probar el formulario
+
+Desde el móvil, pide un presupuesto de prueba en **https://gruasaisa.es/contacto**. Tiene que llegar a
+`info@gruasaisa.es`, enviado por `web@gruasaisa.es`, con la delegación en el asunto. Si no llega en unos minutos,
+mira la carpeta de spam y revisa el paso 3.
+
+### Paso 8. Permiso del panel del blog
+
+El panel entra con tu cuenta de GitHub. Para eso, GitHub tiene que conocer la web:
+
+1. En GitHub, arriba a la derecha, tu foto → **Settings** → abajo del todo, **Developer settings** → **OAuth Apps** →
+   **New OAuth App**:
+
+   | Campo | Qué poner |
+   |---|---|
+   | Application name | `Panel del blog Grúas AISA` |
+   | Homepage URL | `https://gruasaisa.es` |
+   | Authorization callback URL | `https://gruasaisa.es/oauth/github.php` |
+
+   Pulsa **Register application**.
+2. Copia el **Client ID**. Pulsa **"Generate a new client secret"** y copia el secreto: **solo se ve una vez**.
+3. En el Administrador de archivos de Hostinger, en la **misma carpeta que `config-correo.php`** (fuera de
+   `public_html`), crea `config-github.php` con el contenido de `config-github.ejemplo.php` y pon el Client ID y el
+   Client secret donde indica.
+4. Abre **https://gruasaisa.es/admin/** → **"Iniciar sesión con GitHub"** → **Authorize**. Ya puedes publicar.
+
+Para que otra persona pueda escribir en el blog, añádela como colaboradora del repositorio (Settings →
+Collaborators) y que entre con su propia cuenta de GitHub.
+
+### Desde ahora
+
+- Cada artículo que publiques en el panel o cada cambio que se guarde en GitHub sale en la web en unos 2 minutos.
+  Puedes ver cómo va en la pestaña **Actions** del repositorio.
+- Si cambias la contraseña de `web@gruasaisa.es`, cámbiala también en `config-correo.php`. Si cambias la de la
+  cuenta FTP, cámbiala en el secret `FTP_CONTRASENA`.
+- Si crees que alguien ha visto una contraseña o una clave, cámbiala en el momento: en Hostinger, en GitHub
+  ("Generate a new client secret") o en el secret que corresponda.

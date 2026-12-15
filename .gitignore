@@ -6,5 +6,6 @@ dist/
 *.zip
 capturas/
 
-# Contraseña del correo del formulario: nunca a GitHub
+# Contraseñas y claves: nunca a GitHub
 config-correo.php
+config-github.php

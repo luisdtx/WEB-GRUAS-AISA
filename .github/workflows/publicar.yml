@@ -1,0 +1,71 @@
+# Publica la web en Hostinger cada vez que hay un cambio en la rama main
+# (un artículo nuevo desde el panel del blog, un dato cambiado en empresa.json, etc.).
+# Construye la web y sube la carpeta dist/ por FTP a public_html. Tarda unos 2 minutos.
+#
+# Necesita tres "secrets" del repositorio (Settings → Secrets and variables → Actions → Secrets),
+# que metes tú y nadie más ve:
+#   FTP_SERVIDOR    → el servidor FTP de Hostinger (por ejemplo ftp.gruasaisa.es)
+#   FTP_USUARIO     → el usuario de la cuenta FTP
+#   FTP_CONTRASENA  → la contraseña de esa cuenta FTP
+# Y, solo si hace falta, dos "variables" (misma pantalla, pestaña Variables):
+#   FTP_CARPETA     → carpeta donde subir, terminada en /. Por defecto ./ (la cuenta FTP ya entra en public_html)
+#   FTP_PROTOCOLO   → ftps (por defecto, cifrado) o ftp si Hostinger no acepta ftps
+# Pasos completos en GUIA.md, apartado 5.
+
+name: Publicar la web en Hostinger
+
+on:
+  push:
+    branches: [main]
+    # Los documentos de la raíz (GUIA.md, PENDIENTES.md…) no cambian la web
+    paths-ignore: ['*.md', '*.ejemplo.php']
+  # Botón "Run workflow" para publicar a mano
+  workflow_dispatch:
+
+# Si llegan dos cambios seguidos, se publican uno detrás de otro
+concurrency:
+  group: publicar-hostinger
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      FTP_SERVIDOR: ${{ secrets.FTP_SERVIDOR }}
+    steps:
+      - name: Descargar la web
+        uses: actions/checkout@v7
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar
+        run: npm ci
+
+      - name: Construir la web
+        run: npm run build
+        env:
+          ASTRO_TELEMETRY_DISABLED: 1
+
+      - name: Avisar si falta configurar el FTP
+        if: env.FTP_SERVIDOR == ''
+        run: echo "::warning::La web se ha construido pero NO se ha subido, porque faltan los secrets del FTP (ver GUIA.md, apartado 5)."
+
+      - name: Subir a Hostinger
+        if: env.FTP_SERVIDOR != ''
+        # Versión 4.4.0, fijada por su código exacto para que nadie pueda cambiarla
+        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287
+        with:
+          server: ${{ secrets.FTP_SERVIDOR }}
+          username: ${{ secrets.FTP_USUARIO }}
+          password: ${{ secrets.FTP_CONTRASENA }}
+          protocol: ${{ vars.FTP_PROTOCOLO || 'ftps' }}
+          local-dir: ./dist/
+          server-dir: ${{ vars.FTP_CARPETA || './' }}
