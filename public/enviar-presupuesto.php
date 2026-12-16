@@ -6,9 +6,11 @@
  *
  * - Los datos de la empresa (email de destino, delegaciones, opciones) salen de formulario/config.php,
  *   que se genera solo al construir la web a partir de src/data/empresa.json.
- * - Si existe el archivo config-correo.php en la carpeta de ENCIMA de public_html, el email se manda por
- *   SMTP con una cuenta de correo de Hostinger (es lo recomendable: llega mejor y no cae en spam).
- *   Si no existe, se usa la función mail() del alojamiento. Hay una plantilla en config-correo.ejemplo.php.
+ * - El email se manda SIEMPRE por SMTP, entrando con usuario y contraseña en la cuenta web@ del dominio.
+ *   Esos datos están en config-correo.php, en la carpeta de ENCIMA de public_html (plantilla en
+ *   config-correo.ejemplo.php). Nunca se usa la función mail() de PHP: sus emails no van firmados (DKIM)
+ *   y acaban en spam. Si falta config-correo.php o el envío falla, la web avisa al cliente de que llame
+ *   y muestra un código del error (ver GUIA.md, apartado 6).
  * - No guarda nada en el servidor: los datos solo viajan en el email.
  *
  * Responde en JSON si el navegador lo pide (envío normal desde la web) y, si no, redirige a la página
@@ -67,12 +69,6 @@ function campo(string $nombre, int $maximo, bool $variasLineas = false): string
         $valor = $m[0];
     }
     return $valor;
-}
-
-/** Codifica un texto para la cabecera de un email (asunto, nombres). */
-function cabecera(string $texto): string
-{
-    return '=?UTF-8?B?' . base64_encode($texto) . '?=';
 }
 
 // --- 1. Solo se aceptan envíos del formulario de esta web ---------------------------------------
@@ -189,7 +185,38 @@ if (!filter_var($destinatario, FILTER_VALIDATE_EMAIL)) {
     responder(false, 500, ['configuracion']);
 }
 
-// --- 4. El email ------------------------------------------------------------------------------------
+// --- 4. La cuenta de correo que envía (config-correo.php, fuera de public_html) ----------------------
+
+$archivoCorreo = dirname(__DIR__) . '/config-correo.php';
+$smtp = null;
+if (is_readable($archivoCorreo)) {
+    try {
+        $smtp = require $archivoCorreo;
+    } catch (Throwable $e) {
+        // Suele ser una comilla o una coma borrada sin querer al editar el archivo
+        error_log('Formulario de presupuesto: config-correo.php tiene un error: ' . $e->getMessage());
+        responder(false, 500, ['config-correo-con-errores']);
+    }
+}
+if (!is_array($smtp)) {
+    error_log('Formulario de presupuesto: no encuentro ' . $archivoCorreo . ' (tiene que estar en la carpeta de encima de public_html)');
+    responder(false, 500, ['falta-config-correo']);
+}
+$usuario = trim((string) ($smtp['usuario'] ?? ''));
+$clave = (string) ($smtp['clave'] ?? '');
+if (trim((string) ($smtp['servidor'] ?? '')) === '' || !filter_var($usuario, FILTER_VALIDATE_EMAIL)
+    || $clave === '' || $clave === 'CONTRASEÑA-DE-ESA-CUENTA') {
+    error_log('Formulario de presupuesto: a config-correo.php le falta el servidor, el usuario o la contraseña');
+    responder(false, 500, ['config-correo-incompleto']);
+}
+// El remitente tiene que ser la misma cuenta con la que se entra: si no, Hostinger lo rechaza o lo manda a spam
+$remitente = trim((string) ($smtp['remitente'] ?? ''));
+if ($remitente === '' || strcasecmp($remitente, $usuario) !== 0) {
+    $remitente = $usuario;
+}
+$dominioCorreo = strtolower(substr((string) strrchr($remitente, '@'), 1));
+
+// --- 5. El email ------------------------------------------------------------------------------------
 
 $tipoTexto = $maquina === $config['otra']
     ? 'Otra: ' . ($otraMaquina !== '' ? $otraMaquina : '(sin especificar)')
@@ -238,64 +265,51 @@ if ($email !== '') {
 $lineas[] = '';
 $lineas[] = 'Enviado el ' . date('d/m/Y') . ' a las ' . date('H:i') . " desde el formulario de $dominio.";
 $lineas[] = 'Ha aceptado la política de privacidad.';
+$lineas[] = "Enviado por SMTP con la cuenta $remitente.";
 $cuerpo = implode("\n", $lineas) . "\n";
 
-// --- 5. Envío ---------------------------------------------------------------------------------------
+// --- 6. Envío: por SMTP, con usuario y contraseña (nunca con mail() de PHP) --------------------------
 
-$archivoCorreo = dirname(__DIR__) . '/config-correo.php';
-$smtp = is_readable($archivoCorreo) ? require $archivoCorreo : null;
+require __DIR__ . '/formulario/PHPMailer/Exception.php';
+require __DIR__ . '/formulario/PHPMailer/PHPMailer.php';
+require __DIR__ . '/formulario/PHPMailer/SMTP.php';
+
 $enviado = false;
-
-if (is_array($smtp) && !empty($smtp['servidor'])) {
-    // Por SMTP con la cuenta de correo de Hostinger
-    require __DIR__ . '/formulario/PHPMailer/Exception.php';
-    require __DIR__ . '/formulario/PHPMailer/PHPMailer.php';
-    require __DIR__ . '/formulario/PHPMailer/SMTP.php';
-    $correo = new PHPMailer\PHPMailer\PHPMailer(true);
-    try {
-        $correo->isSMTP();
-        $correo->Host = (string) $smtp['servidor'];
-        $correo->Port = (int) ($smtp['puerto'] ?? 465);
-        $seguridad = (string) ($smtp['seguridad'] ?? 'ssl');
-        $correo->SMTPSecure = $seguridad;
-        $correo->SMTPAutoTLS = $seguridad !== '';
-        $correo->SMTPAuth = ($smtp['usuario'] ?? '') !== '';
-        $correo->Username = (string) ($smtp['usuario'] ?? '');
-        $correo->Password = (string) ($smtp['clave'] ?? '');
-        $correo->Timeout = 20;
-        $correo->CharSet = PHPMailer\PHPMailer\PHPMailer::CHARSET_UTF8;
-        $correo->setFrom((string) ($smtp['remitente'] ?? $smtp['usuario']), 'Web ' . $config['empresa']);
-        $correo->addAddress($destinatario);
-        if ($email !== '') {
-            $correo->addReplyTo($email, $nombre);
-        }
-        $correo->Subject = $asunto;
-        $correo->Body = $cuerpo;
-        $correo->isHTML(false);
-        $enviado = $correo->send();
-    } catch (Throwable $e) {
-        error_log('Formulario de presupuesto: error de SMTP: ' . $correo->ErrorInfo);
-    }
-} else {
-    // Con la función mail() del alojamiento
-    $remitente = 'web@' . $dominio;
-    $cabeceras = [
-        'From: ' . cabecera('Web ' . $config['empresa']) . " <$remitente>",
-        'MIME-Version: 1.0',
-        'Content-Type: text/plain; charset=UTF-8',
-        'Content-Transfer-Encoding: 8bit',
-    ];
+$correo = new PHPMailer\PHPMailer\PHPMailer(true);
+try {
+    $correo->isSMTP();
+    $correo->Host = trim((string) $smtp['servidor']);
+    $correo->Port = (int) ($smtp['puerto'] ?? 465);
+    // Siempre cifrado: 465 → 'ssl'; 587 → 'tls'
+    $correo->SMTPSecure = ($smtp['seguridad'] ?? '') === 'tls' ? 'tls' : 'ssl';
+    $correo->SMTPAuth = true;
+    $correo->Username = $usuario;
+    $correo->Password = $clave;
+    // Como mucho unos 30 segundos esperando al servidor de correo (si no, el cliente se queda en "Enviando…")
+    $correo->Timeout = 15;
+    $correo->getSMTPInstance()->Timelimit = 15;
+    $correo->CharSet = PHPMailer\PHPMailer\PHPMailer::CHARSET_UTF8;
+    $correo->XMailer = ' '; // sin la cabecera "X-Mailer: PHPMailer…", que no aporta nada
+    // Identificador del mensaje con nuestro dominio (no con el nombre interno del servidor)
+    $correo->MessageID = '<' . bin2hex(random_bytes(16)) . '@' . $dominioCorreo . '>';
+    // Remitente visible y del "sobre" (Return-Path): la misma cuenta, para que SPF, DKIM y DMARC cuadren
+    $correo->setFrom($remitente, 'Web ' . $config['empresa']);
+    $correo->Sender = $remitente;
+    $correo->addAddress($destinatario);
     if ($email !== '') {
-        $cabeceras[] = 'Reply-To: ' . cabecera($nombre) . " <$email>";
+        $correo->addReplyTo($email, $nombre);
     }
-    $enviado = mail($destinatario, cabecera($asunto), $cuerpo, implode("\r\n", $cabeceras));
-    if (!$enviado) {
-        error_log('Formulario de presupuesto: mail() no ha podido enviar el email');
-    }
+    $correo->Subject = $asunto;
+    $correo->Body = $cuerpo;
+    $correo->isHTML(false);
+    $enviado = $correo->send();
+} catch (Throwable $e) {
+    error_log('Formulario de presupuesto: error de SMTP: ' . ($correo->ErrorInfo ?: $e->getMessage()));
 }
 
 if (!$enviado) {
-    responder(false, 500, ['envio']);
+    // Casi siempre: contraseña de web@ mal copiada en config-correo.php, o la cuenta no existe
+    responder(false, 500, ['envio-smtp']);
 }
 
 $envios[] = $ahora;

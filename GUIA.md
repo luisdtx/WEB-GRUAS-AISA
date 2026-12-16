@@ -2,7 +2,8 @@
 
 Esta guía explica, sin tecnicismos, cómo publicar artículos en el blog, cómo ver las estadísticas de la web, cómo
 te llegan las peticiones de presupuesto del formulario y cómo funcionan el aviso de cookies y las páginas legales.
-Cómo publicar la web en Hostinger está en el **apartado 5**.
+Cómo publicar la web en Hostinger está en el **apartado 5**, y qué hacer si los presupuestos llegan a spam, en el
+**apartado 6**.
 
 ---
 
@@ -234,10 +235,14 @@ Son los pasos 2, 3 y 7 del **apartado 5**: crear `info@gruasaisa.es` (donde lleg
 `web@gruasaisa.es` (la cuenta que los envía), poner la contraseña de `web@` en `config-correo.php`, fuera de
 `public_html`, y hacer una prueba real.
 
-Si falta `config-correo.php`, el formulario funciona igual (usa el sistema de correo básico del alojamiento), pero
-Hostinger limita esos envíos a 100 al día y es más fácil que acaben en spam.
+El formulario envía **siempre** con la cuenta `web@gruasaisa.es`, entrando con su usuario y contraseña (SMTP). Así
+el email va firmado por tu dominio y no cae en spam. Nunca usa el sistema de correo básico del alojamiento (la
+función `mail()` de PHP), porque esos emails no van firmados y acaban en spam.
 
-### Spam
+Si falta `config-correo.php` o la contraseña está mal, el formulario **no envía**: el cliente ve un aviso para que
+llame o escriba por WhatsApp, con un **código del error** debajo. Qué significa cada código, en el **apartado 6**.
+
+### Robots
 
 El formulario tiene tres filtros contra robots:
 
@@ -245,8 +250,8 @@ El formulario tiene tres filtros contra robots:
 - Una **comprobación de tiempo**: un formulario rellenado en menos de 3 segundos no lo ha escrito una persona.
 - Un **límite** de 5 solicitudes cada 10 minutos desde la misma conexión.
 
-Además, solo acepta envíos hechos desde tu propia web. Si alguna vez ves que una solicitud buena ha ido a la
-carpeta de spam de tu correo, márcala como **"No es spam"**.
+Además, solo acepta envíos hechos desde tu propia web. Si alguna solicitud buena va a la carpeta de spam de tu
+correo, mira el **apartado 6**.
 
 ### Si quieres cambiar el formulario
 
@@ -406,8 +411,9 @@ Una vez guardados, ni tú ni nadie puede volver a verlos: solo cambiarlos.
 ### Paso 7. Probar el formulario
 
 Desde el móvil, pide un presupuesto de prueba en **https://gruasaisa.es/contacto**. Tiene que llegar a
-`info@gruasaisa.es`, enviado por `web@gruasaisa.es`, con la delegación en el asunto. Si no llega en unos minutos,
-mira la carpeta de spam y revisa el paso 3.
+`info@gruasaisa.es`, enviado por `web@gruasaisa.es`, con la delegación en el asunto y, en la última línea,
+**"Enviado por SMTP con la cuenta web@gruasaisa.es."** Si la web muestra un aviso rojo con un código, o el email
+llega a spam, sigue el **apartado 6**.
 
 ### Paso 8. Permiso del panel del blog
 
@@ -440,3 +446,47 @@ Collaborators) y que entre con su propia cuenta de GitHub.
   cuenta FTP, cámbiala en el secret `FTP_CONTRASENA`.
 - Si crees que alguien ha visto una contraseña o una clave, cámbiala en el momento: en Hostinger, en GitHub
   ("Generate a new client secret") o en el secret que corresponda.
+
+## 6. Si los presupuestos llegan a spam o el formulario da error
+
+### El aviso rojo y su código
+
+Si al enviar el formulario sale el aviso rojo **"No hemos podido enviar tu solicitud"**, debajo aparece un código:
+
+| Código | Qué pasa | Qué hacer |
+|---|---|---|
+| `falta-config-correo` | La web no encuentra `config-correo.php` | Tiene que estar **fuera** de `public_html`, en la carpeta de encima, y llamarse exactamente `config-correo.php` (apartado 5, paso 3) |
+| `config-correo-incompleto` | Falta la contraseña o el usuario | Cambia `CONTRASEÑA-DE-ESA-CUENTA` por la contraseña de `web@gruasaisa.es` |
+| `config-correo-con-errores` | Se ha borrado sin querer una comilla o una coma | Vuelve a copiar `config-correo.ejemplo.php` entero y pon solo la contraseña |
+| `envio-smtp` | Hostinger no deja entrar a `web@gruasaisa.es` | La contraseña no es la de esa cuenta. Cámbiala en hPanel → Correos y cópiala igual en `config-correo.php` |
+| `limite` | Más de 5 envíos en 10 minutos desde la misma conexión | Espera 10 minutos |
+
+### Los registros DNS del correo
+
+Están en hPanel → **Dominios** → `gruasaisa.es` → **DNS / Nameservers**. Tienen que estar estos (y **un solo**
+registro SPF: si hubiera dos, se anulan):
+
+| Tipo | Nombre | Contenido |
+|---|---|---|
+| MX | `@` | `mx1.hostinger.com` (prioridad 5) y `mx2.hostinger.com` (prioridad 10) |
+| TXT (SPF) | `@` | `v=spf1 include:_spf.mail.hostinger.com ~all` |
+| CNAME (DKIM) | `hostingermail-a._domainkey` | `hostingermail-a.dkim.mail.hostinger.com` |
+| CNAME (DKIM) | `hostingermail-b._domainkey` | `hostingermail-b.dkim.mail.hostinger.com` |
+| CNAME (DKIM) | `hostingermail-c._domainkey` | `hostingermail-c.dkim.mail.hostinger.com` |
+| TXT (DMARC) | `_dmarc` | `v=DMARC1; p=none` |
+
+### Comprobar que el email va firmado
+
+Abre el presupuesto de prueba y mira su **código fuente**: en el webmail de Hostinger, en el menú del mensaje
+("Ver código fuente" o "Mostrar original"); en Gmail, ⋮ → **"Mostrar original"**. Busca la línea
+`Authentication-Results`: tiene que decir **`spf=pass`**, **`dkim=pass`** y **`dmarc=pass`**.
+
+### Si aun así llega a spam
+
+Con las tres en `pass`, el problema ya no es la web: es que el dominio es nuevo y los filtros aún no lo conocen.
+
+1. Marca el email como **"No es spam"** (en el webmail y, si lo lees también en el móvil, allí).
+2. Añade `web@gruasaisa.es` a tus contactos o a los remitentes de confianza.
+3. Si lo lees en Gmail: crea un filtro con **De:** `web@gruasaisa.es` → **"No enviarlo nunca a Spam"**.
+
+Con unas semanas de uso normal, la reputación del dominio mejora y deja de pasar.

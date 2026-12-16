@@ -282,6 +282,7 @@ const schema = [paginaContacto(Astro.site!)];
                 <a href={telefonoHref} class="font-bold underline">{empresa.telefono.mostrar}</a>{' '}
                 o escríbenos por <a href={whatsappHref(mensajeWhatsapp)} target="_blank" rel="noopener" class="font-bold underline">WhatsApp</a>.
               </p>
+              <p class="mt-2 text-xs text-rojo-700" data-codigo-error></p>
             </div>
             <div role="alert" class="hidden rounded-md bg-ambar-100 p-4 text-acero-900 ring-1 ring-ambar-300" data-aviso-revisar>
               <p class="font-semibold">Revisa los campos marcados en rojo.</p>
@@ -444,6 +445,8 @@ const schema = [paginaContacto(Astro.site!)];
 
   if (form) {
     const avisoEnvio = form.querySelector<HTMLElement>('[data-aviso-envio]')!;
+    // Código del error (lo que contesta enviar-presupuesto.php): sirve para saber qué falla, ver GUIA.md
+    const codigoError = form.querySelector<HTMLElement>('[data-codigo-error]')!;
     const avisoRevisar = form.querySelector<HTMLElement>('[data-aviso-revisar]')!;
     const boton = form.querySelector<HTMLButtonElement>('[data-boton-enviar]')!;
     const textoBoton = form.querySelector<HTMLElement>('[data-texto-boton]')!;
@@ -548,6 +551,7 @@ const schema = [paginaContacto(Astro.site!)];
 
       boton.disabled = true;
       textoBoton.textContent = 'Enviando…';
+      let codigo = 'sin conexión';
       try {
         if (!simulado) {
           const respuesta = await fetch(form.action, {
@@ -556,11 +560,15 @@ const schema = [paginaContacto(Astro.site!)];
             body: new URLSearchParams(datos as unknown as Record<string, string>).toString(),
           });
           const resultado = await respuesta.json().catch(() => null);
-          if (!respuesta.ok || !resultado?.ok) throw new Error(String(respuesta.status));
+          if (!respuesta.ok || !resultado?.ok) {
+            codigo = Array.isArray(resultado?.errores) && resultado.errores.length ? resultado.errores.join(', ') : `HTTP ${respuesta.status}`;
+            throw new Error(codigo);
+          }
         }
         sessionStorage.setItem('presupuesto-enviado', JSON.stringify(resumen));
         location.href = form.dataset.gracias!;
       } catch {
+        codigoError.textContent = `Código del error: ${codigo}`;
         avisoEnvio.classList.remove('hidden');
         avisoEnvio.focus();
         boton.disabled = false;

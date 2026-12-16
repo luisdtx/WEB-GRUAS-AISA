@@ -18,5 +18,5 @@ return [
     'seguridad' => 'ssl',               // 465 → 'ssl'; 587 → 'tls'
     'usuario'   => 'web@gruasaisa.es',  // la cuenta de correo completa
     'clave'     => 'CONTRASEÑA-DE-ESA-CUENTA',
-    'remitente' => 'web@gruasaisa.es',  // normalmente, la misma cuenta
+    'remitente' => 'web@gruasaisa.es',  // siempre la misma cuenta que 'usuario'
 ];
