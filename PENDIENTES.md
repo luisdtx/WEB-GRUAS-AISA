@@ -68,8 +68,8 @@ Cuando esté toda la web creada, repasaremos juntos los textos y las fotos. Apun
 
 - **Dominio:** gruasaisa.es. La web usa siempre `https://gruasaisa.es`, sin www (quien escriba www llega igual).
 - **Emails:** `info@gruasaisa.es` es el que sale en la web, para las dos delegaciones, y donde llegan los presupuestos
-  del formulario. `web@gruasaisa.es` es la cuenta que usa el formulario para enviarlos (nadie la lee). Las dos se
-  crean en Hostinger (pasos en `GUIA.md`, apartado 5).
+  del formulario; el formulario también los envía con ese buzón. `web@gruasaisa.es` es solo un alias de `info@`
+  (pasos en `GUIA.md`, apartado 5).
 - **Datos legales:** Talleres Aisa, S.L., CIF B50641463, domicilio social en Avenida de Zaragoza, 15, 50100 La Almunia
   de Doña Godina (Zaragoza).
 - **Dirección de La Almunia:** Avenida de Zaragoza, 15, 50100 La Almunia de Doña Godina (Zaragoza). Escríbela igual

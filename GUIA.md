@@ -231,11 +231,11 @@ Y abre **http://localhost:4321/contacto**.
 
 ### Al publicar la web (una sola vez)
 
-Son los pasos 2, 3 y 7 del **apartado 5**: crear `info@gruasaisa.es` (donde llegan los presupuestos) y
-`web@gruasaisa.es` (la cuenta que los envía), poner la contraseña de `web@` en `config-correo.php`, fuera de
-`public_html`, y hacer una prueba real.
+Son los pasos 2, 3 y 7 del **apartado 5**: crear el buzón `info@gruasaisa.es`, poner su contraseña en
+`config-correo.php`, fuera de `public_html`, y hacer una prueba real.
 
-El formulario envía **siempre** con la cuenta `web@gruasaisa.es`, entrando con su usuario y contraseña (SMTP). Así
+El formulario envía **siempre** con el buzón `info@gruasaisa.es`, entrando con su usuario y contraseña (SMTP), y te
+lo manda a ese mismo buzón con el remitente "Web Grúas AISA". Así
 el email va firmado por tu dominio y no cae en spam. Nunca usa el sistema de correo básico del alojamiento (la
 función `mail()` de PHP), porque esos emails no van firmados y acaban en spam.
 
@@ -336,10 +336,10 @@ uno, busca la palabra en el buscador de arriba del panel (hPanel).
 
 1. hPanel → **Correos electrónicos** (Emails) → elige `gruasaisa.es`. Si te lo pide, activa el correo gratuito que
    incluye tu plan.
-2. **Crear cuenta de correo**:
-   - `info@gruasaisa.es`: el de la web y los clientes. Aquí llegan los presupuestos del formulario.
-   - `web@gruasaisa.es`: la cuenta que usa la web para **enviar** los presupuestos. Nadie tiene que leerla.
-   Pon a cada una una contraseña larga y distinta (Hostinger puede generarla) y guárdalas en un sitio seguro.
+2. **Crear el buzón** `info@gruasaisa.es`: el de la web y los clientes. Con él la web **envía** los presupuestos
+   y a él te **llegan**. Ponle una contraseña larga (Hostinger puede generarla) y guárdala en un sitio seguro.
+   No hace falta un segundo buzón: `web@gruasaisa.es` es un **alias** de `info@` (no cuesta nada y no tiene
+   contraseña propia). El formulario no lo usa.
 3. En la misma sección de correo, mira si Hostinger avisa de algún registro **DNS de correo** pendiente (SPF, DKIM,
    DMARC). Si el dominio usa los servidores de Hostinger, se ponen solos; si hay un botón para arreglarlos, púlsalo.
    Sin ellos, los emails acaban en spam.
@@ -358,7 +358,7 @@ uno, busca la palabra en el buscador de arriba del panel (hPanel).
    `gruasaisa.es`, dentro de `domains`). Ahí, **fuera** de `public_html`, crea un archivo nuevo llamado
    `config-correo.php`.
 3. Copia dentro el contenido de `config-correo.ejemplo.php` (está en la carpeta de la web) y cambia
-   `CONTRASEÑA-DE-ESA-CUENTA` por la contraseña de `web@gruasaisa.es`. Lo demás ya está bien. Guarda.
+   `CONTRASEÑA-DE-ESA-CUENTA` por la contraseña de `info@gruasaisa.es`. Lo demás ya está bien. Guarda.
 
 Tiene que quedar así:
 
@@ -411,8 +411,8 @@ Una vez guardados, ni tú ni nadie puede volver a verlos: solo cambiarlos.
 ### Paso 7. Probar el formulario
 
 Desde el móvil, pide un presupuesto de prueba en **https://gruasaisa.es/contacto**. Tiene que llegar a
-`info@gruasaisa.es`, enviado por `web@gruasaisa.es`, con la delegación en el asunto y, en la última línea,
-**"Enviado por SMTP con la cuenta web@gruasaisa.es."** Si la web muestra un aviso rojo con un código, o el email
+`info@gruasaisa.es`, enviado por "Web Grúas AISA", con la delegación en el asunto y, en la última línea,
+**"Enviado por SMTP con la cuenta info@gruasaisa.es."** Si la web muestra un aviso rojo con un código, o el email
 llega a spam, sigue el **apartado 6**.
 
 ### Paso 8. Permiso del panel del blog
@@ -442,7 +442,8 @@ Collaborators) y que entre con su propia cuenta de GitHub.
 
 - Cada artículo que publiques en el panel o cada cambio que se guarde en GitHub sale en la web en unos 2 minutos.
   Puedes ver cómo va en la pestaña **Actions** del repositorio.
-- Si cambias la contraseña de `web@gruasaisa.es`, cámbiala también en `config-correo.php`. Si cambias la de la
+- Si cambias la contraseña de `info@gruasaisa.es`, cámbiala también en `config-correo.php`: si no, el formulario
+  deja de enviar (código `envio-smtp`). Si cambias la de la
   cuenta FTP, cámbiala en el secret `FTP_CONTRASENA`.
 - Si crees que alguien ha visto una contraseña o una clave, cámbiala en el momento: en Hostinger, en GitHub
   ("Generate a new client secret") o en el secret que corresponda.
@@ -456,9 +457,9 @@ Si al enviar el formulario sale el aviso rojo **"No hemos podido enviar tu solic
 | Código | Qué pasa | Qué hacer |
 |---|---|---|
 | `falta-config-correo` | La web no encuentra `config-correo.php` | Tiene que estar **fuera** de `public_html`, en la carpeta de encima, y llamarse exactamente `config-correo.php` (apartado 5, paso 3) |
-| `config-correo-incompleto` | Falta la contraseña o el usuario | Cambia `CONTRASEÑA-DE-ESA-CUENTA` por la contraseña de `web@gruasaisa.es` |
+| `config-correo-incompleto` | Falta la contraseña o el usuario | Cambia `CONTRASEÑA-DE-ESA-CUENTA` por la contraseña de `info@gruasaisa.es` |
 | `config-correo-con-errores` | Se ha borrado sin querer una comilla o una coma | Vuelve a copiar `config-correo.ejemplo.php` entero y pon solo la contraseña |
-| `envio-smtp` | Hostinger no deja entrar a `web@gruasaisa.es` | La contraseña no es la de esa cuenta. Cámbiala en hPanel → Correos y cópiala igual en `config-correo.php` |
+| `envio-smtp` | Hostinger no deja entrar a `info@gruasaisa.es` | La contraseña no es la de ese buzón (o la has cambiado). Ponla igual en `config-correo.php` |
 | `limite` | Más de 5 envíos en 10 minutos desde la misma conexión | Espera 10 minutos |
 
 ### Los registros DNS del correo
@@ -486,7 +487,8 @@ Abre el presupuesto de prueba y mira su **código fuente**: en el webmail de Hos
 Con las tres en `pass`, el problema ya no es la web: es que el dominio es nuevo y los filtros aún no lo conocen.
 
 1. Marca el email como **"No es spam"** (en el webmail y, si lo lees también en el móvil, allí).
-2. Añade `web@gruasaisa.es` a tus contactos o a los remitentes de confianza.
-3. Si lo lees en Gmail: crea un filtro con **De:** `web@gruasaisa.es` → **"No enviarlo nunca a Spam"**.
+2. Añade `info@gruasaisa.es` a tus contactos o a los remitentes de confianza.
+3. Si lo lees en Gmail: crea un filtro con **De:** `info@gruasaisa.es` y **Asunto:** `Nueva solicitud de presupuesto`
+   → **"No enviarlo nunca a Spam"**.
 
 Con unas semanas de uso normal, la reputación del dominio mejora y deja de pasar.

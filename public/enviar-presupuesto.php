@@ -6,7 +6,7 @@
  *
  * - Los datos de la empresa (email de destino, delegaciones, opciones) salen de formulario/config.php,
  *   que se genera solo al construir la web a partir de src/data/empresa.json.
- * - El email se manda SIEMPRE por SMTP, entrando con usuario y contraseña en la cuenta web@ del dominio.
+ * - El email se manda SIEMPRE por SMTP, entrando con usuario y contraseña en el buzón info@ del dominio.
  *   Esos datos están en config-correo.php, en la carpeta de ENCIMA de public_html (plantilla en
  *   config-correo.ejemplo.php). Nunca se usa la función mail() de PHP: sus emails no van firmados (DKIM)
  *   y acaban en spam. Si falta config-correo.php o el envío falla, la web avisa al cliente de que llame
@@ -308,7 +308,7 @@ try {
 }
 
 if (!$enviado) {
-    // Casi siempre: contraseña de web@ mal copiada en config-correo.php, o la cuenta no existe
+    // Casi siempre: la contraseña de config-correo.php no es la del buzón (o se ha cambiado en Hostinger)
     responder(false, 500, ['envio-smtp']);
 }
 
