@@ -73,6 +73,44 @@ export function organizacion(site: URL, logo?: string) {
   };
 }
 
+/**
+ * Datos estructurados del sitio web (WebSite): con ellos Google muestra "Grúas AISA" como nombre del sitio
+ * encima del resultado, en vez de "gruasaisa.es".
+ */
+export function sitioWeb(site: URL) {
+  const url = new URL('/', site).href;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${url}#sitio`,
+    name: empresa.nombre,
+    alternateName: ['Gruas Aisa', empresa.web.dominio],
+    url,
+    inLanguage: 'es-ES',
+    publisher: { '@id': idOrganizacion(site) },
+  };
+}
+
+/**
+ * Datos estructurados de la portada (WebPage). primaryImageOfPage le indica a Google qué imagen prefiere
+ * como miniatura del resultado (aquí, el logotipo).
+ */
+export function paginaInicio(site: URL, p: { titulo: string; descripcion: string; imagen: string }) {
+  const url = new URL('/', site).href;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${url}#pagina`,
+    url,
+    name: p.titulo,
+    description: p.descripcion,
+    inLanguage: 'es-ES',
+    isPartOf: { '@id': `${url}#sitio` },
+    about: { '@id': idOrganizacion(site) },
+    primaryImageOfPage: { '@type': 'ImageObject', url: p.imagen, width: 1200, height: 1200 },
+  };
+}
+
 /** Datos estructurados de un artículo del blog (BlogPosting). */
 export function articuloBlog(
   a: {

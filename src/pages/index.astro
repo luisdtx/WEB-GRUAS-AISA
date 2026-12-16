@@ -12,11 +12,29 @@ import Pasos from '../components/inicio/Pasos.astro';
 import LlamadaAccion from '../components/LlamadaAccion.astro';
 import UltimosArticulos from '../components/blog/UltimosArticulos.astro';
 import empresa from '../data/empresa.json';
+import { getImage } from 'astro:assets';
+import { buscarImagen } from '../lib/imagenes';
+import { organizacion, paginaInicio, sitioWeb } from '../lib/schema';
+
+// Lo que enseña Google (y WhatsApp al compartir) de la portada: título, descripción y el logotipo como imagen
+const titulo = `${empresa.nombre} - Transporte de maquinaria en Zaragoza y Valencia`;
+const descripcion =
+  'Transportamos excavadoras, tractores y plataformas elevadoras en Zaragoza y Valencia. Entregas en pleno centro y camión con pluma. Pide tu presupuesto.';
+const logo = await getImage({ src: buscarImagen('marca/logo-gruas-aisa')!, width: 600, format: 'png' });
+const logoCuadrado = await getImage({ src: buscarImagen('marca/logo-gruas-aisa-cuadrado')!, width: 1200, format: 'jpg', quality: 85 });
+const schema = [
+  sitioWeb(Astro.site!),
+  organizacion(Astro.site!, new URL(logo.src, Astro.site).href),
+  paginaInicio(Astro.site!, { titulo, descripcion, imagen: new URL(logoCuadrado.src, Astro.site).href }),
+];
 ---
 
 <Base
-  titulo="Transporte de maquinaria en Zaragoza y Valencia | Grúas AISA"
-  descripcion="Transportamos excavadoras, tractores y todo tipo de maquinaria en Zaragoza, Aragón y Valencia. Entregas en el centro, pluma y taller propio. Pide presupuesto."
+  titulo={titulo}
+  descripcion={descripcion}
+  imagen="marca/logo-gruas-aisa-compartir"
+  imagenAlt={`Logotipo de ${empresa.nombre}, transporte de maquinaria en Zaragoza y Valencia`}
+  schema={schema}
 >
   <Portada
     antetitulo={`Grúas AISA · Desde ${empresa.historia.anoFundacion}`}
