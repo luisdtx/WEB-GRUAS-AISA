@@ -1,6 +1,8 @@
 ---
-titulo: "Transporte de tractores en Zaragoza y Aragón: lo que debes saber"
-descripcion: "Peso, ancho, altura, ruedas gemelas y aperos: qué revisar antes de transportar un tractor en camión por Zaragoza, Aragón y la Comunidad Valenciana."
+titulo: "Transporte de tractores en Aragón: lo que debes saber"
+descripcion: "Peso, ancho, altura, ruedas gemelas y aperos: qué revisar antes de
+  transportar un tractor en camión por Zaragoza, Aragón y la Comunidad
+  Valenciana."
 fecha: 2026-12-16
 categoria: Consejos
 imagen: ../../assets/images/servicios/transporte-tractor-maquinaria-agricola.jpg
@@ -8,14 +10,14 @@ imagenAlt: Tractor rojo trabajando entre hileras de viñedo en primavera
 borrador: false
 ---
 
-Llevar un tractor por carretera hasta otra finca, al taller o a casa de un comprador parece sencillo, pero a poca velocidad y durante muchos kilómetros es lento, cansa la máquina y tiene sus riesgos. Subirlo a un camión suele ser más rápido y más seguro. En Grúas AISA transportamos tractores y maquinaria agrícola por Zaragoza, Aragón y la Comunidad Valenciana, y estos son los puntos que revisamos antes de cada viaje.
+Llevar un tractor por carretera hasta otra finca, al taller o a casa de un comprador parece sencillo, pero a poca velocidad y durante muchos kilómetros es lento, cansa la máquina y tiene sus riesgos. Subirlo a un camión suele ser más rápido y más seguro. En Grúas AISA transportamos tractores y maquinaria agrícola por Zaragoza y la Comunidad Valenciana, y estos son los puntos que revisamos antes de cada viaje.
 
 ## Cuándo compensa llevar el tractor en camión
 
-- **Distancias largas.** Cambiar de finca entre comarcas, por ejemplo de Valdejalón al Campo de Cariñena o a la zona de Calatayud, son horas de carretera en tractor.
-- **Compraventa.** Si compras o vendes un tractor de segunda mano lejos de casa, el camión lo deja en la puerta sin sumarle kilómetros ni horas de motor.
-- **Averías.** Un tractor que no arranca o no frena bien no debe ir por carretera: lo cargamos y lo llevamos al taller.
-- **Campaña.** En plena siembra, vendimia o recogida de la fruta, el tiempo del tractorista vale más en el campo que conduciendo.
+* **Distancias largas.** Cambiar de finca entre comarcas, por ejemplo de Valdejalón al Campo de Cariñena o a la zona de Calatayud, son horas de carretera en tractor.
+* **Compraventa.** Si compras o vendes un tractor de segunda mano lejos de casa, el camión lo deja en la puerta sin sumarle kilómetros ni horas de motor.
+* **Averías.** Un tractor que no arranca o no frena bien no debe ir por carretera: lo cargamos y lo llevamos al taller.
+* **Campaña.** En plena siembra, vendimia o recogida de la fruta, el tiempo del tractorista vale más en el campo que conduciendo.
 
 ## Peso: el dato que manda
 
@@ -31,16 +33,16 @@ En España, un vehículo con su carga no puede pasar, por norma general, de **2,
 
 En los tractores hay dos detalles que suelen dar problemas:
 
-- **Ruedas gemelas.** Con las gemelas puestas, muchos tractores pasan del ancho permitido. Normalmente basta con desmontarlas y llevarlas aparte.
-- **Altura de la cabina.** A la altura del tractor hay que sumar la de la plataforma del camión. Con un tractor grande con cabina y rotativo, los 4 metros llegan antes de lo que parece. Si nos das la altura total, lo calculamos antes de ir.
+* **Ruedas gemelas.** Con las gemelas puestas, muchos tractores pasan del ancho permitido. Normalmente basta con desmontarlas y llevarlas aparte.
+* **Altura de la cabina.** A la altura del tractor hay que sumar la de la plataforma del camión. Con un tractor grande con cabina y rotativo, los 4 metros llegan antes de lo que parece. Si nos das la altura total, lo calculamos antes de ir.
 
 ![Tractor verde con una sembradora trabajando un campo de secano en Aragón](../../assets/images/zaragoza/tractor-sembradora-campo-aragon.jpg)
 
 ## El camión adecuado para cada tractor
 
-- **Plataforma deslizante.** La plataforma se desplaza hacia atrás y baja hasta el suelo, formando una rampa de poca pendiente. El tractor sube por su propio pie, sin rampas sueltas. Es lo habitual para tractores de hasta 12 toneladas.
-- **Camión con pluma.** Con su grúa de hasta 3.000 kg cargamos aperos, contrapesos o ruedas gemelas que viajan aparte, y los dejamos donde no llega la rampa.
-- **Camión de 2 ejes.** Más corto y manejable, ideal para tractores pequeños, motocultores y entregas en calles estrechas de pueblo o de ciudad.
+* **Plataforma deslizante.** La plataforma se desplaza hacia atrás y baja hasta el suelo, formando una rampa de poca pendiente. El tractor sube por su propio pie, sin rampas sueltas. Es lo habitual para tractores de hasta 12 toneladas.
+* **Camión con pluma.** Con su grúa de hasta 3.000 kg cargamos aperos, contrapesos o ruedas gemelas que viajan aparte, y los dejamos donde no llega la rampa.
+* **Camión de 2 ejes.** Más corto y manejable, ideal para tractores pequeños, motocultores y entregas en calles estrechas de pueblo o de ciudad.
 
 Puedes ver las características de cada camión en la [flota de Zaragoza](/transporte-maquinaria-zaragoza#flota).
 
