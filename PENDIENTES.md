@@ -97,5 +97,5 @@ Cuando esté toda la web creada, repasaremos juntos los textos y las fotos. Apun
 - **Teléfono:** el 609 905 047 (también WhatsApp) en toda la web, para las dos delegaciones.
 - **Auxilio en carretera:** no se hace. No aparece en la web.
 - **Horario:** lunes a viernes, de 7:30 a 18:00. Sábados y domingos, cerrado. Ponlo igual en las fichas de Google Business.
-- **Fotos de los camiones:** colocadas las que mandaste. He supuesto que el DAF blanco nuevo de plataforma verde es el camión de Valencia: si no es así, dímelo. Falta una foto del **camión de la pluma entero** (el Mercedes blanco); mientras tanto, su ficha enseña la pluma de cerca.
+- **Fotos de los camiones:** colocadas las que mandaste. El camión de Valencia ya tiene su foto real (MAN TGX blanco con plataforma azul, 21 dic. 2026): sale en su ficha, en la cabecera de la página de Valencia y en la historia. La foto del DAF blanco de plataforma verde sigue en la carpeta, sin usar. Falta una foto del **camión de la pluma entero** (el Mercedes blanco); mientras tanto, su ficha enseña la pluma de cerca.
 - **Cuenta de GitHub:** ya la tienes. La usaremos en la fase 4 (panel del blog) y al publicar.
